@@ -151,6 +151,7 @@
     "6a38875c7e7a3e060ad06f338ff17a5f561b7f3b9fb4e74b6062a404d7683adf",
     "6a3c6c64e9ade5a1604a96d18581e82663960e15ad45f3026b8edebbb3f48041",
     "6a7b3e06549a53b990b50b49ad2ae14d0f322ab14f6b764bbbf50c8bcc678a05",
+    "6abe1f28e93944a08f874b43983628fea01664456ff30e5d7b8446eb2db57f9a",
     "6bcd95a735f89ed6cdeaf4f22cc19b5f1cbd2e831a388defa2f15f0ac356d8a4",
     "6e5027d367ebd91c886552d72435d3566cf6baa59868b9a6b4e31de3717e1852",
     "6fd690a4840cc6132d48c9892669420b82b25353cf4b5ac2d3be8dccad8859d3",
@@ -1450,14 +1451,18 @@
     "paradox group|ai native creative director|dubai, united arab emirates": {
       "material": "|On-site|False",
       "last_sent": "2026-11-28T13:40:38.189848+00:00"
+    },
+    "okx|senior ai creative innovator (paid ads)|anywhere in the world": {
+      "material": "||True",
+      "last_sent": "2026-11-29T14:36:48.076258+00:00"
     }
   },
   "last_run": {
-    "source_file": "indeed_jobs.json",
+    "source_file": "remote_boards_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
-    "duplicate": 0,
-    "geography": 0,
+    "discovered": 16,
+    "duplicate": 9,
+    "geography": 1,
     "remote": 0,
     "restricted": 0,
     "language": 0,
@@ -1469,9 +1474,12 @@
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "country_restricted": 3,
+    "language_required": 1,
+    "wrong_role": 1
   }
 }
