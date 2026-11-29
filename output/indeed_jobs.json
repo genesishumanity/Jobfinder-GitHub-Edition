@@ -1,7 +1,7 @@
 {
-  "scraped_at": "2026-11-28 22:37 UTC",
+  "scraped_at": "2026-11-29 13:48 UTC",
   "total": 3,
-  "new_count": 1,
+  "new_count": 0,
   "jobs": [
     {
       "company": "Paradox Group",
@@ -58,24 +58,5 @@
       "ats": "Indeed"
     }
   ],
-  "new_jobs": [
-    {
-      "company": "Means Design",
-      "title": "DESIGNER - AI VIDEO",
-      "location": "Dubai, DU, United Arab Emirates",
-      "url": "https://ae.indeed.com/viewjob?jk=71e38059144f7dfd",
-      "direct_url": "",
-      "company_url": "https://ae.indeed.com/cmp/Means-Design-2",
-      "date_posted": "2026-11-26",
-      "description": "Job Title: Creative Designer (1-Month Reliever – AI Video)\n\nWe are looking for a creative and experienced **Creative Designer** to join our team for a **1-month temporary replacement**. The ideal candidate should have strong skills in social media design, video editing, and AI video creation.\n\n**IMPORTANT: PLEASE ATTACH YOUR WORK PORTFOLIO SO WE CAN REVIEW YOUR APPLICATION.**\n\nRequirements:\n\n* Must have experience in social media design and video editing.\n* Strong creative design skills and the ability to create engaging content.\n* Experience in AI video creation and AI-powered editing tools.\n* Experience in the F&B, hospitality, hotel, or restaurant industry is preferred.\n* Comfortable working with alcohol-related brands and content.\n* Knowledge of Adobe Creative Suite (Photoshop, Illustrator, Premiere Pro, After Effects, etc.).\n* Ability to work in a fast-paced environment and meet deadlines.\n* Must be available to join for a 1-month temporary assignment.\n\nResponsibilities:\n\n* Create engaging social media designs, videos, and promotional content.\n* Create and edit AI-generated videos for social media and marketing campaigns.\n* Design marketing materials for digital campaigns.\n* Edit photos and videos for different social media platforms.\n* Develop creative concepts that follow brand guidelines.\n* Work closely with the marketing team to deliver high-quality creative content.\n* Handle multiple projects and complete tasks within deadlines.\n\n**Application Requirements:**\n\nPlease send your updated CV and work portfolio, including samples of your social media designs, video editing, and AI video projects.\n\nWork Location: In person",
-      "salary": "",
-      "salary_source": "",
-      "salary_currency": "",
-      "job_type": "temporary",
-      "is_remote": false,
-      "work_arrangement": "On-site",
-      "emails": "",
-      "ats": "Indeed"
-    }
-  ]
+  "new_jobs": []
 }
