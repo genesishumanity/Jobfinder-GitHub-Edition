@@ -1,7 +1,7 @@
 {
-  "scraped_at": "2026-11-30 16:14 UTC",
-  "total": 4,
-  "new_count": 1,
+  "scraped_at": "2026-12-01 07:19 UTC",
+  "total": 3,
+  "new_count": 0,
   "jobs": [
     {
       "company": "Paradox Group",
@@ -56,44 +56,7 @@
       "work_arrangement": "On-site",
       "emails": "",
       "ats": "Indeed"
-    },
-    {
-      "company": "Means Design",
-      "title": "DESIGNER - AI VIDEO",
-      "location": "Dubai, DU, United Arab Emirates",
-      "url": "https://ae.indeed.com/viewjob?jk=71e38059144f7dfd",
-      "direct_url": "",
-      "company_url": "https://ae.indeed.com/cmp/Means-Design-2",
-      "date_posted": "2026-11-26",
-      "description": "Job Title: Creative Designer (1-Month Reliever – AI Video)\n\nWe are looking for a creative and experienced **Creative Designer** to join our team for a **1-month temporary replacement**. The ideal candidate should have strong skills in social media design, video editing, and AI video creation.\n\n**IMPORTANT: PLEASE ATTACH YOUR WORK PORTFOLIO SO WE CAN REVIEW YOUR APPLICATION.**\n\nRequirements:\n\n* Must have experience in social media design and video editing.\n* Strong creative design skills and the ability to create engaging content.\n* Experience in AI video creation and AI-powered editing tools.\n* Experience in the F&B, hospitality, hotel, or restaurant industry is preferred.\n* Comfortable working with alcohol-related brands and content.\n* Knowledge of Adobe Creative Suite (Photoshop, Illustrator, Premiere Pro, After Effects, etc.).\n* Ability to work in a fast-paced environment and meet deadlines.\n* Must be available to join for a 1-month temporary assignment.\n\nResponsibilities:\n\n* Create engaging social media designs, videos, and promotional content.\n* Create and edit AI-generated videos for social media and marketing campaigns.\n* Design marketing materials for digital campaigns.\n* Edit photos and videos for different social media platforms.\n* Develop creative concepts that follow brand guidelines.\n* Work closely with the marketing team to deliver high-quality creative content.\n* Handle multiple projects and complete tasks within deadlines.\n\n**Application Requirements:**\n\nPlease send your updated CV and work portfolio, including samples of your social media designs, video editing, and AI video projects.\n\nWork Location: In person",
-      "salary": "",
-      "salary_source": "",
-      "salary_currency": "",
-      "job_type": "temporary",
-      "is_remote": false,
-      "work_arrangement": "On-site",
-      "emails": "",
-      "ats": "Indeed"
     }
   ],
-  "new_jobs": [
-    {
-      "company": "Wizard Immigration Services",
-      "title": "AI video creator marketing person",
-      "location": "Dubai, DU, United Arab Emirates",
-      "url": "https://ae.indeed.com/viewjob?jk=44898484e4d259e8",
-      "direct_url": "",
-      "company_url": "https://ae.indeed.com/cmp/Wizard-Immigration-Services",
-      "date_posted": "2026-11-30",
-      "description": "Position: AI Video Creator & Marketing Specialist\n\n**Company:** Wizard Immigration Services  \n**Location:** Dubai, UAE\n\nJob Summary\n\nWe are looking for a creative AI Video Creator & Marketing Specialist responsible for producing engaging promotional videos and digital marketing content using AI tools to promote the company's immigration and visa services.\n\nKey Responsibilities\n\n* Create professional promotional videos, reels, shorts, and advertisements using AI video tools.\n* Develop creative video concepts, scripts, and marketing content.\n* Use AI platforms for video generation, AI avatars, voiceovers, animations, and visual effects.\n* Edit videos using tools\n* Create engaging content for Instagram, Facebook, TikTok, and YouTube.\n* Develop creative campaigns to promote company services and attract potential clients.\n* Stay updated with the latest AI technologies, video trends, and social media strategies.\n* Maintain consistent branding and high-quality content across all platforms.\n\nRequirements & Qualifications\n\n* Experience in AI video creation, video editing, and digital marketing.\n* Knowledge of AI tools\n* Proficiency in video editing software\n* Creative thinking, storytelling, and content development skills.\n* Knowledge of social media platforms and current marketing trends.\n* Portfolio or sample videos demonstrating previous work is preferred.\n\nKey Skills\n\n* AI Video Generation\n* Video Editing & Animation\n* Social Media Marketing\n* Creative Content Development\n* Digital Advertising\n\n**Reporting To:** Management / Marketing Manager\n\nPay: AED2,000.00 - AED2,500.00 per month\n\nWork Location: In person",
-      "salary": "$2000–$2500/mo",
-      "salary_source": "direct_data",
-      "salary_currency": "AED",
-      "job_type": "fulltime, contract, internship",
-      "is_remote": false,
-      "work_arrangement": "On-site",
-      "emails": "",
-      "ats": "Indeed"
-    }
-  ]
+  "new_jobs": []
 }
