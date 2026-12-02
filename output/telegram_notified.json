@@ -323,6 +323,7 @@
     "fed6b6c52e62ef09e2fd9ca6e6ce065d66e36306bc2b75627465513e953a0bae",
     "fee4d090044b255931a082c15e41faadf4f9d5be4c969f499a203cff568d2916",
     "ffbbcc6d18944ea46619b9f4368a9e277b7ff77b75f1f2a793be390868c23247",
+    "ffede4761f3de25fddfd0bed1eab76bd05ef3c0c620a9bcd8f35506b8eb4e39a",
     "fileneresearchinstitute|audiencecontentstrategydirectorfilenewitxorco||httpswwwlinkedincomjobsview4463919758",
     "golinketchum|associatecreativedirector||httpswwwlinkedincomjobsview4464808195",
     "snapinc|associatecreativestrategist||httpswwwlinkedincomjobsview4466001008",
@@ -1465,13 +1466,17 @@
     "growthub agency|creative strategist|worldwide": {
       "material": "||True",
       "last_sent": "2026-12-01T07:56:29.719944+00:00"
+    },
+    "onhires|senior creative strategist|europe (remote) · remote (europe) · european union": {
+      "material": "|remote|True",
+      "last_sent": "2026-12-02T02:05:43.081117+00:00"
     }
   },
   "last_run": {
-    "source_file": "remote_boards_jobs.json",
+    "source_file": "careerops_ats_jobs.json",
     "min_fit": 0.0,
-    "discovered": 18,
-    "duplicate": 10,
+    "discovered": 2,
+    "duplicate": 0,
     "geography": 0,
     "remote": 0,
     "restricted": 0,
@@ -1479,17 +1484,15 @@
     "domain": 0,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 1,
+    "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 2,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0,
-    "country_restricted": 3,
-    "language_required": 1,
-    "wrong_role": 1
+    "country_restricted": 1
   }
 }
