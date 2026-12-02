@@ -16,6 +16,7 @@
     "0b1e9ab1b577ef0c7ab4919c4351900a68f0ff27ec63d821aed274c72bdce9d4",
     "0bf1a9315d306158c71c936612262646be68ab1350be737db3fceaf83e6efda4",
     "0bf8eb82beb1085e3d6533d3a2444430a0a4f7eee201775df8516ed32da046e1",
+    "0d5c161e1915ca7b6d2010f79ec78daf1702e8dff56b8e4e8c07cf0861136dd3",
     "0e67a26ff5ccae1fe50ef7606b03db28c61316e65ba2c6ad223e8a9c537a3387",
     "0ea82b4228bbbce31e79e67b8230cdccb7308b08ed2b052a7bee8acb08d8103c",
     "0f5b300f8096a27b244681633471455ab8c440f97d565d1e460dfc3db7afdcbe",
@@ -1470,12 +1471,16 @@
     "onhires|senior creative strategist|europe (remote) · remote (europe) · european union": {
       "material": "|remote|True",
       "last_sent": "2026-12-02T02:05:43.081117+00:00"
+    },
+    "sentientgeeks|content director - brand storytelling & creative strategy|dubai, united arab emirates": {
+      "material": "$5000–$8000/mo|On-site|False",
+      "last_sent": "2026-12-02T08:17:16.264881+00:00"
     }
   },
   "last_run": {
-    "source_file": "google_jobs.json",
+    "source_file": "indeed_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
+    "discovered": 2,
     "duplicate": 0,
     "geography": 0,
     "remote": 0,
@@ -1489,9 +1494,10 @@
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "wrong_role": 1
   }
 }
