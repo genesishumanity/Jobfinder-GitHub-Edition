@@ -269,6 +269,7 @@
     "c8d60c39522458765879614a7ea645de2904054f38088b84a9b2186c7ebb1812",
     "c956a058f73c18310e45ab1610982422e00e821b38a1eb4f7bd4d1b40fda52f5",
     "ca36282e826ef907d26eb02ada5220754fa044d6753fb0e6d56b653bce43d827",
+    "ca79e20fdbe1551b7358b2bf3e729734b763fdb8530de41c009a3ea240452cde",
     "caeba3a133c12812fb1be3811bad986b2abc77413b4f68950b961b4653fc454f",
     "cbf3e51edde019b3fbaa034d325973265c356d08583dae02d4b85d93f367a29f",
     "cc5595986163da08600f2d9352a4945f5803a8325065508e018b41b803aa361c",
@@ -1485,13 +1486,17 @@
     "sumwon studios|creative director, founder's office|dubai, united arab emirates": {
       "material": "||",
       "last_sent": "2026-12-03T04:15:24.170726+00:00"
+    },
+    "samsara|creative director|anywhere in the world": {
+      "material": "||True",
+      "last_sent": "2026-12-03T13:55:04.590889+00:00"
     }
   },
   "last_run": {
-    "source_file": "indeed_jobs.json",
+    "source_file": "remote_boards_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
-    "duplicate": 0,
+    "discovered": 16,
+    "duplicate": 10,
     "geography": 0,
     "remote": 0,
     "restricted": 0,
@@ -1499,14 +1504,16 @@
     "domain": 0,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 0,
+    "off_mission_role": 1,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "country_restricted": 3,
+    "language_required": 1
   }
 }
