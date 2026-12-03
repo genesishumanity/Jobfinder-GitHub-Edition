@@ -315,7 +315,9 @@
     "f4059d3223c4eb712348510d4753053156ccc88a8789de34cdb0d0fd8e9161e2",
     "f41d2cabcb06c0087c92687884354b097a9c5acaee9ade337da7bf97bbebc706",
     "f61fda107e55daa9abcc56500f828406e74eb504da4be44a3f4a10c18297c2d1",
+    "f6ad0a8de58cde34b3976ddc631e2d39bf95b4c8241be9e90ed08b36555b0a6c",
     "f6dfd5bdee21f57ac7e547e84ea4f7cf55a5415917091db33978bc7ce516cb95",
+    "fa3a4b10ee5531e3d311bf3acc9a0ad5e716fa2244e904d9130025522d2211d7",
     "fa485288b55811ce0cc4744dcb4b35e3773f1621b26b2326837b7be70d434b08",
     "fb55442a884143c9d5e044244b464dc100bdf0ca83c8173bd4f611d949b12b41",
     "fb5b6c70c516d6d1dbe44f4be71003eff84864b49a2f0f12a299fb91b06fce1c",
@@ -1475,31 +1477,38 @@
     "sentientgeeks|content director - brand storytelling & creative strategy|dubai, united arab emirates": {
       "material": "$5000–$8000/mo|On-site|False",
       "last_sent": "2026-12-02T08:17:16.264881+00:00"
+    },
+    "confidential|marketing & creative lead|al ain, abu dhabi emirate, united arab emirates": {
+      "material": "||",
+      "last_sent": "2026-12-03T04:15:19.702829+00:00"
+    },
+    "sumwon studios|creative director, founder's office|dubai, united arab emirates": {
+      "material": "||",
+      "last_sent": "2026-12-03T04:15:24.170726+00:00"
     }
   },
   "last_run": {
-    "source_file": "remote_boards_jobs.json",
+    "source_file": "linkedin_jobs.json",
     "min_fit": 0.0,
-    "discovered": 18,
-    "duplicate": 12,
-    "geography": 0,
-    "remote": 0,
+    "discovered": 30,
+    "duplicate": 0,
+    "geography": 1,
+    "remote": 16,
     "restricted": 0,
     "language": 0,
     "domain": 0,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 1,
+    "off_mission_role": 9,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 2,
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0,
-    "country_restricted": 3,
-    "language_required": 1,
-    "wrong_role": 1
+    "wrong_role": 1,
+    "country_restricted": 1
   }
 }
