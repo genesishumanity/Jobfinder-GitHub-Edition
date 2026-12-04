@@ -1,6 +1,6 @@
 # 🟦 Indeed — Creative Leadership Roles
-*Last updated: 2026-12-03 12:54 UTC*
+*Last updated: 2026-12-04 09:01 UTC*
 
-**0 new role(s)** since last run · 5 total in last 168h
+**0 new role(s)** since last run · 3 total in last 168h
 
 No new roles since the last run.
