@@ -73,6 +73,7 @@
     "31d6f3c4f0ef46ad31638f019b3004cee417c3da2df391745138e7851314c425",
     "32c6779c79610d39fc6630f6221dd6f8ad20dc93a23fd1be2bf2cd8a31367f04",
     "3388bb382b49a926a2f96671fc8f7ab5aefa223887b854515977685fd103a401",
+    "3455f0598787964f634edf79434807af74b2f36405cec93ddb7438a3fd46fa2f",
     "34583679523f1bc47393ae8c144e0edc9c4255e7a3867585dddba2fd846f616e",
     "349b8f27bb127606649a11f50c02a231573c5641ac311ed2d90146a32b7ba277",
     "3500b69ab0036745f63c33683864b1a585ab76e8e21946bfc6baa8a564346847",
@@ -1490,13 +1491,17 @@
     "samsara|creative director|anywhere in the world": {
       "material": "||True",
       "last_sent": "2026-12-03T13:55:04.590889+00:00"
+    },
+    "pendo|creative director, narrative|anywhere in the world": {
+      "material": "||True",
+      "last_sent": "2026-12-04T09:19:38.523910+00:00"
     }
   },
   "last_run": {
-    "source_file": "indeed_jobs.json",
+    "source_file": "remote_boards_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
-    "duplicate": 0,
+    "discovered": 19,
+    "duplicate": 12,
     "geography": 0,
     "remote": 0,
     "restricted": 0,
@@ -1504,14 +1509,17 @@
     "domain": 0,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 0,
+    "off_mission_role": 1,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "country_restricted": 3,
+    "language_required": 1,
+    "wrong_role": 1
   }
 }
