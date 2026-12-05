@@ -1,5 +1,5 @@
 # 🔎 Google Jobs — Creative Leadership Roles
-*Last updated: 2026-12-04 15:17 UTC*
+*Last updated: 2026-12-05 15:54 UTC*
 
 **0 new role(s)** since last run · 20 total in last 168h
 
