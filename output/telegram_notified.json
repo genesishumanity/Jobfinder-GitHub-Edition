@@ -148,6 +148,7 @@
     "66108eec87c72ad52cd32943cb9bff8b25d99be77e995849edf8a2e3731f6df3",
     "6643c6a2a0c5fade10e211aad782ab9ad314edede45728c6b32d5992d571e0f3",
     "672187185730c3f26ef14675c11ef2e20d077fd0042f0e0960c33a9675881167",
+    "68982fe179dab48b828d5467f63dd35cce5dc7cb8c2839abb8ae8c6c280b2439",
     "68b1d5fc19f7aea36e897a9e668f1272a04deaa70b6248fdff2319db6180b35c",
     "69279272f447c10eaf6ca75bb71bcf0522db4aa416cde50b2a4003f64f91b784",
     "693056e13fa2668de9b3eaa9ad3ec7a17ad002cb1263b936de681cc5b0ecfa89",
@@ -224,6 +225,7 @@
     "a5e59f92c6d2f47d218967b27b89e4be4956ac14ed4c9a16a1f05fb069218fc2",
     "a618e7a86fe4ac64ae1d90639338cfdab653baf0203bb0381497e93df2810dd7",
     "a6249cc6d440452d0f2d08f8b2d36e1a1b522695158f2612f49a9f8f4db5c151",
+    "a813b018b4dfa4d7aae1d72c034e47a3712c1cc02b05e3d80388104268f69f03",
     "a86cb9da37951dcd37e9c672c036fd82e50d607d6629ec957649422c6f87222a",
     "a8a75911610126910443468310441b84ff341b632bbd691e0370506be8190571",
     "aa21db1d87664d517aee9e0e748e09f3fddea676b09d690409813408d0453966",
@@ -1500,13 +1502,21 @@
     "ruby-labs|senior creative producer|poland · north macedonia · kazakhstan · montenegro · european union · ukraine · serbia · georgia · remote": {
       "material": "|remote|True",
       "last_sent": "2026-12-04T14:43:26.365420+00:00"
+    },
+    "blogseo|creative strategist (freelance / contractor)|worldwide": {
+      "material": "1500-5000 USD||True",
+      "last_sent": "2026-12-08T05:48:29.250453+00:00"
+    },
+    "pendo|creative producer|anywhere in the world": {
+      "material": "||True",
+      "last_sent": "2026-12-08T05:48:33.314398+00:00"
     }
   },
   "last_run": {
-    "source_file": "indeed_jobs.json",
+    "source_file": "remote_boards_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
-    "duplicate": 0,
+    "discovered": 18,
+    "duplicate": 10,
     "geography": 0,
     "remote": 0,
     "restricted": 0,
@@ -1514,14 +1524,16 @@
     "domain": 0,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 0,
+    "off_mission_role": 1,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 2,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "country_restricted": 4,
+    "wrong_role": 1
   }
 }
