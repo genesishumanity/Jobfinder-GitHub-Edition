@@ -167,6 +167,7 @@
     "75fd325cc2d34ef02abb0da51707dd5b58208c2f3e9593cf56b12646f5231bbc",
     "763b6f38acfaba760733d282f8d852f016389ac9e6c885751d4c989181059be2",
     "763c1e5f7897cc68b8894320336865280dd69c333abbf9299a79df64da256701",
+    "7676c3f5cbd9cba2132a0f840c054ea8df3fc1c28936e1f808153eda0215e2e3",
     "76a5328a22163391092b8c3f5562d3e70a33ec03aab7242f7ae94203996e0c28",
     "76fe3ef27cb0368e04237afd13e3d6a28b33326fb4c6dcd6feca3355f229ff85",
     "77026877345971723a79c08168714fda49af7df15be5ecbd475e16ebd001204e",
@@ -1510,12 +1511,16 @@
     "pendo|creative producer|anywhere in the world": {
       "material": "||True",
       "last_sent": "2026-12-08T05:48:33.314398+00:00"
+    },
+    "talir group|creative director|dubai, united arab emirates": {
+      "material": "|On-site|False",
+      "last_sent": "2026-12-08T22:06:05.681054+00:00"
     }
   },
   "last_run": {
-    "source_file": "google_jobs.json",
+    "source_file": "indeed_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
+    "discovered": 2,
     "duplicate": 0,
     "geography": 0,
     "remote": 0,
@@ -1529,9 +1534,10 @@
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "wrong_role": 1
   }
 }
