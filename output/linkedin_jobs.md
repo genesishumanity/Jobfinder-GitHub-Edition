@@ -1,124 +1,129 @@
 # 🔥 LinkedIn — Creative Leadership Roles
-*Last updated: 2026-12-03 04:15 UTC*
+*Last updated: 2026-12-10 20:10 UTC*
 
-**30 new role(s)** since last run · 42 total in last 168h
+**31 new role(s)** since last run · 32 total in last 168h
 
-### [Senior Creative Strategist (w/m/d)](https://www.linkedin.com/jobs/view/4495188780/) — ENKIME
+### [Creative Producer](https://www.linkedin.com/jobs/view/4499640735/) — Bold Magazine
+- 📍 **Location:** London, England, United Kingdom
+- 🕒 **Posted:** 2026-12-10
+
+### [Senior Brand & Creative Lead](https://www.linkedin.com/jobs/view/4498760269/) — Professional Triathletes Organisation
+- 📍 **Location:** Greater London, England, United Kingdom
+- 🕒 **Posted:** 2026-12-10
+
+### [Creative Strategist](https://www.linkedin.com/jobs/view/4498733017/) — Pivotal London
+- 📍 **Location:** Greater London, England, United Kingdom
+- 🕒 **Posted:** 2026-12-10
+
+### [Paid Social Creative Strategy Lead (all genders)](https://www.linkedin.com/jobs/view/4500893296/) — HelloFresh
 - 📍 **Location:** Berlin, Berlin, Germany
-- 🕒 **Posted:** 2026-12-02
+- 🕒 **Posted:** 2026-12-10
 
-### [Technical Program Manager, Prototyping and Creative Incubation, Google Arts and Culture](https://www.linkedin.com/jobs/view/4496949866/) — Google
+### [Social Media & Content Lead — Multi-Brand](https://www.linkedin.com/jobs/view/4499713461/) — Langford Staffing
+- 📍 **Location:** Dubai, Dubai, United Arab Emirates
+- 🕒 **Posted:** 2026-12-10
+
+### [Senior Video Editor & Creative Lead](https://www.linkedin.com/jobs/view/4498750048/) — Lunasol Marketing Agency
+- 📍 **Location:** Dubai, Dubai, United Arab Emirates
+- 🕒 **Posted:** 2026-12-10
+
+### [Creative Technologist](https://www.linkedin.com/jobs/view/4499369878/) — Google
 - 📍 **Location:** London, England, United Kingdom
-- 🕒 **Posted:** 2026-12-02
+- 🕒 **Posted:** 2026-12-09
 
-### [Senior Art Director / Creative Director - AI Fashion Production (m|w|d)](https://www.linkedin.com/jobs/view/4361170203/) — Wiethe Content GmbH
+### [Creative Technologist, Google DeepMind](https://www.linkedin.com/jobs/view/4499363219/) — Google
+- 📍 **Location:** London, England, United Kingdom
+- 🕒 **Posted:** 2026-12-09
+
+### [Creative Producer (all genders) STOKED - LABSxSTUDIOS / Marketing Labs – Universal Music GmbH](https://www.linkedin.com/jobs/view/4489798644/) — Universal Music Deutschland
+- 📍 **Location:** Berlin, Berlin, Germany
+- 🕒 **Posted:** 2026-12-09
+
+### [Creative Director (Video & Social)](https://www.linkedin.com/jobs/view/4500409795/) — Reach AI
+- 📍 **Location:** Lisboa, Lisbon, Portugal
+- 💰 **Salary:** $85K to $110K
+- 🕒 **Posted:** 2026-12-09
+
+### [Content Strategy Manager - Arabic Speaking](https://www.linkedin.com/jobs/view/4499308961/) — Pink Camel Recruitment
+- 📍 **Location:** Dubai, United Arab Emirates
+- 🕒 **Posted:** 2026-12-09
+
+### [Specialist - AI Video & Agentic Automation](https://www.linkedin.com/jobs/view/4500248670/) — Binghatti
+- 📍 **Location:** Dubai, United Arab Emirates
+- 🕒 **Posted:** 2026-12-09
+
+### [Senior Creative Designer](https://www.linkedin.com/jobs/view/4499833133/) — Float Health Brasil
+- 📍 **Location:** Lisboa, Lisbon, Portugal
+- 🕒 **Posted:** 2026-12-08
+
+### [Creative Lead](https://www.linkedin.com/jobs/view/4496877335/) — Confidentiel
+- 📍 **Location:** Abu Dhabi, Abu Dhabi Emirate, United Arab Emirates
+- 🕒 **Posted:** 2026-12-08
+
+### [Creative AI Lead (m|w|d)](https://www.linkedin.com/jobs/view/4490405292/) — Wiethe Content GmbH
 - 📍 **Location:** Bremen, Bremen, Germany
-- 🕒 **Posted:** 2026-12-02
+- 🕒 **Posted:** 2026-12-08
 
-### [Creative Producer – LIVE EVENTS & EXPO](https://www.linkedin.com/jobs/view/4496699990/) — DRPG
-- 📍 **Location:** Cologne, North Rhine-Westphalia, Germany
-- 🕒 **Posted:** 2026-12-02
+### [Associate Creative Director](https://www.linkedin.com/jobs/view/4482940663/) — Publicis Groupe Middle East
+- 📍 **Location:** Dubai, Dubai, United Arab Emirates
+- 🕒 **Posted:** 2026-12-08
 
-### [Creative Director Branding (f/m/d)- Schwerpunkt MCG & Fashion](https://www.linkedin.com/jobs/view/4487788092/) — Mutabor
-- 📍 **Location:** Greater Hamburg Area
-- 🕒 **Posted:** 2026-12-02
+### [Senior Creative Strategist – Paid Social / Online Video (m/f/d)](https://www.linkedin.com/jobs/view/4490283561/) — AutoScout24
+- 📍 **Location:** Berlin, Berlin, Germany
+- 🕒 **Posted:** 2026-12-07
 
-### [Creative Strategist, Elgato](https://www.linkedin.com/jobs/view/4464302437/) — Corsair
+### [ONVO AI Creative Designer (Visual & Video) - Munich, Germany](https://www.linkedin.com/jobs/view/4487474074/) — NIO
 - 📍 **Location:** Munich, Bavaria, Germany
-- 🕒 **Posted:** 2026-12-02
+- 🕒 **Posted:** 2026-12-07
 
-### [Creative Producer](https://www.linkedin.com/jobs/view/4496766458/) — Jungle Creations
+### [Creative Lead](https://www.linkedin.com/jobs/view/4498402326/) — Hellopublic
+- 📍 **Location:** Amsterdam, North Holland, Netherlands
+- 🕒 **Posted:** 2026-12-07
+
+### [Creative Strategist - Performance & Brand](https://www.linkedin.com/jobs/view/4497790887/) — Ucademy
+- 📍 **Location:** Madrid, Community of Madrid, Spain
+- 🕒 **Posted:** 2026-12-06
+
+### [Creative Producer](https://www.linkedin.com/jobs/view/4497707875/) — Derek Rose
 - 📍 **Location:** London, England, United Kingdom
-- 🕒 **Posted:** 2026-12-01
+- 🕒 **Posted:** 2026-12-05
 
-### [Marketing & Creative Lead](https://www.linkedin.com/jobs/view/4494816591/) — Confidential
-- 📍 **Location:** Al Ain, Abu Dhabi Emirate, United Arab Emirates
-- 🕒 **Posted:** 2026-12-01
-
-### [Creative Strategist für Paid Social (m/w/d)](https://www.linkedin.com/jobs/view/4496705264/) — Freiheit Media GmbH
-- 📍 **Location:** Hamburg, Hamburg, Germany
-- 🕒 **Posted:** 2026-12-01
-
-### [AI Creative Video Producer](https://www.linkedin.com/jobs/view/4496746448/) — Alchemia Studio
-- 📍 **Location:** Marbella, Andalusia, Spain
-- 🕒 **Posted:** 2026-12-01
-
-### [Creative Producer (m/w/d)](https://www.linkedin.com/jobs/view/4489114539/) — Picnic Technologies
-- 📍 **Location:** Düsseldorf, North Rhine-Westphalia, Germany
-- 🕒 **Posted:** 2026-12-01
-
-### [Content Strategist - Copywriting AR/EN](https://www.linkedin.com/jobs/view/4496754211/) — PRYPCO
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-01
-
-### [Creative Director, Founder's Office](https://www.linkedin.com/jobs/view/4494814652/) — SUMWON STUDIOS
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-01
-
-### [Creative Content & Brand Marketing Specialist – Aesthetics & Beauty](https://www.linkedin.com/jobs/view/4494814665/) — Salus Clinic
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-01
-
-### [Account Director - Creative Agency](https://www.linkedin.com/jobs/view/4496772650/) — GEN PLUS Group
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-01
-
-### [AI-Driven Web & Digital Marketing Specialist](https://www.linkedin.com/jobs/view/4494830067/) — Caticx Technology
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-01
-
-### [Performance Marketing Specialist (D2C)](https://www.linkedin.com/jobs/view/4494818621/) — I Know A Guy
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-01
-
-### [Creative Strategist](https://www.linkedin.com/jobs/view/4495691766/) — Bold Magazine
-- 📍 **Location:** London, England, United Kingdom
-- 🕒 **Posted:** 2026-11-30
-
-### [Senior Global Lead - Creative & Content (m/w/d)](https://www.linkedin.com/jobs/view/4494579617/) — seca GmbH & Co. KG
-- 📍 **Location:** Hamburg, Hamburg, Germany
-- 🕒 **Posted:** 2026-11-30
-
-### [Creative Lead - Tangle Teezer](https://www.linkedin.com/jobs/view/4496243243/) — BIC
-- 📍 **Location:** London, England, United Kingdom
-- 🕒 **Posted:** 2026-11-30
-
-### [Creative Design Lead](https://www.linkedin.com/jobs/view/4496345682/) — Boots UK
-- 📍 **Location:** London Area, United Kingdom
-- 🕒 **Posted:** 2026-11-30
-
-### [Brand Marketing and Creative Generalist at Sports Collectibles startup (£45-50k)](https://www.linkedin.com/jobs/view/4496337063/) — Jumpstart
-- 📍 **Location:** London Area, United Kingdom
-- 🕒 **Posted:** 2026-11-30
-
-### [Senior AI Creative Designer (all genders)](https://www.linkedin.com/jobs/view/4496518827/) — Holidu
-- 📍 **Location:** Munich, Bavaria, Germany
-- 🕒 **Posted:** 2026-11-30
-
-### [Creative Strategist | Paid Social & Performance Marketing](https://www.linkedin.com/jobs/view/4461057715/) — Bono
-- 📍 **Location:** Amsterdam Area
-- 🕒 **Posted:** 2026-11-30
-
-### [Senior Creative Designer – Brand & Visual Innovation](https://www.linkedin.com/jobs/view/4496320976/) — Acme Services
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-11-30
-
-### [Digital Marketing Strategist - Dubai Based](https://www.linkedin.com/jobs/view/4496229452/) — Acquisit
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-11-30
-
-### [AI Creative (m|w|d)](https://www.linkedin.com/jobs/view/4496079072/) — Wiethe Content GmbH
+### [Creative Technologist (m|w|d)](https://www.linkedin.com/jobs/view/4498874338/) — Wiethe Content GmbH
 - 📍 **Location:** Bremen, Bremen, Germany
-- 🕒 **Posted:** 2026-11-29
+- 🕒 **Posted:** 2026-12-05
 
-### [Senior Creative Planner](https://www.linkedin.com/jobs/view/4487306613/) — Wise
-- 📍 **Location:** London Area, United Kingdom
-- 🕒 **Posted:** 2026-11-28
+### [Brand & Creative Lead](https://www.linkedin.com/jobs/view/4496170397/) — Simmer
+- 📍 **Location:** Greater London, England, United Kingdom
+- 🕒 **Posted:** 2026-12-05
 
-### [Lead Brand Designer, Experiential](https://www.linkedin.com/jobs/view/4488188123/) — Synthesia
-- 📍 **Location:** Munich, Bavaria, Germany
-- 🕒 **Posted:** 2026-11-27
-
-### [Creative Strategist Italien 100% (m/w/d)](https://www.linkedin.com/jobs/view/4493835151/) — SHEKO
+### [Senior Creative Strategist im E-Commerce 100% (m/w/d)](https://www.linkedin.com/jobs/view/4498853533/) — SHEKO
 - 📍 **Location:** Hamburg, Hamburg, Germany
-- 🕒 **Posted:** 2026-11-26
+- 🕒 **Posted:** 2026-12-05
+
+### [Creative Technologist, AV Experience Required](https://www.linkedin.com/jobs/view/4482719643/) — AVI-SPL Middle East
+- 📍 **Location:** Dubai, Dubai, United Arab Emirates
+- 🕒 **Posted:** 2026-12-05
+
+### [Creative Strategy Lead - SB](https://www.linkedin.com/jobs/view/4496107398/) — FLIGHTSTORY
+- 📍 **Location:** London Area, United Kingdom
+- 🕒 **Posted:** 2026-12-04
+
+### [Performance Creative Strategist](https://www.linkedin.com/jobs/view/4497527369/) — Quantum
+- 📍 **Location:** London Area, United Kingdom
+- 🕒 **Posted:** 2026-12-04
+
+### [Creative Performance Strategist](https://www.linkedin.com/jobs/view/4497507566/) — Major Players | B Corp™
+- 📍 **Location:** London Area, United Kingdom
+- 🕒 **Posted:** 2026-12-04
+
+### [Creative Lead Stumble Guys](https://www.linkedin.com/jobs/view/4448620763/) — Scopely
+- 📍 **Location:** Barcelona, Catalonia, Spain
+- 🕒 **Posted:** 2026-12-04
+
+### [Head of Creative](https://www.linkedin.com/jobs/view/4498528282/) — Element MEA
+- 📍 **Location:** Dubai, Dubai, United Arab Emirates
+- 🕒 **Posted:** 2026-12-04
+
+### [Senior Creative Retail Design Manager](https://www.linkedin.com/jobs/view/4495794037/) — Discovered MENA
+- 📍 **Location:** Dubai, United Arab Emirates
+- 🕒 **Posted:** 2026-12-04
