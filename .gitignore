@@ -6,6 +6,7 @@ candidate_profile.md
 resume.md
 resume.txt
 shortlist.*
+applied_jobs.local.json
 
 # ── Fork-owner customization ──────────────────────────────────────────────────
 # Upstream never commits these so pulling upstream never creates merge conflicts.

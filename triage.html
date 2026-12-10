@@ -462,6 +462,7 @@
       placeholder="Search titles, companies, locations…" />
     <button type="button" class="iconbtn" id="clear-filters">Clear filters</button>
     <button type="button" class="iconbtn" id="export-csv" title="Download visible jobs with status and notes">Export CSV</button>
+    <button type="button" class="iconbtn" id="export-applied" title="Download applied job URLs privately">Export Applied</button>
   </div>
   <div class="controls-row">
     <span class="pillgroup-label">View</span>
@@ -1744,6 +1745,25 @@
     toast(`Exported ${rows.length} visible job${rows.length === 1 ? '' : 's'}`);
   }
 
+  function exportApplied() {
+    const closed = new Set(['applied', 'interview', 'offer']);
+    const urls = new Set(Object.keys(state.triage).filter(url => closed.has(state.triage[url])));
+    for (const job of state.jobs) {
+      if (urls.has(job.url) && job.direct_url) urls.add(job.direct_url);
+    }
+    const values = [...urls].filter(url => /^https?:\/\//i.test(url)).sort();
+    const blob = new Blob([JSON.stringify({ urls: values }, null, 2) + '\n'], { type: 'application/json' });
+    const a = document.createElement('a');
+    const href = URL.createObjectURL(blob);
+    a.href = href;
+    a.download = 'applied_jobs.local.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    toast('Downloaded private applied job URLs');
+  }
+
   function jobForUrl(url) {
     return VIEW.find(j => j.url === url) || state.jobs.find(j => j.url === url) || null;
   }
@@ -2416,6 +2436,7 @@
     copy(applicationPacket(selected));
   };
   $('export-csv').onclick = exportVisibleCsv;
+  $('export-applied').onclick = exportApplied;
 
   function moveFocus(delta) {
     if (!RENDERED.length) return;

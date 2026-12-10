@@ -15,6 +15,8 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+import video_mission
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUTPUT = os.path.join(ROOT, "output")
 STATE_PATH = os.path.join(OUTPUT, "telegram_notified.json")
@@ -161,6 +163,9 @@ ALLOWED_SOURCE_DOMAINS = re.compile(
     r"(?:^|\.)indeed\.com$|"
     r"(?:^|\.)greenhouse\.io$|"
     r"(?:^|\.)lever\.co$|"
+    r"^apply\.workable\.com$|"
+    r"(?:^|\.)applytojob\.com$|"
+    r"(?:^|\.)pinpointhq\.com$|"
     r"(?:^|\.)ashbyhq\.com$|"
     r"(?:^|\.)myworkdayjobs\.com$|"
     r"(?:^|\.)remoteok\.com$|"
@@ -288,13 +293,13 @@ def material_changed(previous, current):
     return any(n and n != o for o, n in zip(old, new))
 
 
-def fit(job):
+def fit(job, network=True):
     # Optional real semantic score (Gemini) when GEMINI_API_KEY + CANDIDATE_PROFILE
     # are configured; falls back to the keyword-weighted score below on any
     # failure or when not configured, so delivery never depends on it.
     try:
         from gemini_scorer import score_job
-        gemini_score = score_job(job)
+        gemini_score = score_job(job) if network else None
         if gemini_score is not None:
             return gemini_score
     except Exception as exc:
@@ -546,13 +551,26 @@ def contact_links(job):
     return "👤 Kime yaz:\n" + "\n".join(links)
 
 
-def label(job, score=None):
+def label(job, score=None, video_mode=False):
     salary = str(job.get("salary", "")).strip()
     location = str(job.get("location", "")).strip() or "Remote details not stated"
     source = str(job.get("ats", "")).strip() or "source"
     url = str(job.get("direct_url", "")).strip() or str(job.get("url", "")).strip()
     score_line = f"Fit: {score:.0f}/100" if score is not None else "Fit: değerlendirilmedi"
     tags = landing_signals(job)
+    if video_mode:
+        geo = "Türkiye uygunluğu ilanda belirtilmiş" if video_mission.location_decision(job) == "turkey" else "Dünya çapında uzaktan"
+        return "\n".join(line for line in (
+            "🔎 YENİ KURGU/PRODÜKSİYON İLANI",
+            f"{job.get('title', 'Untitled')} — {job.get('company', 'Unknown company')}",
+            f"Konum: {location} · {geo}",
+            f"Maaş: {salary or 'belirtilmemiş'}",
+            f"Kaynak: {source} · {score_line}",
+            "Yayın: " + str(job.get("posted_at") or job.get("date_posted") or "belirtilmemiş"),
+            " · ".join(tags),
+            "Portfolyo: İlanla en çok örtüşen bitmiş kurguyu doğrudan linkle.",
+            url,
+        ) if line)
     return "\n".join([
         "⚡ HIZLI SONUÇ ADAYI" if tags else "🔎 YENİ FIRSAT",
         "⚡ " + " · ".join(tags) if tags else "",
@@ -594,13 +612,29 @@ def send(text):
 
 
 def main():
+    if "--test" in sys.argv and "--dry-run" in sys.argv:
+        print("Choose --test or --dry-run, not both.")
+        return 2
     if "--test" in sys.argv:
         sys.exit(0 if send("✅ JobFinder GitHub Edition Telegram bağlantısı çalışıyor.") else 1)
 
-    if len(sys.argv) != 2:
-        print("Usage: python telegram_notify.py output/<source>_jobs.json")
+    args = sys.argv[1:]
+    dry_run = "--dry-run" in args
+    args = [argument for argument in args if argument != "--dry-run"]
+    if len(args) != 1:
+        print("Usage: python telegram_notify.py [--dry-run] output/<source>_jobs.json")
         return 2
 
+    video_mode = video_mission.enabled(load_json(CONFIG_PATH, {}))
+    applied = set()
+    if video_mode:
+        try:
+            applied = video_mission.applied_keys(
+                video_mission.ROOT / "applied_jobs.local.json", os.environ.get("JOBFINDER_APPLIED_JOBS")
+            )
+        except (OSError, ValueError):
+            print("::error::Invalid applied jobs list; no messages sent.")
+            return 2
     notify_cfg = config()
     try:
         min_fit = float(notify_cfg.get("telegram_min_fit", notify_cfg.get("min_fit", 0)) or 0)
@@ -611,7 +645,7 @@ def main():
     except (TypeError, ValueError):
         per_run_cap = 30
 
-    data = load_json(sys.argv[1], {})
+    data = load_json(args[0], {})
     new_jobs = data.get("new_jobs", [])
     state = load_json(STATE_PATH, {"ids": [], "records": {}})
     sent_ids = set(state.get("ids", []))
@@ -622,17 +656,27 @@ def main():
     counts = dict(discovered=len(new_jobs), duplicate=0, geography=0, remote=0, restricted=0,
                   language=0, domain=0, gig_marketplace=0, untrusted_source=0, off_mission_role=0, on_camera_gig=0, dead_link=0, low_fit=0, capped=0, delivered=0, failed=0)
     from delivery_ledger import Ledger, receipt_key
-    ledger = Ledger() if os.environ.get("GITHUB_ACTIONS") == "true" else None
+    ledger = Ledger() if not dry_run and os.environ.get("GITHUB_ACTIONS") == "true" else None
     counts["pending_reconciliation"] = 0
     counts["ledger_errors"] = 0
 
+    counts.update(already_applied=0, location_unverified=0, would_deliver=0)
     candidates = []
     for job in new_jobs:
-        if not target_location_allowed(job):
+        if video_mode and video_mission.already_applied(job, applied):
+            counts["already_applied"] += 1
+            continue
+        if video_mode:
+            geo = video_mission.location_decision(job)
+            if geo not in ("turkey", "worldwide"):
+                reason = {"not_remote": "remote", "country_restricted": "restricted"}.get(geo, "location_unverified")
+                counts[reason] += 1
+                continue
+        if not video_mode and not target_location_allowed(job):
             counts["geography"] += 1
-        elif not remote_plausible(job):
+        elif not video_mode and not remote_plausible(job):
             counts["remote"] += 1
-        elif international_remote_status(job).startswith("⛔"):
+        elif not video_mode and international_remote_status(job).startswith("⛔"):
             counts["restricted"] += 1
         else:
             from final_filter import language_blocked, dead_link
@@ -642,19 +686,20 @@ def main():
                 counts["domain"] += 1
             elif gig_marketplace_blocked(job):
                 counts["gig_marketplace"] += 1
-            elif off_mission_role(job):
+            elif (not video_mission.role_matches(job.get("title")) if video_mode else off_mission_role(job)):
                 counts["off_mission_role"] += 1
             elif on_camera_gig_blocked(job):
                 counts["on_camera_gig"] += 1
-            elif precision_blocked(job):
+            elif not video_mode and precision_blocked(job):
                 reason = precision_blocked(job)
                 counts[reason] = counts.get(reason, 0) + 1
             elif language_blocked(job):
                 counts["language"] += 1
-            elif dead_link(job):
+            elif not dry_run and dead_link(job):
                 counts["dead_link"] += 1
             else:
-                score = float(fit(job))
+                score = float(video_mission.candidate_score(job) if video_mode else
+                              (fit(job, network=False) if dry_run else fit(job)))
                 if score < min_fit:
                     counts["low_fit"] += 1
                 else:
@@ -662,7 +707,7 @@ def main():
 
     # Fast-landing roles first (contract, worldwide, fresh), then fit.
     candidates.sort(key=lambda pair: (
-        PRIORITY_RANK[role_brief(pair[1])["priority"]],
+        pair[0] if video_mode else PRIORITY_RANK[role_brief(pair[1])["priority"]],
         len(landing_signals(pair[1])), pair[0], bool(pair[1].get("salary")),
     ), reverse=True)
     if len(candidates) > per_run_cap:
@@ -675,6 +720,10 @@ def main():
         if (previous and not material_changed(previous["material"], fingerprint)) or (identity(job) in sent_ids and not previous):
             counts["duplicate"] += 1
             continue
+        if dry_run:
+            counts["would_deliver"] += 1
+            print(f"Would send: {job.get('title', '')} — {job.get('company', '')} ({score:.0f})")
+            continue
         receipt = receipt_key(key, fingerprint)
         if ledger:
             try:
@@ -686,7 +735,7 @@ def main():
             if claim != "claimed":
                 counts["duplicate" if claim == "sent" else "pending_reconciliation"] += 1
                 continue
-        text = label(job, score)
+        text = label(job, score, video_mode=True) if video_mode else label(job, score)
         if previous:
             text = text.replace("YENİ FIRSAT", "İLAN GÜNCELLEMESİ")
         if send(text):
@@ -704,8 +753,11 @@ def main():
             if ledger:
                 counts["pending_reconciliation"] += 1
 
+    if dry_run:
+        print("Dry-run delivery summary: " + json.dumps(counts))
+        return 0
     state["ids"] = sorted(sent_ids)
-    state["last_run"] = {"source_file": os.path.basename(sys.argv[1]), "min_fit": min_fit, **counts}
+    state["last_run"] = {"source_file": os.path.basename(args[0]), "min_fit": min_fit, **counts}
     os.makedirs(OUTPUT, exist_ok=True)
     with open(STATE_PATH, "w", encoding="utf-8") as handle:
         json.dump(state, handle, ensure_ascii=False, indent=2)

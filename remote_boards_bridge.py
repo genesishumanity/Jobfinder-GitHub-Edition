@@ -28,6 +28,7 @@ from datetime import datetime, timezone
 
 from discovery_lanes import ROLE_TERMS
 from final_filter import eligible_location
+import video_mission
 
 REMOTE_OK_API = "https://remoteok.com/api"
 REMOTIVE_API = "https://remotive.com/api/remote-jobs"
@@ -60,7 +61,7 @@ def _fetch_text(url, timeout=20):
 
 
 def role_matches(title):
-    return bool(ROLE_TERMS.search(str(title or "")))
+    return video_mission.role_matches(title) if video_mission.configured() else bool(ROLE_TERMS.search(str(title or "")))
 
 
 def geo_ok(location_text):
@@ -69,7 +70,14 @@ def geo_ok(location_text):
     # 2026-09-15, no explicit UK/EU geography proof is required (any remote
     # role is fine, including US-based ones); only an explicit onsite/hybrid
     # tag or an explicit US-only restriction rejects.
+    if video_mission.configured():
+        # Keep uncertain candidates for review; Telegram still requires proof.
+        return video_mission.location_decision({"location": location_text, "is_remote": True}) != "not_remote"
     return eligible_location({"location": str(location_text or "")})
+
+
+def default_remote_location():
+    return "Remote" if video_mission.configured() else "Worldwide"
 
 
 def fetch_remoteok():
@@ -87,13 +95,13 @@ def fetch_remoteok():
         if not isinstance(row, dict) or not row.get("id") or not row.get("position"):
             continue
         title = str(row.get("position", ""))
-        location = str(row.get("location", "") or "Worldwide")
+        location = str(row.get("location", "") or default_remote_location())
         if not role_matches(title) or not geo_ok(location):
             continue
         jobs.append({
             "company": str(row.get("company", "")).strip(),
             "title": title.strip(),
-            "location": location.strip() or "Worldwide",
+            "location": location.strip() or default_remote_location(),
             "url": str(row.get("url", "")).strip(),
             "direct_url": str(row.get("apply_url") or row.get("url", "")).strip(),
             "date_posted": str(row.get("date", ""))[:10],
@@ -128,7 +136,7 @@ def fetch_remotive():
         if not isinstance(row, dict):
             continue
         title = str(row.get("title", ""))
-        location = str(row.get("candidate_required_location", "") or "Worldwide")
+        location = str(row.get("candidate_required_location", "") or default_remote_location())
         if not role_matches(title) or not geo_ok(location):
             continue
         jobs.append({
@@ -167,7 +175,7 @@ def fetch_wwr():
             title, company = raw_title, ""
         region = str(item.findtext("region", "") or "")
         country = str(item.findtext("country", "") or "")
-        location = ", ".join(part for part in (country, region) if part) or "Worldwide"
+        location = ", ".join(part for part in (country, region) if part) or default_remote_location()
         link = str(item.findtext("link", "") or "").strip()
         if not link or not role_matches(title) or not geo_ok(location):
             continue
@@ -191,7 +199,8 @@ def fetch_himalayas():
     import urllib.parse
     jobs = []
     now = time.time()
-    for term in HIMALAYAS_TERMS:
+    terms = ("video editor", "creative producer", "video producer", "motion designer", "AI video") if video_mission.configured() else HIMALAYAS_TERMS
+    for term in terms:
         raw = _fetch_json(HIMALAYAS_SEARCH + urllib.parse.quote(term))
         if not isinstance(raw, dict):
             continue
@@ -199,7 +208,8 @@ def fetch_himalayas():
             title = str(row.get("title", ""))
             if (row.get("expiryDate") or now + 1) < now or not role_matches(title):
                 continue
-            location = ", ".join(row.get("locationRestrictions") or []) or "Worldwide"
+            restrictions = row.get("locationRestrictions") or []
+            location = ", ".join(restrictions) or default_remote_location()
             salary = ""
             if row.get("minSalary"):
                 salary = f"{row.get('minSalary')}-{row.get('maxSalary')} {row.get('currency') or ''}".strip()
@@ -213,6 +223,8 @@ def fetch_himalayas():
                 "date_posted": datetime.fromtimestamp(posted, timezone.utc).strftime("%Y-%m-%d") if posted else "",
                 "salary": salary,
                 "ats": "Himalayas",
+                # This feed is explicitly queried with country=TR.
+                "eligible_locations": restrictions or ["Turkey"],
                 "description": str(row.get("description", ""))[:4000],
                 # country=TR already limits results to roles open to Turkey-based candidates.
                 "is_remote": True,
@@ -225,13 +237,14 @@ def fetch_jobicy():
     import html
     import urllib.parse
     jobs = []
-    for tag in JOBICY_TAGS:
+    tags = ("video", "video editor", "creative producer") if video_mission.configured() else JOBICY_TAGS
+    for tag in tags:
         raw = _fetch_json(JOBICY_API + urllib.parse.quote(tag))
         if not isinstance(raw, dict):
             continue
         for row in raw.get("jobs") or []:
             title = html.unescape(str(row.get("jobTitle", "")))
-            location = str(row.get("jobGeo", "") or "Worldwide")
+            location = str(row.get("jobGeo", "") or default_remote_location())
             if not role_matches(title) or not geo_ok(location):
                 continue
             salary = ""

@@ -93,12 +93,14 @@ def _load_config() -> dict:
 
 
 from discovery_lanes import expand_config, target_location
+import video_mission
 _seed_data = _read_json(os.path.join(OUTPUT_DIR, "all_jobs.json")) or {}
 _seed_jobs = _seed_data.get("jobs", []) if isinstance(_seed_data, dict) else _seed_data
 import query_metrics
 from telegram_notify import identity as _metric_identity
 query_metrics.BASELINE.update(_metric_identity(j) for j in _seed_jobs)
 CONFIG = expand_config(_load_config(), _seed_jobs)
+VIDEO_MISSION = video_mission.enabled(CONFIG)
 
 
 def _cfg(path: str, default):
@@ -288,6 +290,8 @@ def title_matches_keywords(title: str) -> bool:
     """True if a job title matches any keyword in keywords.include and is not
     a junior/student posting (keywords.exclude). This is the config-driven
     keyword filter used by all non-LinkedIn-partition sources."""
+    if VIDEO_MISSION:
+        return video_mission.role_matches(title)
     if EXCLUDED_SENIORITY_RE.search(title):
         return False
     return bool(_KEYWORD_RE.search(title))
@@ -348,13 +352,13 @@ _US_STATE_NAMES = [
 
 
 def is_target_location(location: str) -> bool:
-    return target_location(location)
+    return target_location(location, include_turkey=VIDEO_MISSION)
 
 
 def scoped_cached_jobs(jobs: list[dict]) -> list[dict]:
     """Do not keep stale out-of-scope board data alive after a failed refresh."""
     return [job for job in jobs
-            if target_location(str(job.get("location", "")))
+            if is_target_location(str(job.get("location", "")))
             and title_matches_keywords(str(job.get("title", "")))]
 
 

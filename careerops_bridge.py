@@ -5,6 +5,7 @@ import os
 from datetime import datetime, timezone
 
 from final_filter import eligible_location
+import video_mission
 
 
 def read_json(path, fallback):
@@ -29,6 +30,18 @@ def remote_candidate(offer):
         "location": str(offer.get("location", "")),
         "description": f"{offer.get('title', '')} {offer.get('note', '')}",
     }
+    if video_mission.configured():
+        # Preserve remote leads whose country is still unclear; don't mark
+        # a country as eligible solely because an aggregator put it in a feed.
+        pseudo_job["is_remote"] = offer.get("isRemote") is True or offer.get("is_remote") is True
+        if not video_mission.role_matches(offer.get("title")):
+            return False
+        return video_mission.location_decision(pseudo_job) in ("turkey", "worldwide") or (
+            bool(video_mission.REMOTE.search(video_mission.clean(
+                pseudo_job["location"] + " " + pseudo_job["description"]
+            )))
+            and not video_mission.NO_REMOTE.search(video_mission.clean(pseudo_job["location"]))
+        )
     return eligible_location(pseudo_job)
 
 

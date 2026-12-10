@@ -128,10 +128,12 @@ def _is_local_geo(geo):
     return "dubai" in str(geo.get("location", "")).casefold()
 
 
-def target_location(location):
+def target_location(location, include_turkey=False):
     """Remote-first seed selection; reject only an explicit US-only label."""
     text = str(location or "")
-    return bool(REMOTE.search(text) or LOCAL_ALIASES.search(text)) and not US_ONLY.search(text)
+    from video_mission import TURKEY, clean
+    return bool(REMOTE.search(text) or LOCAL_ALIASES.search(text)
+                or (include_turkey and TURKEY.search(clean(text)))) and not US_ONLY.search(text)
 
 
 def _append_geo(config, source, geo):
@@ -241,10 +243,46 @@ def _bounded_geos(config, slot):
         locations["linkedin"] = picked
 
 
+def _prepare_video_mission(config, slot):
+    from video_mission import QUERIES, ROTATING, TERMS
+
+    config["profile"]["title"] = "Video Editor & Creative Producer"
+    config["profile"]["subtitle"] = "Istanbul · Remote from Türkiye"
+    keywords = config.setdefault("keywords", {})
+    keywords.update(include=list(TERMS), fuzzy_seniority=[], fuzzy_domain=[], fuzzy_exclude=[])
+    keywords["exclude"] = ["intern", "internship", "stajyer", "software engineer"]
+    config.setdefault("target_geography", {}).update(
+        require_remote=True, exclude_us=True, locations=["Türkiye", "Worldwide"]
+    )
+
+    # Keep discovery requests bounded. Eligibility is decided at delivery,
+    # not guessed from the search query or a platform's generic Remote tag.
+    terms = list(QUERIES + ROTATING[slot % len(ROTATING)])
+    for source in ("linkedin", "indeed", "glassdoor", "google_jobs", "ziprecruiter"):
+        config.setdefault("search_terms", {})[source] = terms.copy()
+    locations = config.setdefault("locations", {})
+    locations["linkedin"] = [
+        {"name": "Türkiye (remote)", "location": "Turkey", "geoId": "", "f_WT": "2"},
+        {"name": "Worldwide (remote)", "location": "Worldwide", "geoId": "92000000", "f_WT": "2"},
+    ]
+    locations["indeed"] = [{"location": "remote", "country": "Turkey"},
+                            {"location": "remote", "country": "worldwide"}]
+    locations["google_jobs"] = [{"location": "Istanbul, Turkey", "country": "Turkey"}]
+    config.setdefault("google_jobs", {})["queries"] = [f"{term} jobs" for term in terms]
+    config.setdefault("location_filter", {})["terms"] = [
+        "remote", "uzaktan", "worldwide", "anywhere", "turkey", "türkiye", "istanbul",
+        "work from home"
+    ]
+    return config
+
+
 def expand_config(config, jobs=(), slot=None):
     """Repair remote discovery and rotate bounded query/geo lanes hourly."""
-    config = _prepare_remote_first(config)
+    from video_mission import enabled
     slot = int(datetime.now(timezone.utc).timestamp() // 3600) if slot is None else slot
+    if enabled(config):
+        return _prepare_video_mission(config, slot)
+    config = _prepare_remote_first(config)
     settings = config.get("discovery_lanes", {})
     if not settings.get("enabled"):
         return config
