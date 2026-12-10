@@ -68,7 +68,8 @@ GEO_PREFIX = re.compile(
     r"where you(?:'ll| will) work|job location)\s*:\s*|"
     r"\b(?:must (?:currently )?(?:be (?:based|located|resident)|reside|live)|"
     r"hiring|only (?:hiring|accepting applicants)|(?:applicants?|candidates?) (?:based|located)|"
-    r"open to (?:applicants?|candidates?)|you(?: are| must be) (?:based|located)|remote)\s+(?:in|from)\s+(?:the\s+)?"
+    r"open to (?:applicants?|candidates?)|you(?: are| must be) (?:based|located)|"
+    r"(?:remote role|remote position|this role|this position) (?:is )?(?:based|located)|remote)\s+(?:in|from)\s+(?:the\s+)?"
 )
 GEO_SUFFIX = re.compile(
     r"\b(?:authorized|authorised|right) to work in (?:the )?(?:us|u\.s\.?|usa|united states|uk|united kingdom|eu|european union|canada)\b|"

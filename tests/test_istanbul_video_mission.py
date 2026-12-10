@@ -47,6 +47,7 @@ class VideoMissionTest(unittest.TestCase):
     def test_country_locks_override_generic_worldwide_labels(self):
         for job in (
             {"location": "Worldwide", "description": "Applicants must be located in the United States."},
+            {"location": "Anywhere in the World", "description": "<p>This is a remote role based in the United States.</p>"},
             {"location": "Remote EMEA", "description": "Location: Egypt (Cairo or remote)."},
             {"location": "Anywhere", "eligible_locations": ["Portugal", "Spain"]},
             {"location": "Remote", "description": "We're hiring remote anywhere in the EU."},
