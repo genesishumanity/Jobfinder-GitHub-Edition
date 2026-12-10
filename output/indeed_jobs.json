@@ -1,24 +1,24 @@
 {
-  "scraped_at": "2026-12-09 18:29 UTC",
+  "scraped_at": "2026-12-10 20:18 UTC",
   "total": 3,
-  "new_count": 0,
+  "new_count": 1,
   "jobs": [
     {
-      "company": "Niche Pack",
-      "title": "AI Creative Designer",
+      "company": "Wizard Immigration Services",
+      "title": "AI video creator social media executive",
       "location": "Dubai, DU, United Arab Emirates",
-      "url": "https://ae.indeed.com/viewjob?jk=88e67841f198bf62",
+      "url": "https://ae.indeed.com/viewjob?jk=0f5735c5f81ba52e",
       "direct_url": "",
-      "company_url": "https://ae.indeed.com/cmp/Niche-Pack",
-      "date_posted": "2026-12-08",
-      "description": "**About the role**  \nYou'll create visuals for our campaigns, product launches and social media using generative AI tools and design software. We're looking for someone who can take raw AI images and turn them into polished, premium brand work.\n\n**Responsibilities**\n\n* Create campaign visuals, product images and social media content using AI tools\n* Edit and refine AI-generated images in Photoshop and Illustrator so they match our brand standards\n* Produce mood boards and key visuals for new launches\n* Create short AI-assisted videos and motion graphics for social media and ads\n* Keep a consistent, luxury look across all channels\n* Work with the marketing and social media teams on campaign briefs\n\n**Requirements**\n\n* 1–4 years of experience in graphic or visual design\n* A portfolio showing AI-generated design work\n* Strong skills in Midjourney, Adobe Firefly, Photoshop and Illustrator\n* A good eye for composition, lighting and colour\n* Able to work to deadlines on several projects at once\n* Based in the UAE\n\n**Preferred**\n\n* Experience with AI video tools such as Runway, Kling or Pika\n* Experience designing for beauty, fragrance or luxury brands\n* Basic motion design skills (After Effects or similar)\n\n**How to apply**  \nApply through Indeed, or send your CV and portfolio to info@vperfumes.com with \"AI Creative Designer\" in the subject line. A portfolio is required for this role.\n\nPay: AED3,000.00 - AED6,000.00 per month\n\nWork Location: In person",
-      "salary": "$3000–$6000/mo",
+      "company_url": "https://ae.indeed.com/cmp/Wizard-Immigration-Services",
+      "date_posted": "2026-12-10",
+      "description": "Job Description – AI Video Creator & Social Media Specialist\n\n**Company:** Wizard Immigration Services  \n**Location:** Dubai, UAE\n\nWe are looking for a creative and talented **AI Video Creator & Social Media Specialist** to create engaging AI-generated videos and manage the company's social media content.\n\nKey Responsibilities:\n\n* Create professional and engaging AI-generated videos for the company's marketing and promotional activities.\n* Develop sales agent promotional videos, including AI avatar videos, voiceovers, and promotional content.\n* Create reels, short videos, and visual content for Instagram, TikTok, Facebook, and other social media platforms.\n* Handle and maintain the company's social media accounts.\n* Develop creative content to promote global visa services (UK, USA, Canada, Australia, Europe, etc.).\n* Edit videos, add captions, subtitles, voiceovers, effects, and animations.\n* Follow current social media trends and create content accordingly.\n* Coordinate with the sales and marketing teams to develop promotional campaigns.\n* Maintain consistent branding and a professional online presence for the company.\n\nRequirements:\n\n* Experience in AI video creation and video editing.\n* Knowledge of AI tools such as HeyGen, Runway, CapCut, Canva, or similar platforms.\n* Understanding of Instagram, TikTok, Facebook, and social media trends.\n* Creative thinking and good visual storytelling skills.\n* Ability to produce engaging content independently.\n\nWhat We Offer:\n\n* Competitive salary.\n* Creative and supportive working environment.\n* Career growth opportunities.\n\nPay: AED2,000.00 - AED2,500.00 per month\n\nWork Location: In person",
+      "salary": "$2000–$2500/mo",
       "salary_source": "direct_data",
       "salary_currency": "AED",
-      "job_type": "fulltime",
+      "job_type": "fulltime, contract, internship",
       "is_remote": false,
       "work_arrangement": "On-site",
-      "emails": "info@vperfumes.com",
+      "emails": "",
       "ats": "Indeed"
     },
     {
@@ -58,5 +58,24 @@
       "ats": "Indeed"
     }
   ],
-  "new_jobs": []
+  "new_jobs": [
+    {
+      "company": "Wizard Immigration Services",
+      "title": "AI video creator social media executive",
+      "location": "Dubai, DU, United Arab Emirates",
+      "url": "https://ae.indeed.com/viewjob?jk=0f5735c5f81ba52e",
+      "direct_url": "",
+      "company_url": "https://ae.indeed.com/cmp/Wizard-Immigration-Services",
+      "date_posted": "2026-12-10",
+      "description": "Job Description – AI Video Creator & Social Media Specialist\n\n**Company:** Wizard Immigration Services  \n**Location:** Dubai, UAE\n\nWe are looking for a creative and talented **AI Video Creator & Social Media Specialist** to create engaging AI-generated videos and manage the company's social media content.\n\nKey Responsibilities:\n\n* Create professional and engaging AI-generated videos for the company's marketing and promotional activities.\n* Develop sales agent promotional videos, including AI avatar videos, voiceovers, and promotional content.\n* Create reels, short videos, and visual content for Instagram, TikTok, Facebook, and other social media platforms.\n* Handle and maintain the company's social media accounts.\n* Develop creative content to promote global visa services (UK, USA, Canada, Australia, Europe, etc.).\n* Edit videos, add captions, subtitles, voiceovers, effects, and animations.\n* Follow current social media trends and create content accordingly.\n* Coordinate with the sales and marketing teams to develop promotional campaigns.\n* Maintain consistent branding and a professional online presence for the company.\n\nRequirements:\n\n* Experience in AI video creation and video editing.\n* Knowledge of AI tools such as HeyGen, Runway, CapCut, Canva, or similar platforms.\n* Understanding of Instagram, TikTok, Facebook, and social media trends.\n* Creative thinking and good visual storytelling skills.\n* Ability to produce engaging content independently.\n\nWhat We Offer:\n\n* Competitive salary.\n* Creative and supportive working environment.\n* Career growth opportunities.\n\nPay: AED2,000.00 - AED2,500.00 per month\n\nWork Location: In person",
+      "salary": "$2000–$2500/mo",
+      "salary_source": "direct_data",
+      "salary_currency": "AED",
+      "job_type": "fulltime, contract, internship",
+      "is_remote": false,
+      "work_arrangement": "On-site",
+      "emails": "",
+      "ats": "Indeed"
+    }
+  ]
 }

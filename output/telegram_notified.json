@@ -54,6 +54,7 @@
     "24a4fbbdbde97376b3135c4c3290f71442ee6cf2995961ab58359f40483f3508",
     "25a51ff6b8959ab12f193c921ead5e1f64129687b591fbf959f64123978e0ace",
     "25fa1eebef54386590b0f78bc29582e5c7e619d215d3307afdaa460471c1f33f",
+    "272ce8ec273633df48719e43f8991fda27eacabad18c82b70569ba726af5f31b",
     "282057ffe6259ee5267709015c2288d2670e0a6fc331768a2a8d7f4f42ac6185",
     "28648f59527adc4329ff16119561a837cb899ccf3be62543c3c73540bd7e2b9c",
     "28694672b0e36782e1bbe9df5858045bf4f3fd7426bdf0adb94aa090cd4fbdb5",
@@ -1530,31 +1531,32 @@
     "element mea|head of creative|dubai, united arab emirates": {
       "material": "||",
       "last_sent": "2026-12-10T20:11:55.312925+00:00"
+    },
+    "wizard immigration services|ai video creator social media executive|dubai, united arab emirates": {
+      "material": "$2000–$2500/mo|On-site|False",
+      "last_sent": "2026-12-10T20:18:13.420493+00:00"
     }
   },
   "last_run": {
-    "source_file": "linkedin_jobs.json",
+    "source_file": "indeed_jobs.json",
     "min_fit": 0.0,
-    "discovered": 31,
-    "duplicate": 2,
+    "discovered": 1,
+    "duplicate": 0,
     "geography": 0,
-    "remote": 13,
+    "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 2,
+    "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 3,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0,
-    "country_restricted": 7,
-    "wrong_role": 2,
-    "language_required": 2
+    "ledger_errors": 0
   }
 }
