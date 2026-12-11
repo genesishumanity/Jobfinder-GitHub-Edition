@@ -121,6 +121,7 @@
     "54ffd439c8344e9f53510da32b5d53da39ed11b1e41f7fd673e43534360b438f",
     "55bddbf8147b66e719dd1ece4190dacd5487246ec8d8aff8acd94ea3d867038a",
     "55d7b77fbd51ccd6c8257925e4d3c86aeaf880f68e5a330e398277770054a0b1",
+    "57dd06b9d45a70ddb4cc1fca172b5f81357db75ef43a7970f183712769f48f78",
     "57e30dbd110ba965a410dd71b528b6585f7c75fcb5d003177af35a4933468d5b",
     "58948922a037e92de4af11f09faee390293efb23c875bfa9a2140c68ea6b09f0",
     "5b1ea7db19f22082755c2fd565bd7940f84a121ab252923a7cafda12576638b7",
@@ -1540,12 +1541,16 @@
     "bybit|senior creative specialist|anywhere in the world": {
       "material": "||True",
       "last_sent": "2026-12-10T21:30:32.312481+00:00"
+    },
+    "amer al ghurair real estate|ai - powered real estate marketing & creative director|dubai, united arab emirates": {
+      "material": "$10k/mo|On-site|False",
+      "last_sent": "2026-12-11T21:29:41.943305+00:00"
     }
   },
   "last_run": {
-    "source_file": "google_jobs.json",
+    "source_file": "indeed_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
+    "discovered": 1,
     "duplicate": 0,
     "geography": 0,
     "remote": 0,
@@ -1559,7 +1564,7 @@
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0
