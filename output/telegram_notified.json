@@ -274,6 +274,7 @@
     "c3dc86afde4c60b8f2b57b4d68cabfda0709dd081ce311e11b23f8e982051508",
     "c4723cfc300cbb92dc03da04871125f622c050ba129e5076c9ee537c52512129",
     "c661269d60761df95983362b19c043cb9cff2bc9e10a6603864d4d410062e278",
+    "c7b1110ad7f943a7a9c5e251aaa96d752f500c57d0e172e4161f3854d420e34b",
     "c8d60c39522458765879614a7ea645de2904054f38088b84a9b2186c7ebb1812",
     "c956a058f73c18310e45ab1610982422e00e821b38a1eb4f7bd4d1b40fda52f5",
     "ca36282e826ef907d26eb02ada5220754fa044d6753fb0e6d56b653bce43d827",
@@ -1545,13 +1546,17 @@
     "amer al ghurair real estate|ai - powered real estate marketing & creative director|dubai, united arab emirates": {
       "material": "$10k/mo|On-site|False",
       "last_sent": "2026-12-11T21:29:41.943305+00:00"
+    },
+    "vonage|senior creative director|europe": {
+      "material": "||True",
+      "last_sent": "2026-12-12T21:09:54.524126+00:00"
     }
   },
   "last_run": {
-    "source_file": "indeed_jobs.json",
+    "source_file": "remote_boards_jobs.json",
     "min_fit": 0.0,
-    "discovered": 1,
-    "duplicate": 0,
+    "discovered": 18,
+    "duplicate": 13,
     "geography": 0,
     "remote": 0,
     "restricted": 0,
@@ -1559,15 +1564,16 @@
     "domain": 0,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 0,
+    "off_mission_role": 1,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0,
+    "country_restricted": 2,
     "wrong_role": 1
   }
 }
