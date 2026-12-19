@@ -1,56 +1,35 @@
 {
-  "_README": "Search settings for this fork: creative leadership / creative strategy / AI-creative roles, Milan and Istanbul in any arrangement, remote roles open outside the US. No personal data belongs here (the repo may be public); candidate profile/CV stay in Actions secrets.",
+  "_README": "Search settings for this fork: video editor / creative producer / AI producer, full-time remote from Istanbul (worldwide remote first, Istanbul local accepted). No personal data belongs here (the repo may be public); candidate profile/CV stay in Actions secrets.",
   "profile": {
-    "title": "Creative Leadership Job Tracker",
-    "subtitle": "Milan · Istanbul · Remote (EU / worldwide)",
+    "title": "Video & AI Producer Job Tracker",
+    "subtitle": "Remote worldwide · Istanbul",
     "emoji": "🎬"
   },
   "keywords": {
     "include": [
-      "creative director",
-      "associate creative director",
-      "executive creative director",
-      "group creative director",
-      "creative lead",
-      "head of creative",
-      "creative strategist",
-      "creative strategy",
-      "brand strategist",
-      "brand strategy",
-      "head of brand",
-      "content strategy lead",
+      "video editor",
+      "senior video editor",
+      "ai video editor",
+      "short form video editor",
+      "video editing",
+      "video producer",
       "creative producer",
-      "ai creative",
       "ai producer",
-      "ai lead",
-      "creative technologist",
-      "integrated creative",
-      "brand creative",
-      "campaign strategist",
-      "creative innovation",
-      "senior art director",
-      "conceptual art director",
-      "direttore creativo",
-      "kreatif direktör",
-      "yaratıcı yönetmen",
-      "marka stratejisti",
-      "ugc",
+      "ai producing",
+      "ai video producer",
       "ai creative producer",
       "ai video",
+      "ai filmmaker",
       "ai content producer",
-      "generative ai",
-      "genai creative",
-      "ai artist",
-      "previs",
-      "pitch creative",
-      "senior creative",
-      "content creative lead",
-      "performance creative strategist",
-      "creative operations",
-      "creative ops",
-      "ai creative strategist",
-      "brand creative strategist",
-      "ai content creative"
+      "generative ai video",
+      "post production editor",
+      "post-production",
+      "reels editor",
+      "motion graphics editor",
+      "video editörü",
+      "video kurgu",
+      "kreatif prodüktör",
+      "yaratıcı yapımcı"
     ],
     "exclude": [
       "intern",
@@ -70,6 +49,9 @@
       "volunteer",
       "engineer",
       "developer",
+      "copy editor",
+      "text editor",
+      "photo editor",
       "categoria protetta",
       "dutch speaking",
       "german speaking",
@@ -86,30 +68,32 @@
   },
   "search_terms": {
     "linkedin": [
-      "creative strategist",
-      "AI creative",
+      "video editor",
+      "senior video editor",
+      "AI video editor",
+      "short form video editor",
+      "video producer",
       "creative producer",
-      "integrated creative",
-      "creative technologist",
-      "creative lead",
-      "brand creative",
-      "performance creative strategist"
+      "AI producer",
+      "AI video producer"
     ],
     "indeed": [
-      "creative strategist",
-      "AI creative",
+      "video editor",
+      "senior video editor",
+      "AI video editor",
+      "short form video editor",
+      "video producer",
       "creative producer",
-      "integrated creative",
-      "creative technologist",
-      "creative lead"
+      "AI producer",
+      "AI video producer"
     ],
     "glassdoor": [],
     "ziprecruiter": [],
     "google_jobs": [
-      "creative strategist remote",
-      "AI creative remote",
-      "creative technologist remote",
-      "creative lead remote"
+      "video editor remote",
+      "AI video editor remote",
+      "creative producer remote",
+      "AI producer remote"
     ],
     "hiring_cafe": [],
     "calcareers": [],
@@ -132,27 +116,31 @@
         "f_WT": "2"
       },
       {
-        "name": "Dubai",
-        "location": "Dubai, United Arab Emirates",
+        "name": "Istanbul",
+        "location": "Istanbul, Türkiye",
         "geoId": ""
       }
     ],
     "indeed": [
       {
         "location": "remote",
-        "country": "worldwide"
+        "country": "USA"
       },
       {
-        "location": "Dubai",
-        "country": "United Arab Emirates"
+        "location": "remote",
+        "country": "UK"
+      },
+      {
+        "location": "Istanbul",
+        "country": "Turkey"
       }
     ],
     "glassdoor": [],
     "ziprecruiter": [],
     "google_jobs": [
       {
-        "location": "Dubai, United Arab Emirates",
-        "country": "United Arab Emirates"
+        "location": "Istanbul, Türkiye",
+        "country": "Turkey"
       }
     ],
     "hiring_cafe": [],
@@ -172,9 +160,10 @@
       "global",
       "emea",
       "europe",
-      "dubai",
-      "uae",
-      "united arab emirates"
+      "istanbul",
+      "türkiye",
+      "turkiye",
+      "turkey"
     ]
   },
   "discovery_lanes": {
@@ -193,40 +182,32 @@
   "priority_topics": {
     "terms": [
       [
-        "AI creative",
+        "AI video",
         "\\bai\\b|generative|genai"
       ],
       [
-        "Dubai",
-        "dubai|uae|united arab emirates"
+        "Istanbul",
+        "istanbul|türkiye|turkiye|turkey"
       ]
     ]
   },
   "role_categories": {
     "terms": [
       [
-        "Creative Director",
-        "creative director|head of creative|direttore creativo|kreatif direkt"
+        "Video Editor",
+        "video edit|reels editor|post[- ]production"
       ],
       [
-        "Creative Lead",
-        "creative lead|lead creative"
+        "AI Producer",
+        "\\bai\\b.*produc|ai video|generative"
       ],
       [
-        "Strategy",
-        "strateg"
+        "Creative Producer",
+        "creative producer|content producer"
       ],
       [
-        "AI Creative",
-        "\\bai\\b|generative"
-      ],
-      [
-        "Art Direction",
-        "art director"
-      ],
-      [
-        "Producer",
-        "producer"
+        "Video Producer",
+        "video produc"
       ],
       [
         "Other",
@@ -245,9 +226,11 @@
   },
   "google_jobs": {
     "queries": [
-      "creative director jobs in Milan",
-      "creative strategist jobs in Milan",
-      "creative director jobs in Istanbul"
+      "video editor remote jobs",
+      "AI video editor jobs",
+      "creative producer remote jobs",
+      "AI producer jobs",
+      "video editor jobs in Istanbul"
     ]
   }
 }

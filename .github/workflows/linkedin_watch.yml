@@ -2,7 +2,7 @@ name: LinkedIn Watcher
 
 on:
   schedule:
-    # 08:17 and 16:17 Dubai. A run takes ~13 billed minutes and looks back 7 days,
+    # 07:17 and 15:17 Istanbul. A run takes ~13 billed minutes and looks back 7 days,
     # so twice a day misses nothing and keeps the repo inside the free Actions quota.
     - cron: "17 4,12 * * *"
   workflow_dispatch:

@@ -1,50 +1,46 @@
 {
-  "description": "Creative leadership search: remote (outside the US) plus Milan and Istanbul — AI production, AI leadership, creative strategy/leadership and UGC roles.",
+  "description": "Video editor / creative producer / AI producer search: full-time remote from Istanbul (worldwide-remote first, Istanbul local accepted).",
   "fit_terms": [
     {
-      "pattern": "\\bai (producer|producing)\\b",
+      "pattern": "\\bai (video )?(producer|producing|production)\\b|\\bai video (editor|producer|artist)\\b",
+      "weight": 26
+    },
+    {
+      "pattern": "\\b(senior |lead )?video editor\\b|\\bvideo editing\\b",
       "weight": 24
     },
     {
-      "pattern": "\\bai lead\\b",
+      "pattern": "\\bcreative producer\\b|\\bvideo producer\\b",
       "weight": 22
     },
     {
-      "pattern": "\\bcreative strateg(y|ist)\\b",
-      "weight": 20
+      "pattern": "\\bshort[- ]form\\b|\\breels\\b|\\btiktok\\b|\\bsocial video\\b",
+      "weight": 14
     },
     {
-      "pattern": "\\bcreative(?:\\s+\\w+)?\\s+lead\\w*\\b|\\bcreative(?:\\s+\\w+)?\\s+director\\w*\\b|\\bassociate creative director\\b",
-      "weight": 20
+      "pattern": "\\bpost[- ]production\\b|\\bmotion graphics\\b",
+      "weight": 14
     },
     {
-      "pattern": "\\bugc\\b",
-      "weight": 16
+      "pattern": "\\bai[- ]?(creative|filmmaker|artist|content)\\b|\\bgenerative ai\\b|\\bgen ?ai\\b",
+      "weight": 14
     },
     {
-      "pattern": "\\bcreative producer\\b",
-      "weight": 18
+      "pattern": "\\bpremiere\\b|\\bafter effects\\b|\\bdavinci\\b|\\bfinal cut\\b|\\bcapcut\\b|\\brunway\\b|\\bkling\\b|\\bveo\\b|\\bhiggsfield\\b",
+      "weight": 8
     },
     {
-      "pattern": "\\bintegrated creative\\b|\\bbrand strategist\\b|\\bbrand creative\\b|\\bcampaign strategist\\b|\\bcreative innovation\\b|\\bcreative technologist\\b",
-      "weight": 16
+      "pattern": "\\bfull[- ]time\\b|\\bpermanent\\b",
+      "weight": 6
     },
     {
-      "pattern": "\\bai[- ]?(creative|production|producing)\\b|\\bgenerative ai\\b",
-      "weight": 15
-    },
-    {
-      "pattern": "\\bconcept(ing| development)?\\b|\\bideation\\b|\\bcreative thinking\\b",
-      "weight": 10
-    },
-    {
-      "pattern": "\\bremote[- ]first\\b|\\bremote\\b|\\bdistributed\\b|\\bEMEA\\b|\\bEurope\\b|\\bUnited Kingdom\\b|\\bItal(y|ia)\\b|\\bMilan(o)?\\b",
+      "pattern": "\\bworldwide\\b|\\bwork from anywhere\\b|\\banywhere in the world\\b|\\bglobal remote\\b|\\bremote[- ]first\\b|\\bt[uü]rkiye\\b|\\bturkey\\b|\\bistanbul\\b|\\bEMEA\\b|\\bEurope\\b|\\bremote\\b",
       "weight": 10
     }
   ],
   "poor_fit_terms": [
     {
-      "pattern": "\\bintern(ship)?\\b|\\bjunior\\s+(?:designer|creative|producer|strategist|director|lead|role|position|associate|specialist|manager|coordinator)\\b|\\b(?:recent\\s+)?graduate\\s+(?:program|scheme|role|position)\\b|\\bentry[ -]level\\b",
+      "pattern": "\\bintern(ship)?\\b|\\bjunior\\s+(?:video|editor|producer|creative|designer|role|position|associate|specialist|coordinator)\\b|\\b(?:recent\\s+)?graduate\\s+(?:program|scheme|role|position)\\b|\\bentry[ -]level\\b",
       "penalty": 28
     },
     {
@@ -52,8 +48,8 @@
       "penalty": 24
     },
     {
-      "pattern": "\\bvideo editor\\b|\\bvideographer\\b",
-      "penalty": 20
+      "pattern": "\\bvideographer\\b|\\bcamera operator\\b|\\bon[- ]set\\b|\\bshoot(?:ing)? on location\\b",
+      "penalty": 22
     },
     {
       "pattern": "\\bon[- ]site only\\b|\\bonsite only\\b|\\bin office only\\b|\\brelocation required\\b|\\bhybrid only\\b",
@@ -64,7 +60,7 @@
       "penalty": 75
     },
     {
-      "pattern": "\\bmust (reside|live|be located|be based) in (the )?(us|usa|united states)\\b|\\bwithin the united states\\b",
+      "pattern": "\\bmust (reside|live|be located|be based) in (the )?(us|usa|united states|uk|united kingdom|eu|european union|canada)\\b|\\bwithin the united states\\b|\\bright to work in the (uk|eu)\\b",
       "penalty": 70
     }
   ],
@@ -76,21 +72,13 @@
     "title_multiplier": 2
   },
   "signature_terms": [
-    "\\bai producer\\b",
-    "\\bai producing\\b",
-    "\\bai lead\\b",
-    "\\bcreative strateg(y|ist)\\b",
-    "\\bcreative(?:\\s+\\w+)?\\s+lead\\w*\\b",
-    "\\bcreative(?:\\s+\\w+)?\\s+director\\w*\\b",
-    "\\bassociate creative director\\b",
-    "\\bugc\\b",
+    "\\bai (video )?(producer|producing|production)\\b",
+    "\\bai video (editor|producer)\\b",
+    "\\b(senior |lead )?video editor\\b",
     "\\bcreative producer\\b",
-    "\\bintegrated creative\\b",
-    "\\bbrand strategist\\b",
-    "\\bbrand creative\\b",
-    "\\bcampaign strategist\\b",
-    "\\bcreative innovation\\b",
-    "\\bcreative technologist\\b"
+    "\\bvideo producer\\b",
+    "\\bshort[- ]form video\\b",
+    "\\bpost[- ]production\\b"
   ],
   "version": 6
 }

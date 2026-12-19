@@ -6,10 +6,9 @@ and excluding the retired HiringCafe source from scoring.
 import triage_agent as agent
 
 agent.ROLE_FAMILIES = (
-    "creative-strategy | creative-leadership | brand-strategy | integrated-campaign | "
-    "ai-creative-workflows | performance-growth-creative | creative-production-ops | "
-    "client-account-success | project-program-operations | implementation | "
-    "fractional-contract | adjacent-commercial | other"
+    "video-editing | short-form-video | creative-producer | video-producer | "
+    "ai-producer | ai-video-workflows | post-production | motion-graphics | "
+    "creative-production-ops | fractional-contract | adjacent-commercial | other"
 )
 
 _original_build_static_prefix = agent.build_static_prefix
@@ -24,16 +23,17 @@ def build_static_prefix(profile: str, resume: str) -> str:
     )
     prompt += (
         "\n\n=== CAN-SPECIFIC TRIAGE STRATEGY ===\n"
-        "- Remote eligibility is mandatory. Explicit US-only / location-locked roles should be skip.\n"
-        "- Do not require an exact historical job title. Reward credible transferable skills and realistic rapid upskilling.\n"
-        "- Primary targets: creative strategy/leadership, brand/integrated campaigns, AI-enabled creative workflows, "
-        "performance/growth creative, and creative operations/production.\n"
-        "- Also consider commercially useful adjacent roles in client/account success, project/program operations, "
-        "implementation and marketing when the candidate has a realistic route to success.\n"
-        "- Prefer strong English-working roles with worldwide, global, EMEA, Europe, UK or contractor-friendly remote access.\n"
-        "- Penalize low-value execution-only roles (generic social posting, pure video editing, pure graphic production) "
-        "unless the posting clearly includes strategy/ownership.\n"
-        "- The decision question is: Is this a realistic route to a well-paid remote job for this candidate?"
+        "- The candidate is based in Istanbul, Turkey and wants a FULL-TIME role as soon as possible; "
+        "fully remote is the priority, Istanbul-local roles are acceptable.\n"
+        "- Remote eligibility is mandatory. Explicit US-only, UK-only, EU-only or other country-locked roles "
+        "(no Turkey/worldwide/contractor/EOR option) should be skip.\n"
+        "- Primary targets: video editor (short-form/social, long-form, post-production), creative producer, "
+        "video producer, and AI producer / AI video roles (generative video workflows).\n"
+        "- Reward credible transferable skills; do not require an exact historical job title.\n"
+        "- Prefer strong English-working roles with worldwide, global, EMEA, Europe or contractor-friendly remote access. "
+        "Full-time or long-term retainer beats one-off gigs; speed to a paid role matters more than perfection.\n"
+        "- Penalize roles that need on-set filming, a local office elsewhere, or a non-English working language.\n"
+        "- The decision question is: Is this a realistic route to a full-time paid remote job for this candidate?"
     )
     return prompt
 

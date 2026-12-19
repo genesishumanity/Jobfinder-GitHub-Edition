@@ -7,7 +7,7 @@ LOCAL_ALIASES = re.compile(
     r"\b(london|amsterdam|germany|deutschland|hungary|magyarország|portugal|spain|españa|"
     r"berlin|munich|münchen|hamburg|frankfurt|cologne|köln|düsseldorf|stuttgart|budapest|"
     r"lisbon|lisboa|porto|madrid|barcelona|valencia|sevilla|seville|malaga|málaga|"
-    r"dubai|abu dhabi|sharjah|united arab emirates|uae)\b",
+    r"istanbul|i̇stanbul|türkiye|turkiye|turkey)\b",
     re.I,
 )
 US_ONLY = re.compile(
@@ -16,63 +16,50 @@ US_ONLY = re.compile(
     re.I,
 )
 
+# Role families (2026-12-19 pivot): video editor, creative/video producer and
+# AI producer, full-time remote from Istanbul. The old creative-strategy /
+# creative-director / brand-strategist families were retired on purpose; they
+# were the previous (Dubai-era) mission and no longer match what is wanted.
 ADJACENT_TERMS = [
-    "ai producer", "ai producing", "ai lead", "creative strategy",
-    "creative lead", "creative director", "associate creative director", "ugc",
-    "creative producer",
-    # Widened 2026-09-16 per Can's explicit priority shift: speed to a
-    # landed remote role beats narrow precision right now. Synced against
-    # his own PROJECT-EXIT repo's authoritative target-role list rather than
-    # guessing new terms — these are roles he already decided matter.
-    "integrated creative", "brand strategist", "brand creative",
-    "campaign strategist", "creative innovation", "creative technologist",
+    "video editor", "senior video editor", "ai video editor", "short form video editor",
+    "video producer", "creative producer", "ai producer", "ai video producer",
+    "ai creative producer", "post production editor",
 ]
 
-# Shared title-match regex for the eight approved role families. Search
-# queries for LinkedIn/Indeed/Glassdoor/Google Jobs are already narrowed to
-# these terms (config.json), but those platforms' own search relevance is
-# fuzzy and can surface off-mission titles anyway (e.g. "Growth Marketing
-# Manager" showing up for a "Creative Strategy remote" query) — this regex
-# is the hard title-level check applied at delivery time to close that gap,
-# on top of the soft keyword-weighted fit score.
-#
-# A handful of terms allow one inserted word ("Creative Performance
-# Strategist", "Creative Marketing Lead") because real titles reorder/insert
-# this way — "Creative Performance Strategist" and "Creative Performance
-# Lead" both got wrongly rejected 2026-09-16 while their non-inserted forms
-# passed, purely by word placement. Forward direction only (creative first)
-# — the reverse direction matched unrelated titles ("Growth Strategy and
-# Creative Ops Manager") in testing, so it's deliberately not supported.
-_WORD_GAP_STEMS = {
-    "creative strategy": r"creative(?:\s+\w+)?\s+strateg\w*",
-    "creative lead": r"creative(?:\s+\w+)?\s+lead\w*",
-    "creative director": r"creative(?:\s+\w+)?\s+director\w*",
-}
-# "ai lead" needs a negative lookahead: found live 2026-09-17 auditing
-# Telegram deliveries that the bare phrase matched Upwork gig titles like
-# "AI Lead-Qualification System" and "AI Lead Generation Specialist" —
-# unrelated lead-gen/lead-qualification work, not the "AI Lead" leadership
-# role Can means. Real title usage is never immediately followed by these
-# lead-gen nouns, so excluding them removes the false positives without
-# narrowing genuine matches.
+# Shared title-match regex for the three approved role families. Search
+# queries for LinkedIn/Indeed/Google Jobs are already narrowed to these
+# terms (config.json), but those platforms' own search relevance is fuzzy
+# and can surface off-mission titles anyway — this regex is the hard
+# title-level check applied at delivery time to close that gap, on top of
+# the soft keyword-weighted fit score.
+_WORD_GAP_STEMS = {}
+# Titles must name a video/creative discipline: "Generative AI Engineer" and
+# "AI Lead Generation" stay out, and "copy/text/photo editor" never matches
+# because "editor" only counts directly after "video".
 _ROLE_TERM_PATTERNS = {
-    "ai lead": r"\bai lead\b(?!\s*[-–—]?\s*(?:qualification|generation|gen\b|magnet|capture|scoring))",
-    # AI creative production roles (2026-09-28): the fastest-closing remote
-    # contracts for this profile. Generative-AI titles must name a creative
-    # discipline so "Generative AI Engineer" stays out.
-    "ai video": r"\bai[- ]?(?:generated\s+)?video\b",
-    "ai creative": r"\bai\s+(?:creative|artist|content\s+(?:creator|producer|lead))\b",
-    "generative ai creative": r"\b(?:generative\s+ai|gen\s?ai)\s+(?:creative|artist|video|designer|content|producer|filmmaker)\w*",
-    "senior creative": r"\bsenior\s+creative\b(?!\s+(?:operations|ops|recruiter|coordinator))",
+    "video editor": r"\b(?:video|film|reels?|short[- ]form)\s+edit(?:or|ors|ing)\b",
+    "senior video editor": r"\bsenior\s+video\s+edit(?:or|ing)\b",
+    "ai video editor": r"\bai\s+video\s+edit(?:or|ing)\b",
+    "short form video editor": r"\bshort[- ]form\s+video\b",
+    "video producer": r"\bvideo\s+produc(?:er|tion\s+(?:lead|manager|producer))\b",
+    "creative producer": r"\b(?:creative|content|digital)\s+producer\b",
+    "ai producer": r"\bai\s+produc(?:er|ing|tion)\b",
+    "ai video producer": r"\bai[- ]?(?:generated\s+)?video\b",
+    "ai creative producer": r"\bai\s+(?:creative|artist|filmmaker|content\s+(?:creator|producer|lead))\b",
+    "post production editor": r"\bpost[- ]production\b",
+    "generative ai creative": r"\b(?:generative\s+ai|gen\s?ai)\s+(?:creative|artist|video|filmmaker|content|producer)\w*",
 }
-# Titles accepted at delivery without adding "<title> remote" search queries:
-# leadership variants and the Italian/Turkish forms seen on Milan/Istanbul boards.
+# Titles accepted at delivery without adding "<title> remote" search queries.
 DELIVERY_ONLY_TERMS = [
-    "head of creative", "head of brand", "content strategy lead", "senior art director",
-    "conceptual art director", "direttore creativo", "kreatif direktör", "yaratıcı yönetmen",
-    "marka stratejisti", "ai video", "ai creative", "generative ai creative", "senior creative",
-    "creative operations", "creative ops",
+    "generative ai creative", "motion graphics editor", "video editörü", "video kurgu",
+    "kreatif prodüktör", "yaratıcı yapımcı", "editor, video", "video content producer",
 ]
+_EXTRA_PATTERNS = {
+    "motion graphics editor": r"\bmotion\s+graphics?\s+(?:editor|artist)\b",
+    "editor, video": r"\beditor\b[\s,/-]+\bvideo\b",
+    "video content producer": r"\bvideo\s+content\s+(?:producer|lead)\b",
+}
+_ROLE_TERM_PATTERNS.update(_EXTRA_PATTERNS)
 ROLE_TERMS = re.compile(
     "|".join(
         _ROLE_TERM_PATTERNS.get(t) or _WORD_GAP_STEMS.get(t, re.escape(t))
@@ -89,43 +76,40 @@ FALSE_NEGATIVE_EXCLUDES = {
 # Keep every hourly board scan small. One rotating adjacent family is added per
 # hour so coverage grows through the day without hammering public endpoints.
 CORE_REMOTE_TERMS = [
-    "ai producer remote",
-    "ai producing remote",
-    "ai lead remote",
-    "creative strategy remote",
-    "creative lead remote",
-    "creative director remote",
-    "associate creative director remote",
-    "ugc remote",
+    "video editor remote",
+    "senior video editor remote",
+    "ai video editor remote",
+    "short form video editor remote",
+    "video producer remote",
     "creative producer remote",
-    "integrated creative remote",
-    "brand strategist remote",
-    "brand creative remote",
-    "campaign strategist remote",
-    "creative innovation remote",
-    "creative technologist remote",
+    "ai producer remote",
+    "ai video producer remote",
+    "ai creative producer remote",
+    "post production editor remote",
 ]
 # Query-diversity variants of the approved roles (not new roles — each
-# phrase still contains one of ROLE_TERMS' patterns, so nothing extra gets
-# past the hard delivery gate; this just changes what each platform's search
-# relevance surfaces per hour). One group active per hourly slot.
+# phrase still matches ROLE_TERMS, so nothing extra gets past the hard
+# delivery gate; this just changes what each platform's search relevance
+# surfaces per hour). One group active per hourly slot.
 ROTATING_REMOTE_TERM_GROUPS = [
-    ["senior creative director remote", "global creative lead remote"],
-    ["brand creative director remote", "creative strategy lead remote"],
-    ["executive creative director remote", "content creative lead remote"],
-    ["group creative director remote", "creative producer lead remote"],
+    ["social video editor remote", "ai filmmaker remote"],
+    ["video editor full time remote", "generative ai video remote"],
+    ["content producer video remote", "reels editor remote"],
+    ["motion graphics editor remote", "ai content producer remote"],
 ]
 
 
+# Home base since 2026-12: Istanbul. Searched in any work arrangement, on top
+# of the global-remote geos (worldwide remote is still the priority).
 LOCAL_GEOS = {
-    "linkedin": [{"name": "Dubai", "location": "Dubai, United Arab Emirates", "geoId": ""}],
-    "indeed": [{"location": "Dubai", "country": "United Arab Emirates"}],
-    "google_jobs": [{"location": "Dubai, United Arab Emirates", "country": "United Arab Emirates"}],
+    "linkedin": [{"name": "Istanbul", "location": "Istanbul, Türkiye", "geoId": ""}],
+    "indeed": [{"location": "Istanbul", "country": "Turkey"}],
+    "google_jobs": [{"location": "Istanbul, Türkiye", "country": "Turkey"}],
 }
 
 
 def _is_local_geo(geo):
-    return "dubai" in str(geo.get("location", "")).casefold()
+    return bool(re.search(r"istanbul|i̇stanbul|türkiye|turkiye|turkey", str(geo.get("location", "")), re.I))
 
 
 def target_location(location):
@@ -198,13 +182,13 @@ def _prepare_remote_first(config):
         for source in ("linkedin", "indeed", "glassdoor", "google_jobs", "ziprecruiter"):
             _append_terms(config, source, remote_adjacent)
 
-    # Milan + Istanbul target cities: always searched, any arrangement.
+    # Istanbul home-base geos: always searched, any arrangement.
     for source, geos in LOCAL_GEOS.items():
         for geo in geos:
             _append_geo(config, source, geo)
 
     profile = config.setdefault("profile", {})
-    profile.setdefault("subtitle", "Remote + Milan + Istanbul · Creative Leadership")
+    profile.setdefault("subtitle", "Remote worldwide + Istanbul · Video / Creative / AI Producer")
     return config
 
 

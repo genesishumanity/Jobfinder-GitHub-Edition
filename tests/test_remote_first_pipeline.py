@@ -5,21 +5,16 @@ import final_filter
 
 
 ROLES = [
-    "ai producer",
-    "ai producing",
-    "ai lead",
-    "creative strategy",
-    "creative lead",
-    "creative director",
-    "associate creative director",
-    "ugc",
+    "video editor",
+    "senior video editor",
+    "ai video editor",
+    "short form video editor",
+    "video producer",
     "creative producer",
-    "integrated creative",
-    "brand strategist",
-    "brand creative",
-    "campaign strategist",
-    "creative innovation",
-    "creative technologist",
+    "ai producer",
+    "ai video producer",
+    "ai creative producer",
+    "post production editor",
 ]
 
 
@@ -49,12 +44,8 @@ def _base_config():
     }
 
 
-def test_focused_mode_keeps_exact_fifteen_role_queries():
-    # Was eight roles through 2026-09-15; "Creative Producer" added same day
-    # after live testing showed it wrongly rejected (a title Can's own CV
-    # uses). Widened again 2026-09-16 to six more roles synced from Can's own
-    # PROJECT-EXIT repo's target-role list — he explicitly asked to prioritize
-    # speed-to-landed-role over narrow precision at this point in his search.
+def test_focused_mode_keeps_exact_role_queries():
+    # 2026-12-19 pivot: video editor / creative producer / AI producer.
     cfg = discovery_lanes.expand_config(copy.deepcopy(_base_config()), [])
     expected = [f"{role} remote" for role in ROLES]
     assert cfg["target_geography"]["exclude_us"] is True
@@ -63,7 +54,9 @@ def test_focused_mode_keeps_exact_fifteen_role_queries():
     for source in ("linkedin", "indeed", "glassdoor", "google_jobs", "ziprecruiter"):
         assert [term.casefold() for term in cfg["search_terms"][source]] == expected
     assert "project manager remote" not in cfg["search_terms"]["linkedin"]
-    assert "creative producer remote" in cfg["search_terms"]["linkedin"]
+    assert "creative director remote" not in cfg["search_terms"]["linkedin"]
+    assert "video editor remote" in cfg["search_terms"]["linkedin"]
+    assert "ai producer remote" in cfg["search_terms"]["linkedin"]
 
 
 def test_delivery_gate_requires_remote_no_longer_requires_uk_europe_signal():
@@ -305,42 +298,34 @@ def test_gig_marketplace_gate_examples():
 def test_off_mission_role_gate_examples():
     from telegram_notify import off_mission_role
 
-    # Real off-mission titles found live 2026-09-16 in historical delivery
-    # records — none of the eight (now nine) approved role families, but
-    # slipped through because LinkedIn/Indeed/Glassdoor/Google Jobs are only
-    # soft-scored (fit()), not hard title-gated like CareerOps/Remote Boards.
+    # Titles outside the three approved families (video editor, creative /
+    # video producer, AI producer) must be rejected at delivery time even if a
+    # board's fuzzy search surfaced them. Includes the retired Dubai-era roles.
     off_mission_titles = [
         "Growth Marketing Manager - Paid Social (Berlin, Germany)",
-        # word-order fix below must stay narrow: these must NOT slip through
-        # just because they contain both "strategy" and "creative" somewhere.
-        # (Creative ops titles are in scope since 2026-09-28.)
-        "Growth Strategy and Paid Creative Manager",
+        "Creative Director",
+        "Senior Creative Strategist",
+        "Brand Strategist",
+        "Associate Creative Director",
         "Digital Strategy Manager",
+        "Copy Editor",
+        "Photo Editor",
+        "Music Producer",
     ]
     for title in off_mission_titles:
         assert off_mission_role({"title": title}), title
 
-    # On-mission titles, including real variants that must not be caught —
-    # "Creative Strategist" (word-form of "creative strategy") broke this
-    # gate the first time it was tested; "Creative Producer" was added
-    # 2026-09-16 after being found wrongly excluded. "Creative Performance
-    # Strategist" (one word inserted between "creative" and "strategist")
-    # was found wrongly rejected the same day, while "Performance Creative
-    # Strategist" (adjacent) passed — fixed to allow one word between them,
-    # forward direction only.
     on_mission_titles = [
-        "Founding Creative Director",
-        "Senior Creative Strategist",
-        "Performance Creative Lead, Europe",
-        "UGC Coordinator",
-        "Generative AI Producer (Creative)",
-        "AI Creative Lead (Remote)",
-        "Associate Creative Director - Women's Lifestyle",
-        "Creative Producer:in",
-        "Freelance Creative Producer FR/IT/ES",
-        "Creative Performance Strategist - US",
-        "Performance Creative Strategist",
-        "Creative Content Strategist",
+        "Video Editor",
+        "Senior Video Editor (Remote)",
+        "Short-Form Video Editor - TikTok & Reels",
+        "AI Video Editor",
+        "Creative Producer",
+        "Video Producer",
+        "AI Producer",
+        "AI Video Producer",
+        "Generative AI Video Artist",
+        "Post-Production Editor",
     ]
     for title in on_mission_titles:
         assert not off_mission_role({"title": title}), title
@@ -377,30 +362,17 @@ def test_remote_plausible_ignores_unrelated_hybrid_mentions():
     })
 
 
-def test_off_mission_role_word_gap_creative_lead_director():
-    from telegram_notify import off_mission_role
+def test_video_editing_is_now_a_target_role():
+    from telegram_notify import off_mission_role, precision_blocked
 
-    # Same class of bug as "Creative Strategy" -> "Creative Strategist"
-    # (2026-09-16), found the same day auditing LinkedIn's full 225-job
-    # local pool: "Creative Performance Lead" and similar real titles were
-    # wrongly rejected while their non-inserted forms passed, purely by
-    # word placement.
-    on_mission_titles = [
-        "Creative Performance Lead",
-        "Creative Marketing Lead",
-        "3D Creative Art Director",
-    ]
-    for title in on_mission_titles:
+    # Pure video editing used to be on the exclude list (Dubai-era mission);
+    # since 2026-12-19 it is a primary target.
+    for title in ["Video Editor", "Senior Video Editor", "Short-Form Video Editor"]:
         assert not off_mission_role({"title": title}), title
-
-    # Must not over-widen — these have "creative"/"director" nearby but
-    # aren't creative-leadership roles.
-    off_mission_titles = [
-        "Marketing Director",
-        "Managing Director, Creative Solutions Sales",
-    ]
-    for title in off_mission_titles:
-        assert off_mission_role({"title": title}), title
+        assert precision_blocked({"title": title, "location": "Remote"}) is None, title
+    # Shooting-only roles are still not what is wanted.
+    for title in ["Videographer", "Camera Operator"]:
+        assert precision_blocked({"title": title, "location": "Remote"}) == "wrong_role", title
 
 
 def test_dead_listing_text_detects_soft_404s():
@@ -431,58 +403,72 @@ def test_dead_listing_text_detects_soft_404s():
         assert not DEAD_LISTING_TEXT.search(text), text
 
 
-def test_off_mission_role_ai_lead_excludes_lead_generation():
+def test_ai_lead_generation_titles_stay_out():
     from telegram_notify import off_mission_role
 
-    # Real false positive found 2026-09-17 auditing a week of Telegram
-    # deliveries: the bare "ai lead" phrase matched unrelated Upwork gig
-    # titles about lead-generation/lead-qualification tooling, not the
-    # "AI Lead" leadership role Can means.
-    off_mission_titles = [
+    # Lead-gen / lead-qualification gigs must never pass as "AI" roles.
+    for title in [
         "Set up a WhatsApp AI Lead-Qualification System (respond.io + Zapier)",
         "AI Lead Generation Specialist",
         "AI Lead Gen Manager",
-    ]
-    for title in off_mission_titles:
+        "Generative AI Engineer",
+    ]:
         assert off_mission_role({"title": title}), title
-
-    # Genuine "AI Lead" usage must still pass.
-    on_mission_titles = ["AI Lead", "Senior AI Lead, Creative", "AI Lead (Remote)"]
-    for title in on_mission_titles:
+    for title in ["AI Producer", "Senior AI Video Producer", "AI Producer (Remote)"]:
         assert not off_mission_role({"title": title}), title
 
 
-def test_dubai_roles_pass_in_any_arrangement():
+def test_istanbul_roles_pass_in_any_arrangement():
     import telegram_notify
-    onsite = {"location": "Dubai, United Arab Emirates", "work_arrangement": "On-site",
-              "description": "Associate Creative Director", "is_remote": False}
+    onsite = {"location": "Istanbul, Türkiye", "work_arrangement": "On-site",
+              "description": "Senior Video Editor", "is_remote": False}
     assert final_filter.eligible_location(onsite)
     assert telegram_notify.remote_plausible(onsite)
     assert telegram_notify.international_remote_status(onsite).startswith("📍")
 
 
-def test_istanbul_and_milan_offices_are_out_2026_10_09():
+def test_milan_and_dubai_offices_are_out_but_turkey_is_home_2026_12_19():
     from telegram_notify import precision_blocked
-    # Leaked 2026-10-05..09: Istanbul/Milan office roles. Can wants remote or Dubai only.
+    # Can moved from Dubai to Istanbul: Dubai/Milan office roles are now
+    # out; Istanbul and "Remote - Türkiye" are in.
     for job in [
-        {"title": "Creative Strategist, Growth Marketing (Istanbul, 12-month Contract)",
-         "location": "Istanbul, Istanbul, Türkiye", "description": "Join our global team."},
-        {"title": "Creative Operations Lead", "location": "Istanbul, Türkiye"},
-        {"title": "AI Video Production Artist", "location": "Istanbul, Türkiye", "description": "remote-friendly tools"},
-        {"title": "Associate Creative Director", "location": "Milan, Lombardy, Italy", "work_arrangement": "Hybrid"},
+        {"title": "Video Editor", "location": "Dubai, United Arab Emirates", "work_arrangement": "On-site"},
+        {"title": "Creative Producer", "location": "Dubai, UAE"},
+        {"title": "Video Producer", "location": "Milan, Lombardy, Italy", "work_arrangement": "Hybrid"},
     ]:
         assert not final_filter.eligible_location(job), job
-    assert precision_blocked({"title": "Senior UA Creative Strategist - Mobile Games", "location": "Turkey"}) == "country_restricted"
-    assert final_filter.eligible_location({"title": "Creative Lead", "location": "Istanbul, Türkiye", "is_remote": True})
+    for job in [
+        {"title": "Video Editor", "location": "Istanbul, Türkiye"},
+        {"title": "Video Editor", "location": "Remote - Turkey"},
+        {"title": "AI Producer", "location": "Istanbul, Türkiye", "work_arrangement": "Hybrid"},
+    ]:
+        assert final_filter.eligible_location(job), job
+        assert precision_blocked(job) is None, job
+    # Remote locked to another single country is still out.
+    assert precision_blocked({"title": "Video Editor", "location": "Remote - Germany"}) == "country_restricted"
+    assert final_filter.eligible_location({"title": "Video Editor", "location": "Dubai, UAE", "is_remote": True})
 
 
-def test_dubai_geos_always_scanned():
+def test_istanbul_geos_always_scanned():
     import discovery_lanes
     cfg = discovery_lanes.expand_config({"discovery_lanes": {"enabled": True}}, slot=3)
-    assert any("Dubai" in g["location"] for g in cfg["locations"]["linkedin"])
-    assert any("Dubai" in g["location"] for g in cfg["locations"]["indeed"])
-    assert not any("Milan" in g["location"] or "stanbul" in g["location"]
+    assert any("Istanbul" in g["location"] for g in cfg["locations"]["linkedin"])
+    assert any("Istanbul" in g["location"] for g in cfg["locations"]["indeed"])
+    assert not any("Dubai" in g["location"] or "Milan" in g["location"]
                    for src in ("linkedin", "indeed") for g in cfg["locations"][src])
+
+
+def test_committed_config_uses_valid_indeed_countries():
+    # "worldwide" is not a JobSpy country: every such Indeed query raised and
+    # returned 0 rows (204/204 runs, 2026-12). Keep only real country names.
+    import json
+    cfg = json.load(open("config.json"))
+    valid = {"usa", "uk", "turkey", "ireland", "netherlands", "germany", "poland", "portugal", "spain"}
+    for geo in cfg["locations"]["indeed"]:
+        assert geo["country"].lower() in valid, geo
+    assert any(g["country"] == "Turkey" for g in cfg["locations"]["indeed"])
+    assert not any("dubai" in json.dumps(cfg["locations"][src]).lower()
+                   for src in ("linkedin", "indeed", "google_jobs"))
 
 
 def test_us_restriction_in_title_is_rejected():
@@ -493,12 +479,12 @@ def test_us_restriction_in_title_is_rejected():
     assert final_filter.eligible_location(job)
 
 
-def test_delivery_accepts_leadership_and_local_language_titles():
+def test_delivery_accepts_turkish_titles():
     from discovery_lanes import ROLE_TERMS
-    for title in ("Head of Creative", "Head of Brand", "Content Strategy Lead", "Senior Art Director",
-                  "Direttore Creativo", "Kreatif Direktör", "Yaratıcı Yönetmen", "Marka Stratejisti"):
+    for title in ("Video Editörü", "Video Kurgu Uzmanı", "Kreatif Prodüktör"):
         assert ROLE_TERMS.search(title), title
-    for title in ("Growth Marketing Manager", "Art Director", "Account Director"):
+    for title in ("Growth Marketing Manager", "Art Director", "Account Director",
+                  "Creative Director", "Marka Stratejisti"):
         assert not ROLE_TERMS.search(title), title
 
 
@@ -512,10 +498,10 @@ def test_config_can_turn_off_appended_remote_terms():
 
 def test_off_mission_title_blockers():
     import telegram_notify
-    for title in ("Junior Creative Strategist", "Creative Director - Social (Dutch speaking)",
-                  "Art Director (Categoria Protetta L68/99)", "Stage Creative Producer"):
+    for title in ("Junior Video Editor", "Video Editor (Dutch speaking)",
+                  "Video Editor Intern", "Stage Creative Producer"):
         assert telegram_notify.off_mission_role({"title": title}), title
-    for title in ("Creative Director, International", "Senior Creative Strategist", "Kreatif Direktör"):
+    for title in ("Senior Video Editor", "Creative Producer, International", "AI Video Producer"):
         assert not telegram_notify.off_mission_role({"title": title}), title
 
 
@@ -523,33 +509,32 @@ def test_role_terms_cover_ai_creative_production_titles():
     from discovery_lanes import ROLE_TERMS
 
     for title in ["AI Video Creator", "AI Content Producer", "Generative AI Video Artist",
-                  "GenAI Creative Lead", "Senior Creative (AI)", "AI Artist",
-                  "Creative Operations Manager", "Performance Creative Strategist"]:
+                  "GenAI Creative Producer", "AI Artist", "AI Filmmaker", "AI Producer",
+                  "Video Editor", "Senior Video Editor", "Creative Producer", "Video Producer"]:
         assert ROLE_TERMS.search(title), title
     for title in ["Generative AI Engineer", "AI Lead Generation Specialist",
-                  "Senior Creative Recruiter", "Machine Learning Engineer"]:
+                  "Senior Creative Recruiter", "Machine Learning Engineer",
+                  "Creative Strategist", "Creative Director"]:
         assert not ROLE_TERMS.search(title), title
 
 
 def test_precision_gate_blocks_unusable_listings():
     from telegram_notify import precision_blocked
 
-    # Real listings from the 2026-09-14..28 dry run.
-    assert precision_blocked({"title": "VP, Associate Creative Director, Copy", "location": "Anywhere"}) == "wrong_role"
     assert precision_blocked({"title": "UGC Dog Creator", "location": "Anywhere"}) == "wrong_role"
-    assert precision_blocked({"title": "Creative Director (Remote, Fashion, LA)", "location": "Anywhere"}) == "wrong_role"
-    assert precision_blocked({"title": "Creative Director (UXUI Leadership) - Contractor", "location": "Anywhere"}) == "wrong_role"
-    assert precision_blocked({"title": "Creative Director", "location": "Anywhere",
+    assert precision_blocked({"title": "Video Editor (Remote, Fashion, LA)", "location": "Anywhere"}) == "wrong_role"
+    assert precision_blocked({"title": "Video Editor", "location": "Anywhere",
                               "description": "Must be authorized to work in the United States."}) == "us_employment"
-    assert precision_blocked({"title": "Creative Lead", "location": "Anywhere",
+    assert precision_blocked({"title": "Video Producer", "location": "Anywhere",
                               "description": "Benefits: medical, dental, and vision, 401(k)."}) == "us_employment"
-    assert precision_blocked({"title": "Senior Creative Strategist, Fashion", "location": "Remote - Honduras"}) == "country_restricted"
+    assert precision_blocked({"title": "Senior Video Editor", "location": "Remote - Honduras"}) == "country_restricted"
     assert precision_blocked({"title": "Creative Producer", "location": "London, England, United Kingdom"}) == "country_restricted"
+    assert precision_blocked({"title": "Video Editor", "location": "Dubai, United Arab Emirates"}) == "country_restricted"
 
     for ok in [
-        {"title": "Creative Lead (Social & UGC)", "location": "Remote"},
+        {"title": "Video Editor", "location": "Remote"},
         {"title": "AI Creative Producer", "location": "Europe"},
-        {"title": "Creative Strategist", "location": "Dubai, United Arab Emirates"},
+        {"title": "Video Editor", "location": "Istanbul, Türkiye"},
         {"title": "Creative Producer", "location": "Worldwide"},
         {"title": "Creative Producer", "location": ""},
     ]:
@@ -577,26 +562,27 @@ def test_gemini_stops_calling_after_quota_error(monkeypatch):
     assert len(calls) == 1
 
 
-def test_mandate_2026_09_29_gate_and_brief():
+def test_mandate_gate_and_brief_2026_12_19():
     from telegram_notify import precision_blocked, role_brief
 
     # Down-ranked craft/junior roles, forced relocation, unspoken languages.
-    for title in ["Video Editor", "Social Media Manager", "Junior Creative Strategist",
-                  "Graphic Designer", "Marketing Coordinator"]:
+    for title in ["Social Media Manager", "Junior Video Editor", "Graphic Designer",
+                  "Marketing Coordinator", "Videographer"]:
         assert precision_blocked({"title": title, "location": "Remote"}) == "wrong_role", title
-    assert precision_blocked({"title": "Creative Director (Relocation to Bahrain Required)",
-                              "location": "Dubai, UAE"}) == "country_restricted"
-    assert precision_blocked({"title": "Creative Lead", "location": "Dubai, UAE",
+    assert precision_blocked({"title": "Video Editor (Relocation to Bahrain Required)",
+                              "location": "Istanbul, Türkiye"}) == "country_restricted"
+    assert precision_blocked({"title": "Video Editor", "location": "Istanbul, Türkiye",
                               "description": "Fluent in Italian and English."}) == "language_required"
-    assert precision_blocked({"title": "Creative Lead", "location": "Remote",
+    assert precision_blocked({"title": "Video Editor", "location": "Remote",
                               "description": "Fluent English; Italian is a plus."}) is None
 
-    stretch = role_brief({"title": "Associate Creative Director", "description": "8+ years agency experience required."})
+    stretch = role_brief({"title": "Head of Video Production", "description": "8+ years agency experience required."})
     assert stretch["priority"] == "Stretch" and "long agency tenure" in stretch["gaps"]
-    primary = role_brief({"title": "AI Creative Strategist", "location": "Worldwide",
-                          "description": "Concept development and generative AI prototyping for campaigns."})
+    primary = role_brief({"title": "AI Video Editor", "location": "Worldwide",
+                          "description": "Short-form video editing in Premiere, Runway and Kling for campaigns."})
     assert primary["priority"] == "Apply now"
-    assert "generative AI" in primary["fits"] and primary["angle"].startswith("AI previs")
+    assert "video editing" in primary["fits"] and primary["angle"].startswith("AI previs")
+    assert primary["owner"] == "Head of Video / Production Lead"
 
 
 def test_daily_check_2026_10_04_leaks():
@@ -668,8 +654,8 @@ def test_multilingual_russian_role_is_blocked_2026_10_12():
 def test_interior_and_retail_design_roles_are_wrong_role_2026_10_13():
     from telegram_notify import precision_blocked
     for title in ["Senior Creative Retail Design Manager", "ID Creative Lead", "Interior Design Creative Lead"]:
-        assert precision_blocked({"title": title, "location": "Dubai, United Arab Emirates"}) == "wrong_role", title
-    assert precision_blocked({"title": "Creative Lead", "location": "Dubai, United Arab Emirates"}) is None
+        assert precision_blocked({"title": title, "location": "Istanbul, Türkiye"}) == "wrong_role", title
+    assert precision_blocked({"title": "Creative Producer", "location": "Istanbul, Türkiye"}) is None
 
 
 def test_same_role_with_location_variants_is_one_key_2026_10_15():

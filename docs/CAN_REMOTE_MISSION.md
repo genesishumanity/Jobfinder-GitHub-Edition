@@ -1,5 +1,9 @@
 # Can Öncül — Remote Jobfinder mission
 
+> **Superseded 2026-12-19 — see "Pivot 2026-12-19" at the bottom of this file.** The role families, the Dubai
+> location preference and the "exclude pure video editing" rule in the sections below are history. Current
+> targets: video editor, creative/video producer, AI producer; full-time remote from Istanbul.
+
 ## Product decision — 2026-09-09
 
 This repository is the active JobFinder system. The old Cloudflare Worker is not the delivery path.
@@ -194,3 +198,17 @@ bug, a deliberate two-tier system: `identity()` (URL-hash) catches exact
 re-scrapes, `role_key()` + a material fingerprint (salary/work_arrangement/
 is_remote) detects when the same role changed and should be resent as an
 update rather than skipped or silently duplicated.
+
+
+## Pivot — 2026-12-19
+
+Can moved from Dubai to Istanbul and is now looking for **full-time, fully remote** work, as fast as possible. No salary target for now; speed to a paid role is the only priority.
+
+- **Target roles (only these):** video editor (short-form/social, long-form, post-production, AI video editing), creative producer / video producer, and AI producer (AI video / generative video workflows).
+- **Retired roles (no longer searched, scored or delivered):** creative director / ACD / creative lead, creative strategist, brand strategist, integrated creative, creative technologist, campaign strategist, creative innovation, UGC, AI Lead, Head of Creative, art direction, creative operations.
+- **Location:** worldwide / EMEA / Europe remote first. Istanbul / Türkiye is home base: Istanbul roles are accepted in any arrangement and "Remote - Türkiye" is now a fit (previously blocked as country-locked). Dubai and Milan office roles are out. Remote locked to any other single country (US, UK, EU-only, Germany, ...) stays out.
+- **Employment type:** full-time preferred. Contract/retainer is not penalized, but Upwork-style one-off gigs remain blocked by the source allowlist.
+- **Still true:** the system never auto-applies, never bypasses CAPTCHA/login/MFA, never invents experience. Secrets stay in GitHub Actions Secrets.
+- **Code that encodes this:** `discovery_lanes.ROLE_TERMS` (hard title gate), `final_filter.HOME_LOCAL` / `OFFICE_GEO`, `telegram_notify.WORKABLE_PLACE` / `WRONG_ROLE_TITLE`, `scoring_profile.json`, `careerops_portals.yml`, `config.json`, `triage_can.py`.
+- Old jobs from the previous mission stay in `output/all_jobs.json` until they age out of the 14-day window (or run the **Clear data** workflow to reset immediately).
+

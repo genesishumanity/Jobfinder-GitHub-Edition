@@ -11,6 +11,8 @@ name: LinkedIn Backfill (Parallel)
 #   and filters by date_posted to keep only the target day's jobs. This ensures
 #   each worker's result set stays well under the 1000-card cap.
 #
+# NOTE (2026-12-19): this fork commits config.json, so the jobs use the repo copy
+# instead of overwriting it from the CONFIG_JSON secret (which held the old profile).
 # Worker counts are determined by config.json → locations.linkedin_partitions
 # and search_terms.linkedin. If linkedin_partitions is empty, the workflow
 # falls back to single-run backfill (--linkedin-backfill).
@@ -36,10 +38,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Write config.json from secret
-        run: echo "$CONFIG_JSON" > config.json
-        env:
-          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
       - name: Emit Phase 1 work matrix
         id: emit
         run: python scrape_jobs.py --linkedin-emit-matrix --phase low
@@ -65,10 +63,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Write config.json from secret
-        run: echo "$CONFIG_JSON" > config.json
-        env:
-          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
       - name: Write partition spec
         run: echo '${{ toJSON(matrix.partition) }}' > output/partition_spec.json
       - name: Scrape partition
@@ -94,10 +88,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Write config.json from secret
-        run: echo "$CONFIG_JSON" > config.json
-        env:
-          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
       - name: Download all Phase 1 artifacts
         uses: actions/download-artifact@v4
         with:
@@ -135,10 +125,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Write config.json from secret
-        run: echo "$CONFIG_JSON" > config.json
-        env:
-          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
       - name: Emit Phase 2 work matrix
         id: emit
         run: python scrape_jobs.py --linkedin-emit-matrix --phase high
@@ -164,10 +150,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Write config.json from secret
-        run: echo "$CONFIG_JSON" > config.json
-        env:
-          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
       - name: Write partition spec
         run: echo '${{ toJSON(matrix.partition) }}' > output/partition_spec.json
       - name: Scrape partition (day slice)
@@ -193,10 +175,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Write config.json from secret
-        run: echo "$CONFIG_JSON" > config.json
-        env:
-          CONFIG_JSON: ${{ secrets.CONFIG_JSON }}
       - name: Download all Phase 2 artifacts
         uses: actions/download-artifact@v4
         with:

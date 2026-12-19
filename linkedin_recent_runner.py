@@ -14,15 +14,9 @@ _original_relevant = jobs.linkedin_role_is_relevant
 # final delivery gate: source discovery should maximize recall, while scoring,
 # remote/language checks and fit thresholds provide precision later.
 _ADJACENT_TITLE_RE = re.compile(
-    r"\b(?:brand|growth|performance|digital|integrated)\s+marketing\b"
-    r"|\bmarketing\s+(?:strategy|strategist|operations|ops|lead|director)\b"
-    r"|\b(?:project|program)\s+(?:manager|lead|director)\b"
-    r"|\b(?:client|customer)\s+(?:success|services|delivery|operations)\b"
-    r"|\baccount\s+(?:manager|director|lead)\b"
-    r"|\b(?:implementation|onboarding)\s+(?:manager|lead|specialist|consultant)\b"
-    r"|\b(?:partnership|partnerships)\s+(?:manager|lead|director)\b"
-    r"|\bai\s+(?:strategist|strategy|workflow|workflows|operations|automation)\b"
-    r"|\b(?:workflow|automation)\s+(?:manager|lead|strategist|consultant)\b",
+    r"\b(?:motion\s+graphics|post[- ]production|reels?|short[- ]form)\s+(?:editor|producer|artist|lead)\b"
+    r"|\bvideo\s+(?:content|production)\s+(?:producer|lead|manager)\b"
+    r"|\bai\s+(?:filmmaker|video|content\s+producer|creative\s+producer)\b",
     re.IGNORECASE,
 )
 
@@ -31,7 +25,7 @@ _ADJACENT_TITLE_RE = re.compile(
 _HARD_REJECT_RE = re.compile(
     r"\b(?:software|frontend|front-end|backend|back-end|full[- ]?stack|data scientist|"
     r"engineer|engineering|developer|product designer|ux|ui|graphic designer|"
-    r"video editor|videographer|medical|clinical|scientist)\b",
+    r"videographer|camera operator|medical|clinical|scientist)\b",
     re.IGNORECASE,
 )
 
