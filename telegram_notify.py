@@ -17,6 +17,12 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
+try:  # application tracking is optional; delivery must never depend on it
+    import apply_assist
+    import apply_tracker
+except Exception:  # pragma: no cover
+    apply_assist = apply_tracker = None
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUTPUT = os.path.join(ROOT, "output")
 STATE_PATH = os.path.join(OUTPUT, "telegram_notified.json")
@@ -558,7 +564,7 @@ def short_location(location):
     return text or "Konum belirtilmemiş"
 
 
-def label(job, score=None, update=False):
+def label(job, score=None, update=False, note=""):
     """Compact Telegram card (HTML): headline + link up front, details behind a tap."""
     esc = lambda value: html_lib.escape(str(value or ""), quote=True)
     salary = str(job.get("salary", "")).strip()
@@ -588,6 +594,11 @@ def label(job, score=None, update=False):
         brief_lines(job),
         contact_links(job),
     ]
+    address = apply_assist.email_apply(job) if apply_assist else ""
+    if address:
+        details.append(f"✉️ E-posta ile başvuru: {address}")
+    if note:
+        details.append("📝 Başvuru notu taslağı:\n" + note)
     detail_text = "\n".join(d for d in details if d)[:2500]
     lines.append(f"<blockquote expandable>{esc(detail_text)}</blockquote>")
     return "\n".join(lines)
@@ -599,7 +610,7 @@ def language_status(job):
     return "Dil şartı: " + ("; ".join(requirements)[:350] if requirements else "ilan metninden doğrulanamadı")
 
 
-def send(text, html=False):
+def send(text, html=False, reply_markup=None):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
@@ -608,6 +619,8 @@ def send(text, html=False):
     payload = {"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"}
     if html:
         payload["parse_mode"] = "HTML"
+    if reply_markup:
+        payload["reply_markup"] = json.dumps(reply_markup)
     data = urllib.parse.urlencode(payload).encode()
     try:
         with urllib.request.urlopen(urllib.request.Request(API.format(token=token), data=data), timeout=20) as response:
@@ -620,7 +633,7 @@ def send(text, html=False):
         if html and exc.code == 400:
             print("Telegram rejected HTML formatting (HTTP 400); resending as plain text")
             plain = html_lib.unescape(re.sub(r"</?(?:b|a|blockquote)[^>]*>", "", text))
-            return send(plain, html=False)
+            return send(plain, html=False, reply_markup=reply_markup)
         print(f"Telegram delivery failed: HTTPError {exc.code}")
         return False
     except Exception as exc:
@@ -721,8 +734,10 @@ def main():
             if claim != "claimed":
                 counts["duplicate" if claim == "sent" else "pending_reconciliation"] += 1
                 continue
-        text = label(job, score, update=bool(previous))
-        if send(text, html=True):
+        note = apply_assist.draft_note(job) if apply_assist else ""
+        text = label(job, score, update=bool(previous), note=note)
+        markup = apply_tracker.keyboard(apply_tracker.job_id(key)) if apply_tracker else None
+        if send(text, html=True, reply_markup=markup):
             counts["delivered"] += 1
             if ledger:
                 try:
