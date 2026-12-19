@@ -1,39 +1,27 @@
 title_filter_full:
-  # Aligned to the 2026-09-14 focused eight-role mission (docs/CAN_REMOTE_MISSION.md).
-  # Generic marketing/project/account/customer-success/implementation titles were
-  # removed here — they were never dropped when the mission was narrowed, so this
-  # lane kept delivering roles outside the approved families.
+  # 2026-12-19 pivot: video editor / creative producer / AI producer, full-time
+  # remote from Istanbul. The earlier creative-director / strategist /
+  # brand families (2026-09-14 mission) were retired.
   positive:
+    - "Video Editor"
+    - "Senior Video Editor"
+    - "Video Editing"
+    - "AI Video"
+    - "AI Video Editor"
+    - "AI Video Producer"
     - "AI Producer"
     - "AI Producing"
-    - "AI Lead"
-    - "Creative Strategy"
-    - "Creative Strategist"
-    - "Creative Lead"
-    - "Creative Director"
-    - "Associate Creative Director"
-    - "UGC"
+    - "AI Creative Producer"
+    - "AI Filmmaker"
+    - "AI Content Producer"
+    - "Generative AI Video"
     - "Creative Producer"
-    - "Integrated Creative"
-    - "Brand Strategist"
-    - "Brand Creative"
-    - "Campaign Strategist"
-    - "Brand & Creative Design Lead"
-    - "Brand and Creative Design Lead"
-    - "Brand Design Lead"
-    - "Brand Creative Lead"
-    - "Head of Creative"
-    - "Creative Innovation"
-    - "Creative Technologist"
-    - "AI Creative"
-    - "Generative AI Creative"
-    - "Creative AI"
-    - "Performance Creative"
-    - "Campaign Creative Lead"
-    - "AI Video"
-    - "Generative AI"
-    - "AI Content"
-    - "Senior Creative"
+    - "Video Producer"
+    - "Video Content Producer"
+    - "Short-Form Video"
+    - "Post-Production"
+    - "Post Production"
+    - "Motion Graphics Editor"
   negative:
     - "Intern"
     - "Junior"

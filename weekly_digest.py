@@ -28,18 +28,16 @@ def load_json(path, fallback):
 from telegram_notify import normalize_key, role_key  # noqa: E402  (shared dedupe key)
 
 
-# The 8 approved role families (see discovery_lanes.ADJACENT_TERMS / docs/
+# The approved role families (see discovery_lanes.ADJACENT_TERMS / docs/
 # CAN_REMOTE_MISSION.md). Order matters — checked top to bottom, first match
-# wins, so more specific terms (e.g. "associate creative director") are
-# listed before the shorter terms they contain ("creative director").
+# wins, so more specific terms ("ai video editor") are listed before the
+# shorter terms they contain ("video editor").
 ROLE_CATEGORIES = [
-    ("AI Producer", re.compile(r"ai\s*produc(?:er|ing)", re.I)),
-    ("AI Lead", re.compile(r"\bai\s*lead\b", re.I)),
-    ("Associate Creative Director", re.compile(r"associate\s*creative\s*director", re.I)),
-    ("Creative Director", re.compile(r"\bcreative\s*director\b", re.I)),
-    ("Creative Strategy", re.compile(r"\bcreative\s*strateg", re.I)),
-    ("Creative Lead", re.compile(r"\bcreative\s*lead\b", re.I)),
-    ("UGC", re.compile(r"\bugc\b", re.I)),
+    ("AI Producer", re.compile(r"\bai\s*(?:video\s*)?produc(?:er|ing|tion)|\bai\s*(?:filmmaker|creative)", re.I)),
+    ("AI Video Editor", re.compile(r"\bai\s*video\s*edit|\bai\s*video\b|generative\s*ai\s*video", re.I)),
+    ("Video Editor", re.compile(r"\bvideo\s*edit|\breels?\s*editor|post[- ]?production|motion\s*graphics", re.I)),
+    ("Video Producer", re.compile(r"\bvideo\s*produc", re.I)),
+    ("Creative Producer", re.compile(r"\b(?:creative|content|digital)\s*producer\b", re.I)),
 ]
 
 

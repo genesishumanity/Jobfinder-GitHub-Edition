@@ -25,17 +25,17 @@ def test_build_digest_counts_sources_and_role_categories(tmp_path, monkeypatch):
 
     notified_path.write_text(json.dumps({
         "records": {
-            "acme|creative director|london": {"last_sent": recent},
-            "beta|ugc creator|remote": {"last_sent": recent},
-            "gamma|ugc specialist|remote": {"last_sent": recent},
+            "acme|video editor|london": {"last_sent": recent},
+            "beta|creative producer|remote": {"last_sent": recent},
+            "gamma|creative producer|remote": {"last_sent": recent},
             "stale|old role|nyc": {"last_sent": old},
         }
     }))
     all_jobs_path.write_text(json.dumps({
         "jobs": [
-            {"company": "acme", "title": "Creative Director", "location": "London", "ats": "LinkedIn"},
-            {"company": "beta", "title": "UGC Creator", "location": "Remote", "ats": "GoogleJobs"},
-            {"company": "gamma", "title": "UGC Specialist", "location": "Remote", "ats": "GoogleJobs"},
+            {"company": "acme", "title": "Video Editor", "location": "London", "ats": "LinkedIn"},
+            {"company": "beta", "title": "Creative Producer", "location": "Remote", "ats": "GoogleJobs"},
+            {"company": "gamma", "title": "Creative Producer", "location": "Remote", "ats": "GoogleJobs"},
         ]
     }))
 
@@ -52,8 +52,8 @@ def test_build_digest_counts_sources_and_role_categories(tmp_path, monkeypatch):
     assert "⚠️" in result
     # Role-category rollup, not a per-job listing.
     assert "En çok gelen roller" in result
-    assert "UGC: 2" in result
-    assert "Creative Director: 1" in result
+    assert "Creative Producer: 2" in result
+    assert "Video Editor: 1" in result
 
 
 def test_source_label_mapping():
@@ -65,9 +65,9 @@ def test_source_label_mapping():
 
 
 def test_categorize_title():
-    assert weekly_digest.categorize_title("Senior UGC Creator") == "UGC"
-    assert weekly_digest.categorize_title("Associate Creative Director, Brand") == "Associate Creative Director"
-    assert weekly_digest.categorize_title("Creative Director") == "Creative Director"
-    assert weekly_digest.categorize_title("Creative Strategy Lead") == "Creative Strategy"
+    assert weekly_digest.categorize_title("Senior Video Editor, Short-Form") == "Video Editor"
+    assert weekly_digest.categorize_title("AI Video Editor") == "AI Video Editor"
+    assert weekly_digest.categorize_title("Creative Producer") == "Creative Producer"
+    assert weekly_digest.categorize_title("Video Producer (Remote)") == "Video Producer"
     assert weekly_digest.categorize_title("AI Producer, Video") == "AI Producer"
     assert weekly_digest.categorize_title("Head of Finance") == "Diğer"

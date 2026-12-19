@@ -1366,6 +1366,9 @@ def _google_jobs_gl(geo: dict) -> str:
         "gb": "gb",
         "uk": "gb",
         "united kingdom": "gb",
+        "turkey": "tr",
+        "türkiye": "tr",
+        "turkiye": "tr",
     }.get(country, country[:2] or "us")
 
 

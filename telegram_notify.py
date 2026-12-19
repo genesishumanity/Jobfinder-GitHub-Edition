@@ -51,8 +51,8 @@ HYBRID_ROLE_PATTERN = re.compile(
 
 
 def remote_plausible(job):
-    from final_filter import dubai_local
-    if dubai_local(job):
+    from final_filter import home_local
+    if home_local(job):
         return True
     arrangement = str(job.get("work_arrangement", "")).lower()
     location = str(job.get("location", "")).lower()
@@ -308,9 +308,9 @@ def fit(job):
 
 
 def international_remote_status(job):
-    from final_filter import dubai_local
-    if dubai_local(job):
-        return "📍 Dubai yerel rol — ofis/hibrit de uygun"
+    from final_filter import home_local
+    if home_local(job):
+        return "📍 İstanbul yerel rol — ofis/hibrit de uygun"
     text = " ".join(str(job.get(key, "")) for key in (
         "title", "location", "description", "work_arrangement"
     )).lower()
@@ -324,14 +324,15 @@ def international_remote_status(job):
         "u.s. only", "us only", "usa only", "remote, us", "united states only",
         "must be based in the us", "right to work in the us", "us work authorization",
         "uk only", "united kingdom only", "right to work in the uk",
-        "eu only", "european union only", "must be based in canada",
+        "eu only", "european union only", "eu work authorization", "right to work in the eu",
+    "must be based in the eu", "must reside in the eu", "must be based in canada",
         "canada only", "australia only"
     )
     if any(term in text for term in restricted):
-        return "⛔ Ülke kısıtı var — İtalya'dan uygun görünmüyor"
+        return "⛔ Ülke kısıtı var — Türkiye'den uygun görünmüyor"
     if any(term in text for term in worldwide):
         return "✅ Uluslararası / contractor uygunluğu açık"
-    return "⚪ İtalya/uluslararası uygunluğu ilanda net değil"
+    return "⚪ Türkiye/uluslararası uygunluğu ilanda net değil"
 
 
 # Precision layer (2026-09-28). A dry run over two weeks of listings showed
@@ -345,7 +346,7 @@ def international_remote_status(job):
 WRONG_ROLE_TITLE = re.compile(
     # Mandate 2026-09-29 down-rank list: execution-only craft, social/media
     # management, engineering and junior/coordinator roles.
-    r"\b(?:graphic designer|(?:senior |lead )?(?:creative |visual |motion )?designer|videographer|camera operator|video editor|social media manager|"
+    r"\b(?:graphic designer|(?:senior |lead )?(?:creative |visual )?designer|videographer|camera operator|social media manager|"
     r"software engineer|ml engineer|machine learning engineer|engineering (?:manager|lead|director)|head of engineering|developer|coordinator|junior|intern|"
     r"copy(?:writer|writing)?|sap|media buyer|visual merchandising|retail design|interior\w*|id creative|ux|ui|uxui|3d|"
     r"bilingual|multilingual|creator remote|dog creator|onsite|on-site|applied ai|"
@@ -364,18 +365,19 @@ US_EMPLOYMENT = re.compile(
     re.I,
 )
 # Places a location may name and still be workable: remote-open regions and
-# Dubai/UAE (where Can lives). Country-locked remote (e.g. "Turkey") is out.
+# Istanbul/Türkiye (where Can lives — "Remote - Türkiye" is now a fit).
+# Remote locked to any other single country stays out.
 WORKABLE_PLACE = re.compile(
     r"worldwide|anywhere|global|international|emea|europe|european union|"
-    r"dubai|abu dhabi|sharjah|united arab emirates|\buae\b",
+    r"istanbul|i̇stanbul|türkiye|turkiye|turkey",
     re.I,
 )
 GENERIC_LOCATION = re.compile(r"\b(?:remote|hybrid|work from home|wfh|flexible|multiple locations)\b", re.I)
 
 
-# Required relocation anywhere but the UAE, and required languages the
+# Required relocation anywhere but Istanbul, and required languages the
 # candidate doesn't speak (English and Turkish are fine).
-RELOCATION_TITLE = re.compile(r"relocat\w*\s+to\s+(?!dubai|uae|united arab emirates)\w+", re.I)
+RELOCATION_TITLE = re.compile(r"relocat\w*\s+to\s+(?!istanbul|türkiye|turkiye|turkey)\w+", re.I)
 REQUIRED_LANGUAGE = re.compile(
     r"(?:fluent|fluency|native|proficien\w*|business[- ]level)\s+(?:in\s+)?(?:\w+\s+and\s+)?"
     r"(?:italian|german|french|spanish|dutch|arabic|portuguese|polish|russian)\b"
@@ -462,11 +464,15 @@ def landing_signals(job, today=None):
 # Role brief (WebGPT job search mandate, 2026-09-29). Rule-based and derived
 # only from the listing text: it never invents experience, metrics or contacts.
 STRETCH_TITLE = re.compile(
-    r"\b(?:associate creative director|acd|creative director|head of creative|"
-    r"executive creative|group creative director|vp\b|chief)",
+    r"\b(?:head of (?:video|production|creative)|director of (?:video|production)|"
+    r"executive producer|vp\b|chief)",
     re.I,
 )
 FIT_SIGNALS = (
+    ("video editing", r"video edit|\bkurgu|post[- ]production"),
+    ("short-form/social video", r"short[- ]form|reels|tiktok|shorts|social video"),
+    ("editing tools", r"premiere|after effects|davinci|final cut|capcut"),
+    ("AI video tools", r"runway|kling|veo|sora|higgsfield|midjourney|comfyui|\bai video"),
     ("creative strategy", r"creative strateg"),
     ("concept development", r"\bconcept|ideation"),
     ("storytelling", r"storytell|narrative"),
@@ -488,8 +494,8 @@ GAP_SIGNALS = (
 )
 PORTFOLIO_ANGLES = (
     (r"generative|gen ?ai|\bai\b|previs|prototyp", "AI previs case (Atorie / Dolce Glow)"),
+    (r"video|film|production|social|ugc|content|edit", "produced social/video work (MADA)"),
     (r"brand|strateg|positioning|campaign", "strategy-led concept (Atorie 'good enough.')"),
-    (r"video|film|production|social|ugc|content", "produced social/video work (MADA)"),
     (r"product|system|workflow|automation|tool", "live AI product built solo (INSPIRE)"),
 )
 
@@ -507,7 +513,7 @@ def role_brief(job):
         priority = "Apply now"
     else:
         priority = "Targeted outreach"
-    owner = "Head of Creative / Creative Director" if re.search(r"creative|brand|art", title, re.I) else "Head of Marketing / Growth"
+    owner = "Head of Video / Production Lead" if re.search(r"video|produc|edit|ai", title, re.I) else "Head of Marketing / Growth"
     return {"priority": priority, "fits": fits, "gaps": gaps, "angle": angle, "owner": owner}
 
 

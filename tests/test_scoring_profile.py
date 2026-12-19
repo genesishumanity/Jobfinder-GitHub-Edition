@@ -18,7 +18,7 @@ def test_medical_benefits_boilerplate_no_longer_penalized():
     # healthcare-domain roles with proper compound-phrase matching; this
     # bare-word duplicate in the scoring profile was redundant and harmful.
     score = notify._fit(
-        "Creative Director, Paid Social",
+        "Senior Video Editor",
         "Great company. Medical, Dental and Vision Insurance start day one. "
         "Life and Disability Insurance, 401k match.",
     )
@@ -30,7 +30,7 @@ def test_junior_mentoring_mention_no_longer_penalized():
     # (a senior role mentoring junior staff) bare-matched "junior" and took
     # a -28 penalty meant for actual junior-level postings.
     score = notify._fit(
-        "Creative Director",
+        "Senior Video Editor",
         "Establish best-practice design skills and coach junior members "
         "toward the same, fostering a culture of excellence.",
     )
@@ -38,40 +38,41 @@ def test_junior_mentoring_mention_no_longer_penalized():
 
 
 def test_genuine_junior_and_graduate_postings_still_penalized():
-    assert notify._fit("Junior Creative Director", "") < 40
+    assert notify._fit("Junior Video Editor", "") < 40
     assert notify._fit(
-        "Creative Graduate Scheme", "Join our graduate scheme this September."
+        "Video Graduate Scheme", "Join our graduate scheme this September."
     ) < 40
-    assert notify._fit("Creative Director", "This is an entry-level role.") < 40
+    assert notify._fit("Video Editor", "This is an entry-level role.") < 40
 
 
 def test_genuine_us_residency_requirement_still_penalized():
     # Distinct from the medical/junior false positives above — this is a
     # real geography restriction and should still score low.
     score = notify._fit(
-        "Creative Director",
+        "Video Editor",
         "100% remote within the United States. Must be a US resident.",
     )
     assert score < 40, score
 
 
 def test_new_role_terms_score_as_signature_matches():
-    # The six roles added 2026-09-16 (synced from Can's PROJECT-EXIT repo)
-    # must be recognized by the scoring profile too, not just the hard
-    # off_mission_role gate — otherwise they'd pass the gate but get capped
-    # by generic_cap for not being a "signature" match.
+    # The target roles must be recognized by the scoring profile too, not just
+    # the hard off_mission_role gate — otherwise they would pass the gate but
+    # get capped by generic_cap for not being a "signature" match.
     for title in (
-        "Integrated Creative Lead",
-        "Brand Strategist",
-        "Senior Brand Creative",
-        "Campaign Strategist",
-        "Creative Innovation Director",
-        "Creative Technologist",
+        "Video Editor",
+        "Senior Video Editor",
+        "AI Video Editor",
+        "Creative Producer",
+        "Video Producer",
+        "AI Producer",
+        "AI Video Producer",
     ):
         assert notify._fit(title, "Remote role.") >= 40, title
 
 
-def test_creative_strategist_word_form_scores_well():
-    # Same word-form gap fixed in discovery_lanes.ROLE_TERMS earlier the
-    # same day — the scoring profile had its own separate copy of this bug.
-    assert notify._fit("Senior Creative Strategist", "") >= 40
+def test_retired_roles_no_longer_score_as_matches():
+    # The Dubai-era creative-director / strategist families were retired on
+    # 2026-12-19; they must not clear the delivery threshold any more.
+    for title in ("Creative Director", "Senior Creative Strategist", "Brand Strategist"):
+        assert notify._fit(title, "Remote role.") < 40, title
