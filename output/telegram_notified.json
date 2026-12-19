@@ -1583,13 +1583,13 @@
     }
   },
   "last_run": {
-    "source_file": "google_jobs.json",
+    "source_file": "indeed_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
+    "discovered": 10,
     "duplicate": 0,
-    "geography": 0,
+    "geography": 7,
     "remote": 0,
-    "restricted": 0,
+    "restricted": 1,
     "language": 0,
     "domain": 0,
     "gig_marketplace": 0,
@@ -1602,6 +1602,7 @@
     "delivered": 0,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "country_restricted": 2
   }
 }
