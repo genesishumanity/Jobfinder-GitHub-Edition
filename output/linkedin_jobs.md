@@ -1,144 +1,93 @@
-# 🔥 LinkedIn — Creative Leadership Roles
-*Last updated: 2026-12-19 10:18 UTC*
+# 🔥 LinkedIn — Video & AI Producer Roles
+*Last updated: 2026-12-19 13:05 UTC*
 
-**35 new role(s)** since last run · 36 total in last 168h
+**22 new role(s)** since last run · 23 total in last 168h
 
-### [Creative Strategist (m/w/d)](https://www.linkedin.com/jobs/view/4504199622/) — Investforwomen GmbH
-- 📍 **Location:** Kiel, Schleswig-Holstein, Germany
-- 🕒 **Posted:** 2026-12-19
-
-### [Content Lead](https://www.linkedin.com/jobs/view/4503326931/) — OMNIVAI
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-19
-
-### [Marketing Lead](https://www.linkedin.com/jobs/view/4503328833/) — OMNIVAI
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-19
-
-### [AI Artist & Platform QA](https://www.linkedin.com/jobs/view/4503335637/) — OMNIVAI
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-19
-
-### [Videography | Photography - Multimedia Content Producer](https://www.linkedin.com/jobs/view/4504333660/) — Clutch Visuals
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-19
-
-### [Performance Marketing Manager](https://www.linkedin.com/jobs/view/4504336603/) — FITT Meals
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-19
-
-### [Senior Campaign Strategist](https://www.linkedin.com/jobs/view/4502516850/) — FundingPips
-- 📍 **Location:** Dubai, United Arab Emirates
+### [AI Video Creator / Editor & videomaker](https://www.linkedin.com/jobs/view/4504106099/) — Esparta Digital
+- 📍 **Location:** Paterna, Valencian Community, Spain
 - 🕒 **Posted:** 2026-12-18
 
-### [Creative Director](https://www.linkedin.com/jobs/view/4504104524/) — Talent Blueprint FZ LLC
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
+### [KI Creative Producer Bild und Video (m/w/d)](https://www.linkedin.com/jobs/view/4503983051/) — BRILLGRUPPE
+- 📍 **Location:** Nordhorn, Lower Saxony, Germany
 - 🕒 **Posted:** 2026-12-18
 
-### [AI Content Producer — Multi-Brand](https://www.linkedin.com/jobs/view/4495074300/) — Langford Staffing
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
+### [Content Producer, Pera Coda](https://www.linkedin.com/jobs/view/4503995301/) — ELYZIO
+- 📍 **Location:** Greater Istanbul
 - 🕒 **Posted:** 2026-12-18
 
-### [Brand Marketing Manager](https://www.linkedin.com/jobs/view/4502514850/) — ClearGrid
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-18
-
-### [Digital Marketing Manager (Healthcare, Wellness & FMCG)](https://www.linkedin.com/jobs/view/4502516937/) — Confidential UAE
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-18
-
-### [Creative Strategist & Copywriter](https://www.linkedin.com/jobs/view/4501677870/) — NERVO
-- 📍 **Location:** Oeiras, Lisbon, Portugal
+### [Video Editor, Truly](https://www.linkedin.com/jobs/view/4494860582/) — Future
+- 📍 **Location:** London, England, United Kingdom
 - 🕒 **Posted:** 2026-12-17
 
-### [Group Creative Director, Marketing](https://www.linkedin.com/jobs/view/4503458366/) — Diversifying.io
-- 📍 **Location:** London Area, United Kingdom
+### [Video Editor / Videograph (M/W/D)](https://www.linkedin.com/jobs/view/4501660153/) — Hydraid®
+- 📍 **Location:** Munich, Bavaria, Germany
 - 🕒 **Posted:** 2026-12-17
 
-### [Creative Performance Strategist](https://www.linkedin.com/jobs/view/4502365498/) — Major Players | B Corp™
-- 📍 **Location:** London Area, United Kingdom
+### [Video Producer](https://www.linkedin.com/jobs/view/4481675495/) — Air Apps
+- 📍 **Location:** Lisbon, Lisbon, Portugal
 - 🕒 **Posted:** 2026-12-17
 
-### [Creative Strategist – Social & Content (m/w/d)](https://www.linkedin.com/jobs/view/4502024144/) — LikeGroup GmbH
-- 📍 **Location:** Frankfurt, Hesse, Germany
+### [Videographer & Social Content Producer (m/w/d) - AI Startup](https://www.linkedin.com/jobs/view/4496909757/) — Logicc
+- 📍 **Location:** Hamburg, Hamburg, Germany
 - 🕒 **Posted:** 2026-12-17
 
-### [Creative AI Lead (m|w|d)](https://www.linkedin.com/jobs/view/4503447429/) — Wiethe Content GmbH
-- 📍 **Location:** Bremen, Bremen, Germany
-- 🕒 **Posted:** 2026-12-17
-
-### [Creative Director - Personal Branding](https://www.linkedin.com/jobs/view/4501678277/) — SUMWON STUDIOS
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-17
-
-### [Senior Creative Brand Specialist](https://www.linkedin.com/jobs/view/4481137593/) — LYNX Beleggen
-- 📍 **Location:** Amsterdam, North Holland, Netherlands
+### [Video Editor](https://www.linkedin.com/jobs/view/4494184372/) — Fuse Energy
+- 📍 **Location:** London, England, United Kingdom
 - 🕒 **Posted:** 2026-12-16
 
-### [Creative Strategist](https://www.linkedin.com/jobs/view/4486078018/) — Publicis Groupe NL
-- 📍 **Location:** Amsterdam, North Holland, Netherlands
+### [Video Editor/-in - Vollzeit (m/w/d)](https://www.linkedin.com/jobs/view/4503054510/) — Black Forest Production
+- 📍 **Location:** Frankfurt am Main, Hesse, Germany
+- 🕒 **Posted:** 2026-12-16
+
+### [Video Editor & Motion Designer](https://www.linkedin.com/jobs/view/4503206555/) — Jungle PS21 Barna
+- 📍 **Location:** Barcelona, Catalonia, Spain
+- 🕒 **Posted:** 2026-12-16
+
+### [Projektmanager / Video Producer (m/w/d)](https://www.linkedin.com/jobs/view/4501127323/) — videoboost | Wir machen Innovationen sichtbar
+- 📍 **Location:** Darmstadt, Hesse, Germany
+- 🕒 **Posted:** 2026-12-16
+
+### [Principal Creative Director, AI Video](https://www.linkedin.com/jobs/view/4485016083/) — Deel
+- 📍 **Location:** Spain
+- 💰 **Salary:** $170,000.00/yr - $225,000.00/yr
+- 🕒 **Posted:** 2026-12-16
+
+### [Content Creator, Videographer and Video Editor](https://www.linkedin.com/jobs/view/4501172138/) — Prestij Consulting
+- 📍 **Location:** Sariyer, Istanbul, Türkiye
+- 🕒 **Posted:** 2026-12-16
+
+### [Video Editor & AI Creative Producer – Paid Social Ads für D2C-Brands (m/w/d)](https://www.linkedin.com/jobs/view/4500715506/) — LikeGroup GmbH
+- 📍 **Location:** Frankfurt, Hesse, Germany
 - 🕒 **Posted:** 2026-12-15
 
-### [AI Creative Strategist](https://www.linkedin.com/jobs/view/4502683131/) — TALENTMATE
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-15
-
-### [AI-Native Creative Director](https://www.linkedin.com/jobs/view/4502678250/) — TALENTMATE
-- 📍 **Location:** Dubai, Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-15
-
-### [Head of Brand & Marketing](https://www.linkedin.com/jobs/view/4500391337/) — SUMWON STUDIOS
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-15
-
-### [Generative AI Generalist](https://www.linkedin.com/jobs/view/4500735901/) — Hookseek
-- 📍 **Location:** Dubai, United Arab Emirates
-- 🕒 **Posted:** 2026-12-15
-
-### [Senior Creative](https://www.linkedin.com/jobs/view/4501990192/) — Whipped Cream
-- 📍 **Location:** London Area, United Kingdom
-- 🕒 **Posted:** 2026-12-14
-
-### [Technical Program Manager, Prototyping and Creative Incubation, Google Arts and Culture](https://www.linkedin.com/jobs/view/4501236280/) — Google
-- 📍 **Location:** London, England, United Kingdom
-- 🕒 **Posted:** 2026-12-14
-
-### [Brand Marketing and Creative Generalist at Sports Collectibles startup (£45-50k)](https://www.linkedin.com/jobs/view/4501939989/) — Jumpstart
-- 📍 **Location:** London Area, United Kingdom
-- 🕒 **Posted:** 2026-12-14
-
-### [Creative Strategist für Paid Social (m/w/d)](https://www.linkedin.com/jobs/view/4501962525/) — Freiheit Media GmbH
-- 📍 **Location:** Hamburg, Hamburg, Germany
-- 🕒 **Posted:** 2026-12-14
-
-### [AI Creative Designer | Diseño e Inteligencia Artificial](https://www.linkedin.com/jobs/view/4501957987/) — Deaquiparafuera
+### [Video Editor](https://www.linkedin.com/jobs/view/4502679244/) — The Ocean Race
 - 📍 **Location:** Alicante, Valencian Community, Spain
+- 🕒 **Posted:** 2026-12-15
+
+### [Senior Video Editor with Arabic (Saudi White)](https://www.linkedin.com/jobs/view/4441478053/) — OCX
+- 📍 **Location:** Madrid, Community of Madrid, Spain
 - 🕒 **Posted:** 2026-12-14
 
-### [AI Video Multimedia Designer & Animation](https://www.linkedin.com/jobs/view/4501945583/) — MultiBank Group
-- 📍 **Location:** Dubai, United Arab Emirates
+### [AI Content Producer](https://www.linkedin.com/jobs/view/4456598036/) — Dream Games
+- 📍 **Location:** Istanbul, Türkiye
 - 🕒 **Posted:** 2026-12-14
 
-### [Performance Creative Strategist](https://www.linkedin.com/jobs/view/4440044851/) — Instaffo
-- 📍 **Location:** Berlin, Berlin, Germany
-- 🕒 **Posted:** 2026-12-13
+### [Hybrid Video Editor - Storytelling, Mood & AI-Integration (m/w/d)](https://www.linkedin.com/jobs/view/4499981639/) — Parasol Island
+- 📍 **Location:** Berlin, Germany
+- 🕒 **Posted:** 2026-12-14
 
-### [Producer Content (m/w/d)](https://www.linkedin.com/jobs/view/4499564588/) — 6PM
-- 📍 **Location:** Berlin, Berlin, Germany
-- 🕒 **Posted:** 2026-12-12
+### [AI Creative Lead](https://www.linkedin.com/jobs/view/4501982559/) — Mirai
+- 📍 **Location:** Barcelona, Catalonia, Spain
+- 🕒 **Posted:** 2026-12-14
 
-### [Senior Content Producer / Director (On Shoot)](https://www.linkedin.com/jobs/view/4501735532/) — Elavate Superfoods
-- 📍 **Location:** London Area, United Kingdom
-- 🕒 **Posted:** 2026-12-12
+### [AI Creative Lead](https://www.linkedin.com/jobs/view/4501982481/) — Mirai
+- 📍 **Location:** Madrid, Community of Madrid, Spain
+- 🕒 **Posted:** 2026-12-14
 
-### [Creative Lead](https://www.linkedin.com/jobs/view/4492980121/) — LemFi
-- 📍 **Location:** London Area, United Kingdom
-- 🕒 **Posted:** 2026-12-12
+### [Video Editörü](https://www.linkedin.com/jobs/view/4499959389/) — Ajans Red
+- 📍 **Location:** Istanbul, Türkiye
+- 🕒 **Posted:** 2026-12-14
 
-### [Performance Creative Strategist - Germany](https://www.linkedin.com/jobs/view/4484823956/) — Eucalyptus
-- 📍 **Location:** Berlin Metropolitan Area
-- 🕒 **Posted:** 2026-12-12
-
-### [AI Motion Designer & Creative Technologist](https://www.linkedin.com/jobs/view/4477816975/) — DEPT®
-- 📍 **Location:** Budapest, Budapest, Hungary
-- 🕒 **Posted:** 2026-12-12
+### [Creative Video Editor](https://www.linkedin.com/jobs/view/4500979570/) — Natural Clinic
+- 📍 **Location:** Bakirkoy, Istanbul, Türkiye
+- 🕒 **Posted:** 2026-12-14
