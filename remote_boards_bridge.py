@@ -69,7 +69,9 @@ def geo_ok(location_text):
     # 2026-09-15, no explicit UK/EU geography proof is required (any remote
     # role is fine, including US-based ones); only an explicit onsite/hybrid
     # tag or an explicit US-only restriction rejects.
-    return eligible_location({"location": str(location_text or "")})
+    # These boards list remote jobs only, so a country list that happens to name
+    # Turkey/Italy/UAE must not be mistaken for an office location.
+    return eligible_location({"location": str(location_text or ""), "is_remote": True})
 
 
 def fetch_remoteok():

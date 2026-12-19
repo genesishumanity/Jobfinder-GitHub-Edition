@@ -610,7 +610,22 @@ def test_contact_links_are_linkedin_people_searches():
     assert "%22Stellar%20Tech%22" in text
     assert contact_links({"company": ""}) == ""
     assert contact_links({"company": "Confidential"}) == ""
-    assert "Kime yaz" in label({"title": "Creative Producer", "company": "Stellar Tech", "url": "https://x"})
+    card = label({"title": "Creative Producer", "company": "Stellar Tech", "url": "https://x"}, 80)
+    assert "Kime yaz" in card and "<blockquote expandable>" in card and "İlanı aç" in card
+
+
+def test_telegram_card_is_compact_and_collapses_country_lists():
+    from telegram_notify import label, short_location
+    countries = ", ".join(["albania", "armenia", "brazil", "georgia", "india", "turkey", "vietnam"])
+    assert short_location(countries) == "7 ülke · Türkiye dahil ✅"
+    assert "Türkiye listede yok" in short_location("albania, armenia, brazil, georgia, india, vietnam")
+    assert short_location("Worldwide") == "Worldwide"
+    card = label({"title": "Video Editor <b>", "company": "A&B", "location": countries,
+                  "url": "https://x/?a=1&b=2", "ats": "Himalayas"}, 91.2)
+    head, _, rest = card.partition("<blockquote expandable>")
+    assert len(head.splitlines()) <= 4
+    assert "&lt;b&gt;" in head and "A&amp;B" in head and "İstanbul" not in card
+    assert "Fit 91" in head
 
 
 def test_landing_signals_rank_contract_worldwide_fresh_roles():

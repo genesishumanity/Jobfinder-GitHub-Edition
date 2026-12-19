@@ -9,6 +9,7 @@ import email.utils
 import hashlib
 import json
 import os
+import html as html_lib
 import re
 import sys
 import urllib.parse
@@ -529,7 +530,7 @@ def brief_lines(job):
 # search URLs the user opens in their own account: nothing is scraped and no
 # message is sent automatically.
 CONTACT_SEARCHES = (
-    ("Creative lead", "head of creative OR creative director OR head of brand"),
+    ("Video/Production lead", "head of video OR head of production OR video producer OR head of content"),
     ("Recruiter", "recruiter OR talent acquisition"),
     ("Founder", "founder OR CEO OR CMO"),
 )
@@ -546,28 +547,49 @@ def contact_links(job):
     return "👤 Kime yaz:\n" + "\n".join(links)
 
 
-def label(job, score=None):
+def short_location(location):
+    """Collapse long country lists ("albania, andorra, ... turkey") to one short phrase."""
+    text = re.sub(r"\s+", " ", str(location or "")).strip()
+    parts = [p.strip() for p in text.split(",") if p.strip()]
+    if len(parts) > 4:
+        has_tr = bool(re.search(r"\b(?:turkey|türkiye|turkiye)\b", text, re.I))
+        return f"{len(parts)} ülke · " + ("Türkiye dahil ✅" if has_tr else "Türkiye listede yok ⚠️")
+    return text or "Konum belirtilmemiş"
+
+
+def label(job, score=None, update=False):
+    """Compact Telegram card (HTML): headline + link up front, details behind a tap."""
+    esc = lambda value: html_lib.escape(str(value or ""), quote=True)
     salary = str(job.get("salary", "")).strip()
-    location = str(job.get("location", "")).strip() or "Remote details not stated"
     source = str(job.get("ats", "")).strip() or "source"
     url = str(job.get("direct_url", "")).strip() or str(job.get("url", "")).strip()
-    score_line = f"Fit: {score:.0f}/100" if score is not None else "Fit: değerlendirilmedi"
     tags = landing_signals(job)
-    return "\n".join([
-        "⚡ HIZLI SONUÇ ADAYI" if tags else "🔎 YENİ FIRSAT",
-        "⚡ " + " · ".join(tags) if tags else "",
-        f"{job.get('title', 'Untitled')} — {job.get('company', 'Unknown company')}",
-        f"Kaynak: {source} · Yeni keşif",
-        score_line,
-        f"Konum: {location}",
-        international_remote_status(job),
-        f"Maaş: {salary or 'belirtilmemiş'}",
+    status = international_remote_status(job)
+    badge = "🔄" if update else ("⚡" if tags else "🎬")
+    head = f"{badge} <b>{esc(job.get('title', 'Untitled'))}</b> — {esc(job.get('company', 'Unknown company'))}"
+    meta = [esc(short_location(job.get("location")))]
+    if score is not None:
+        meta.append(f"Fit {score:.0f}")
+    if salary:
+        meta.append(esc(salary))
+    if tags:
+        meta.append(esc(" · ".join(tags)))
+    lines = [head, "🌍 " + " · ".join(meta)]
+    if status.startswith("⛔"):
+        lines.append(esc(status))
+    if url:
+        lines.append(f'👉 <a href="{esc(url)}">İlanı aç</a>')
+    details = [
+        f"Kaynak: {source} · " + ("Güncelleme" if update else "Yeni keşif"),
         "Yayın: " + str(job.get("posted_at") or job.get("date_posted") or "belirtilmemiş"),
+        status,
         language_status(job),
         brief_lines(job),
-        url,
         contact_links(job),
-    ]).rstrip()
+    ]
+    detail_text = "\n".join(d for d in details if d)[:2500]
+    lines.append(f"<blockquote expandable>{esc(detail_text)}</blockquote>")
+    return "\n".join(lines)
 
 
 def language_status(job):
@@ -576,13 +598,16 @@ def language_status(job):
     return "Dil şartı: " + ("; ".join(requirements)[:350] if requirements else "ilan metninden doğrulanamadı")
 
 
-def send(text):
+def send(text, html=False):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
         print("Telegram disabled: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are both required.")
         return False
-    data = urllib.parse.urlencode({"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"}).encode()
+    payload = {"chat_id": chat_id, "text": text, "disable_web_page_preview": "true"}
+    if html:
+        payload["parse_mode"] = "HTML"
+    data = urllib.parse.urlencode(payload).encode()
     try:
         with urllib.request.urlopen(urllib.request.Request(API.format(token=token), data=data), timeout=20) as response:
             ok = 200 <= response.status < 300 and json.load(response).get("ok") is True
@@ -686,10 +711,8 @@ def main():
             if claim != "claimed":
                 counts["duplicate" if claim == "sent" else "pending_reconciliation"] += 1
                 continue
-        text = label(job, score)
-        if previous:
-            text = text.replace("YENİ FIRSAT", "İLAN GÜNCELLEMESİ")
-        if send(text):
+        text = label(job, score, update=bool(previous))
+        if send(text, html=True):
             counts["delivered"] += 1
             if ledger:
                 try:
