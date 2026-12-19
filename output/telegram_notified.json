@@ -1583,27 +1583,27 @@
     }
   },
   "last_run": {
-    "source_file": "linkedin_jobs.json",
+    "source_file": "remote_boards_jobs.json",
     "min_fit": 0.0,
-    "discovered": 35,
-    "duplicate": 2,
-    "geography": 1,
-    "remote": 13,
+    "discovered": 18,
+    "duplicate": 14,
+    "geography": 0,
+    "remote": 0,
     "restricted": 0,
     "language": 0,
-    "domain": 1,
+    "domain": 0,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 8,
+    "off_mission_role": 1,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 5,
+    "delivered": 0,
     "failed": 0,
-    "pending_reconciliation": 1,
+    "pending_reconciliation": 0,
     "ledger_errors": 0,
     "country_restricted": 2,
-    "wrong_role": 2
+    "wrong_role": 1
   }
 }
