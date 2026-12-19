@@ -1,7 +1,7 @@
 # 🔥 LinkedIn — Video & AI Producer Roles
-*Last updated: 2026-12-19 13:05 UTC*
+*Last updated: 2026-12-19 13:33 UTC*
 
-**22 new role(s)** since last run · 23 total in last 168h
+**19 new role(s)** since last run · 19 total in last 168h
 
 ### [AI Video Creator / Editor & videomaker](https://www.linkedin.com/jobs/view/4504106099/) — Esparta Digital
 - 📍 **Location:** Paterna, Valencian Community, Spain
@@ -9,10 +9,6 @@
 
 ### [KI Creative Producer Bild und Video (m/w/d)](https://www.linkedin.com/jobs/view/4503983051/) — BRILLGRUPPE
 - 📍 **Location:** Nordhorn, Lower Saxony, Germany
-- 🕒 **Posted:** 2026-12-18
-
-### [Content Producer, Pera Coda](https://www.linkedin.com/jobs/view/4503995301/) — ELYZIO
-- 📍 **Location:** Greater Istanbul
 - 🕒 **Posted:** 2026-12-18
 
 ### [Video Editor, Truly](https://www.linkedin.com/jobs/view/4494860582/) — Future
@@ -52,10 +48,6 @@
 - 💰 **Salary:** $170,000.00/yr - $225,000.00/yr
 - 🕒 **Posted:** 2026-12-16
 
-### [Content Creator, Videographer and Video Editor](https://www.linkedin.com/jobs/view/4501172138/) — Prestij Consulting
-- 📍 **Location:** Sariyer, Istanbul, Türkiye
-- 🕒 **Posted:** 2026-12-16
-
 ### [Video Editor & AI Creative Producer – Paid Social Ads für D2C-Brands (m/w/d)](https://www.linkedin.com/jobs/view/4500715506/) — LikeGroup GmbH
 - 📍 **Location:** Frankfurt, Hesse, Germany
 - 🕒 **Posted:** 2026-12-15
@@ -84,10 +76,6 @@
 - 📍 **Location:** Madrid, Community of Madrid, Spain
 - 🕒 **Posted:** 2026-12-14
 
-### [Video Editörü](https://www.linkedin.com/jobs/view/4499959389/) — Ajans Red
-- 📍 **Location:** Istanbul, Türkiye
-- 🕒 **Posted:** 2026-12-14
-
-### [Creative Video Editor](https://www.linkedin.com/jobs/view/4500979570/) — Natural Clinic
-- 📍 **Location:** Bakirkoy, Istanbul, Türkiye
-- 🕒 **Posted:** 2026-12-14
+### [Senior Content Producer / Director (On Shoot)](https://www.linkedin.com/jobs/view/4501735532/) — Elavate Superfoods
+- 📍 **Location:** London Area, United Kingdom
+- 🕒 **Posted:** 2026-12-12
