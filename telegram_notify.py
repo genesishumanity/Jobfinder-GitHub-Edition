@@ -12,6 +12,7 @@ import os
 import html as html_lib
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -613,6 +614,15 @@ def send(text, html=False):
             ok = 200 <= response.status < 300 and json.load(response).get("ok") is True
             print(f"Telegram response: HTTP {response.status}")
             return ok
+    except urllib.error.HTTPError as exc:
+        # Telegram rejected the HTML (e.g. unsupported markup): nothing was
+        # delivered, so retrying once as plain text cannot duplicate a message.
+        if html and exc.code == 400:
+            print("Telegram rejected HTML formatting (HTTP 400); resending as plain text")
+            plain = html_lib.unescape(re.sub(r"</?(?:b|a|blockquote)[^>]*>", "", text))
+            return send(plain, html=False)
+        print(f"Telegram delivery failed: HTTPError {exc.code}")
+        return False
     except Exception as exc:
         print(f"Telegram delivery failed: {type(exc).__name__}")
         return False
