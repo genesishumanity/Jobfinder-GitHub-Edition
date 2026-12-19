@@ -610,7 +610,22 @@ def test_contact_links_are_linkedin_people_searches():
     assert "%22Stellar%20Tech%22" in text
     assert contact_links({"company": ""}) == ""
     assert contact_links({"company": "Confidential"}) == ""
-    assert "Kime yaz" in label({"title": "Creative Producer", "company": "Stellar Tech", "url": "https://x"})
+    card = label({"title": "Creative Producer", "company": "Stellar Tech", "url": "https://x"}, 80)
+    assert "Kime yaz" in card and "<blockquote expandable>" in card and "İlanı aç" in card
+
+
+def test_telegram_card_is_compact_and_collapses_country_lists():
+    from telegram_notify import label, short_location
+    countries = ", ".join(["albania", "armenia", "brazil", "georgia", "india", "turkey", "vietnam"])
+    assert short_location(countries) == "7 ülke · Türkiye dahil ✅"
+    assert "Türkiye listede yok" in short_location("albania, armenia, brazil, georgia, india, vietnam")
+    assert short_location("Worldwide") == "Worldwide"
+    card = label({"title": "Video Editor <b>", "company": "A&B", "location": countries,
+                  "url": "https://x/?a=1&b=2", "ats": "Himalayas"}, 91.2)
+    head, _, rest = card.partition("<blockquote expandable>")
+    assert len(head.splitlines()) <= 4
+    assert "&lt;b&gt;" in head and "A&amp;B" in head and "İstanbul" not in card
+    assert "Fit 91" in head
 
 
 def test_landing_signals_rank_contract_worldwide_fresh_roles():
@@ -665,3 +680,31 @@ def test_same_role_with_location_variants_is_one_key_2026_10_15():
     # Titles may contain "|"; only the location segment is normalized.
     assert normalize_key("al-futtaim|head of creative lab | al- futtaim automotive|dubai, dubai, united arab emirates") \
         == "al-futtaim|head of creative lab | al- futtaim automotive|dubai, united arab emirates"
+
+
+def test_send_falls_back_to_plain_text_when_telegram_rejects_html(monkeypatch):
+    import io
+    import urllib.error
+    import telegram_notify
+
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "c")
+    sent = []
+
+    class _Ok:
+        status = 200
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b'{"ok": true}'
+
+    def fake_urlopen(request, timeout=0):
+        body = request.data.decode()
+        sent.append(body)
+        if "parse_mode=HTML" in body:
+            raise urllib.error.HTTPError(request.full_url, 400, "Bad Request", {}, io.BytesIO(b"{}"))
+        return _Ok()
+
+    monkeypatch.setattr(telegram_notify.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(telegram_notify.json, "load", lambda r: {"ok": True})
+    assert telegram_notify.send("<b>Hi</b> <blockquote expandable>x</blockquote>", html=True) is True
+    assert len(sent) == 2 and "parse_mode" not in sent[1] and "%3Cb%3E" not in sent[1]
