@@ -51,9 +51,6 @@ HYBRID_ROLE_PATTERN = re.compile(
 
 
 def remote_plausible(job):
-    from final_filter import home_local
-    if home_local(job):
-        return True
     arrangement = str(job.get("work_arrangement", "")).lower()
     location = str(job.get("location", "")).lower()
     text = " ".join(str(job.get(k, "")) for k in ("location", "description", "title")).lower()
@@ -308,9 +305,6 @@ def fit(job):
 
 
 def international_remote_status(job):
-    from final_filter import home_local
-    if home_local(job):
-        return "📍 İstanbul yerel rol — ofis/hibrit de uygun"
     text = " ".join(str(job.get(key, "")) for key in (
         "title", "location", "description", "work_arrangement"
     )).lower()

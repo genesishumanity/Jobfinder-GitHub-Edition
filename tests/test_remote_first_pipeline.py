@@ -418,44 +418,44 @@ def test_ai_lead_generation_titles_stay_out():
         assert not off_mission_role({"title": title}), title
 
 
-def test_istanbul_roles_pass_in_any_arrangement():
+def test_istanbul_office_roles_are_out():
     import telegram_notify
-    onsite = {"location": "Istanbul, Türkiye", "work_arrangement": "On-site",
-              "description": "Senior Video Editor", "is_remote": False}
-    assert final_filter.eligible_location(onsite)
-    assert telegram_notify.remote_plausible(onsite)
-    assert telegram_notify.international_remote_status(onsite).startswith("📍")
+    # Can cannot take Turkish local employment (registered as working abroad,
+    # no local insurance), so Istanbul office/hybrid roles never qualify.
+    for arrangement in ("On-site", "Hybrid"):
+        job = {"location": "Istanbul, Türkiye", "work_arrangement": arrangement,
+               "description": "Senior Video Editor", "is_remote": False}
+        assert not final_filter.eligible_location(job), arrangement
+        assert not telegram_notify.remote_plausible(job), arrangement
 
 
-def test_milan_and_dubai_offices_are_out_but_turkey_is_home_2026_12_19():
+def test_office_roles_are_out_but_remote_turkey_is_fine_2026_12_19():
     from telegram_notify import precision_blocked
-    # Can moved from Dubai to Istanbul: Dubai/Milan office roles are now
-    # out; Istanbul and "Remote - Türkiye" are in.
     for job in [
         {"title": "Video Editor", "location": "Dubai, United Arab Emirates", "work_arrangement": "On-site"},
         {"title": "Creative Producer", "location": "Dubai, UAE"},
         {"title": "Video Producer", "location": "Milan, Lombardy, Italy", "work_arrangement": "Hybrid"},
+        {"title": "Video Editor", "location": "Istanbul, Türkiye"},
+        {"title": "AI Producer", "location": "Istanbul, Türkiye", "work_arrangement": "Hybrid"},
     ]:
         assert not final_filter.eligible_location(job), job
+    # Remote roles open to Türkiye-based contractors still pass.
     for job in [
-        {"title": "Video Editor", "location": "Istanbul, Türkiye"},
         {"title": "Video Editor", "location": "Remote - Turkey"},
-        {"title": "AI Producer", "location": "Istanbul, Türkiye", "work_arrangement": "Hybrid"},
+        {"title": "Video Editor", "location": "Istanbul, Türkiye", "is_remote": True},
     ]:
         assert final_filter.eligible_location(job), job
         assert precision_blocked(job) is None, job
     # Remote locked to another single country is still out.
     assert precision_blocked({"title": "Video Editor", "location": "Remote - Germany"}) == "country_restricted"
-    assert final_filter.eligible_location({"title": "Video Editor", "location": "Dubai, UAE", "is_remote": True})
 
 
-def test_istanbul_geos_always_scanned():
+def test_no_local_geos_are_scanned():
     import discovery_lanes
     cfg = discovery_lanes.expand_config({"discovery_lanes": {"enabled": True}}, slot=3)
-    assert any("Istanbul" in g["location"] for g in cfg["locations"]["linkedin"])
-    assert any("Istanbul" in g["location"] for g in cfg["locations"]["indeed"])
-    assert not any("Dubai" in g["location"] or "Milan" in g["location"]
-                   for src in ("linkedin", "indeed") for g in cfg["locations"][src])
+    for src in ("linkedin", "indeed", "google_jobs"):
+        for g in cfg["locations"].get(src, []):
+            assert not any(w in g["location"] for w in ("Dubai", "Milan", "Istanbul")), g
 
 
 def test_committed_config_uses_valid_indeed_countries():
@@ -466,9 +466,8 @@ def test_committed_config_uses_valid_indeed_countries():
     valid = {"usa", "uk", "turkey", "ireland", "netherlands", "germany", "poland", "portugal", "spain"}
     for geo in cfg["locations"]["indeed"]:
         assert geo["country"].lower() in valid, geo
-    assert any(g["country"] == "Turkey" for g in cfg["locations"]["indeed"])
-    assert not any("dubai" in json.dumps(cfg["locations"][src]).lower()
-                   for src in ("linkedin", "indeed", "google_jobs"))
+    assert not any(w in json.dumps(cfg["locations"][src]).lower()
+                   for src in ("linkedin", "indeed", "google_jobs") for w in ("dubai", "istanbul"))
 
 
 def test_us_restriction_in_title_is_rejected():

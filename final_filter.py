@@ -30,13 +30,13 @@ TARGET_GEO = re.compile(
     r"istanbul|i̇stanbul|türkiye|turkiye|turkey)\b",
     re.I,
 )
-# Istanbul/Türkiye is home base (Can moved from Dubai, 2026-12-19): roles there
-# are accepted in any arrangement; everywhere else — Milan, Dubai included —
-# must be genuinely remote.
-HOME_LOCAL = re.compile(r"\b(?:istanbul|i̇stanbul|türkiye|turkiye|turkey)\b", re.I)
-# A location field naming Italy or the UAE is an office there unless the
-# listing itself is tagged remote; a stray "global" in the prose doesn't count.
-OFFICE_GEO = re.compile(r"\b(?:italy|italia|milan|milano|lombardy|lombardia|rome|roma|dubai|abu dhabi|sharjah|united arab emirates|uae)\b", re.I)
+# Can lives in Istanbul but cannot take Turkish local employment (registered
+# as working abroad, no local insurance/payroll) — so Istanbul/Türkiye OFFICE or
+# hybrid roles are out. Only genuinely remote roles count; "Remote - Türkiye"
+# from a foreign employer/contractor setup still passes the remote check below.
+# A location field naming these places is an office unless the listing itself
+# is tagged remote; a stray "global" in the prose doesn't count.
+OFFICE_GEO = re.compile(r"\b(?:istanbul|i̇stanbul|türkiye|turkiye|turkey|ankara|izmir|italy|italia|milan|milano|lombardy|lombardia|rome|roma|dubai|abu dhabi|sharjah|united arab emirates|uae)\b", re.I)
 OPEN_GEO = re.compile(r"\b(?:worldwide|anywhere|global|emea|europe|european|international)\b", re.I)
 
 
@@ -115,8 +115,6 @@ def eligible_location(job):
     # UK/EU city name.
     if US_ONLY.search(text) or US_TITLE.search(str(job.get("title", ""))):
         return False
-    if home_local(job):
-        return True
     if OFFICE_GEO.search(location_text) and not (job.get("is_remote") is True or REMOTE.search(location_text)):
         return False
     if NOT_REMOTE.search(text):

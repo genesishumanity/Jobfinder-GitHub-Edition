@@ -28,4 +28,4 @@ A source is healthy only when it returns raw rows, not merely when its workflow 
 - **Himalayas** (already queried with `country=TR`, i.e. roles open to Turkey-based candidates) and **Jobicy** now use the new role terms/tags. Both are in the delivery allowlist.
 - **Role gate flipped:** Video editing used to be penalized (`video editor` -20, and a hard `wrong_role` block). It is now a target; shooting-only roles (videographer, camera operator) are still down-ranked. Retired role families no longer clear the fit threshold (`Creative Director` scores 12, `Video Editor` scores 72+).
 - **Country-locked "Remote - Türkiye" listings** used to be rejected as `country_restricted`; they now pass.
-
+- **Later 2026-12-19:** Istanbul local search lanes removed (Can cannot take Turkish local jobs). Indeed now searches `remote`/USA and `remote`/UK only; Google Jobs uses `Anywhere`. Istanbul/Türkiye office and hybrid roles are rejected like any other office role.
