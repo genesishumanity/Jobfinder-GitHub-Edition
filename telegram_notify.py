@@ -301,6 +301,10 @@ def fit(job):
         from gemini_scorer import score_job
         gemini_score = score_job(job)
         if gemini_score is not None:
+            # Gemini read the full description and found a clear country/office
+            # restriction: not workable from Türkiye, whatever the keyword score says.
+            if job.get("ai_open_from_turkey") is False and len(str(job.get("description", ""))) > 300:
+                return 0.0
             return gemini_score
     except Exception as exc:
         print(f"  WARNING: gemini_scorer unavailable, using keyword fit: {type(exc).__name__}: {exc}")
@@ -584,6 +588,11 @@ def label(job, score=None, update=False, note=""):
     lines = [head, "🌍 " + " · ".join(meta)]
     if status.startswith("⛔"):
         lines.append(esc(status))
+    if job.get("ai_reason"):
+        flags = []
+        if job.get("ai_full_time") is False:
+            flags.append("part-time/sözleşme olabilir")
+        lines.append("🤖 " + esc(job["ai_reason"]) + (f" ({esc(', '.join(flags))})" if flags else ""))
     if url:
         lines.append(f'👉 <a href="{esc(url)}">İlanı aç</a>')
     details = [

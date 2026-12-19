@@ -20,6 +20,7 @@ small (usually 0-10), well inside Gemini Flash's free-tier rate limits
 """
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -50,7 +51,12 @@ Description:
 
 Score how well this specific listing matches this specific candidate's real profile and goals, from 0 to 100. Judge genuine fit (role, seniority, remote/AI-creative alignment, realistic route to success) — not just keyword overlap.
 
-Respond with ONLY a JSON object, no other text: {{"score": <integer 0-100>, "reason": "<one sentence>"}}"""
+Also judge from the description text itself:
+- "open_from_turkey": can this person do the job fully remotely from Istanbul, Turkey, for a foreign employer? false ONLY if the text clearly restricts to other countries/regions or requires an office/hybrid presence; null if unclear.
+- "full_time": true/false/null (null if unclear).
+Score 0-20 when open_from_turkey is false.
+
+Respond with ONLY a JSON object, no other text: {{"score": <integer 0-100>, "reason": "<one short Turkish sentence naming the deciding factor>", "open_from_turkey": true|false|null, "full_time": true|false|null}}"""
 
 
 def _gemini_api_key():
@@ -91,8 +97,15 @@ def score_job(job):
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
-            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+        for attempt in range(3):  # a single 503 (overload) must not disable the run
+            try:
+                with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
+                    payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code != 503 or attempt == 2:
+                    raise
+                time.sleep(2 * (attempt + 1))
         text = payload["candidates"][0]["content"]["parts"][0]["text"]
         text = text.strip()
         if text.startswith("```"):
@@ -102,6 +115,9 @@ def score_job(job):
         score = max(0.0, min(100.0, float(parsed["score"])))
         reason = str(parsed.get("reason", ""))[:200]
         print(f"  Gemini score: {score:.0f} — {reason}")
+        job["ai_reason"] = reason
+        job["ai_open_from_turkey"] = parsed.get("open_from_turkey")
+        job["ai_full_time"] = parsed.get("full_time")
         return score
     except urllib.error.HTTPError as exc:
         detail = ""

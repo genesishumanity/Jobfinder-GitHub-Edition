@@ -75,3 +75,14 @@ def test_card_has_note_and_send_attaches_markup(monkeypatch):
     monkeypatch.setattr(tn.urllib.request, "urlopen", fake)
     assert tn.send("hi", reply_markup=t.keyboard("abc"))
     assert "reply_markup" in seen["body"] and "ap%3Aabc%3Ad" in seen["body"]
+
+
+def test_ai_reason_on_card_and_turkey_block(monkeypatch):
+    import gemini_scorer
+    job = {"title": "Video Editor", "company": "Acme", "location": "Remote", "description": "x" * 400}
+    def fake(j):
+        j.update(ai_reason="Dünya geneli remote", ai_open_from_turkey=False, ai_full_time=True)
+        return 85.0
+    monkeypatch.setattr(gemini_scorer, "score_job", fake)
+    assert tn.fit(job) == 0.0
+    assert "🤖 Dünya geneli remote" in tn.label(job, 0)
