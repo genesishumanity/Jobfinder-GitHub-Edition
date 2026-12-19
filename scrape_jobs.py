@@ -231,9 +231,11 @@ def role_is_relevant(title: str, company: str = "") -> bool:
     return False
 
 
+# 2026-12-19 pivot: video editor / creative+video producer / AI producer.
 _LINKEDIN_CREATIVE_FAMILY_RE = re.compile(
-    r"\b(?:creative|brand|content|campaign|integrated)\b.*\b(?:strategy|strategist|director|lead|producer|technologist|innovation|operations)\b"
-    r"|\b(?:strategy|strategist|director|lead|producer|technologist|innovation|operations)\b.*\b(?:creative|brand|content|campaign|integrated)\b",
+    r"\b(?:video|film|reels?|short[- ]form|post[- ]production)\b.*\b(?:editor|editing|producer|production)\b"
+    r"|\b(?:ai|generative ai|gen ?ai)\b.*\b(?:producer|producing|video|filmmaker|creative)\b"
+    r"|\b(?:creative|content|digital)\s+producer\b",
     re.IGNORECASE,
 )
 
