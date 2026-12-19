@@ -8,6 +8,7 @@
     "0479d90bc39b93c962333a3ce3ba9df8d22817de2e55107f465f198d73817ec0",
     "04f0f59f3bce9bf3d5ddcc193cbb843fff642129286d134231b65a62be67862c",
     "0519dc40b016ecb61f63690dc9b1f67eddec7b1988cf6642b9cd98ca568b346e",
+    "05f9759d9eb09c866a0223594e43151d59fdc3979db700451d8cc643d005f5ff",
     "063b7a90ada47cc2370c029807e2f98476d8b52d92f6951e96e5944dd0a9e142",
     "070466bd1dede6390056b5edfd9aff3449ef0e46f014e78aca50cc2dcf2a5eb4",
     "09529bdaff9a0d4c76c7ab8e1cd6787f3630722514d868d35fcac5f546eb1c5e",
@@ -202,16 +203,19 @@
     "8c17c8de00f5a7967e805e844672600fba7556b11948be116a8f23f018a2eba9",
     "8d70279a2a47405c413176eb4630a2c62a69d21450ca5483e22f36d4966403f1",
     "8d7b56f5c21da5a9bcc39656df22947542cc529b0cd66573c0480b78aeaee772",
+    "8efe3e1d31715022a968f155fd6bf578a9a11c53fd239334300b2276b8935b93",
     "8f8f948194d3e854cb7bb79a85e61499468063e4250f6759c8e28548e7d3f234",
     "90a5e796d74a0dd0eb639a87ae574d8e5705c107c91d1677cb7f1e91f0280806",
     "92540d03994d9c9329bd975a468270ec3cd23661140ab8e91435f5fab00192c6",
     "93252828c86270f3a7bb2d4a97a4d829ff6357e8ef4f5dab1a779d246f9d445d",
+    "93e8ade39b84c6709743ff9a6dfda8526a71c584836986c78da3692ec5e63900",
     "94a774e4682072df7c361918dc39ea6adab5cc7a7a9225948cb8e663561aacc3",
     "95617bc6cf46850a97b7eb26182b10c22369a9cbd68ad6d248f93cf6a3677be5",
     "973d92a890e0a4fdd991f005641f152a54f5952f81669a3c20a9d6d025d7109d",
     "97757b6a2faf2b6e572376dd5f4ce6a73181f05cc2c3e0640a61e437bf535de4",
     "995cc7b7d9d52e8b633b8779294f43ee674bd940174ddd11c05380e18d475918",
     "995d061b4f22608ee317235f935b4dbfd1dc8e3776d3399f74f9711bdd84e725",
+    "99750a2b1f51300af92cf01b3656eb049047be8fa27226e4cfa5f99e934e5f30",
     "99dff2565493ea3146a509cdff63efd802e5844c242e982778f0f061a00636c4",
     "9a899ff0e1cb85d3e1f42d861a939be7745015be1bfca8cd7076b9dc502c9e09",
     "9aed5d6ef60041e9e7813e0a5cca6d979ce22e3273cc40e8c0139afaae131204",
@@ -274,6 +278,7 @@
     "c3dc86afde4c60b8f2b57b4d68cabfda0709dd081ce311e11b23f8e982051508",
     "c4723cfc300cbb92dc03da04871125f622c050ba129e5076c9ee537c52512129",
     "c661269d60761df95983362b19c043cb9cff2bc9e10a6603864d4d410062e278",
+    "c6912c8e9bb21551759014587858cb76685313145786b85576fcace642e1a48d",
     "c7b1110ad7f943a7a9c5e251aaa96d752f500c57d0e172e4161f3854d420e34b",
     "c8d60c39522458765879614a7ea645de2904054f38088b84a9b2186c7ebb1812",
     "c956a058f73c18310e45ab1610982422e00e821b38a1eb4f7bd4d1b40fda52f5",
@@ -1555,30 +1560,50 @@
     "lunavia|ai drama creative strategist - $3k-$10k/mo base + % of ad spend + uncapped bonuses|anywhere in the world": {
       "material": "||True",
       "last_sent": "2026-12-17T21:32:36.109931+00:00"
+    },
+    "fundingpips|senior campaign strategist|dubai, united arab emirates": {
+      "material": "||",
+      "last_sent": "2026-12-19T10:20:37.908803+00:00"
+    },
+    "omnivai|ai artist & platform qa|dubai, united arab emirates": {
+      "material": "||",
+      "last_sent": "2026-12-19T10:20:40.897512+00:00"
+    },
+    "sumwon studios|head of brand & marketing|dubai, united arab emirates": {
+      "material": "||",
+      "last_sent": "2026-12-19T10:20:44.030320+00:00"
+    },
+    "sumwon studios|creative director - personal branding|dubai, united arab emirates": {
+      "material": "||",
+      "last_sent": "2026-12-19T10:20:47.762129+00:00"
+    },
+    "talentmate|ai-native creative director|dubai, united arab emirates": {
+      "material": "||",
+      "last_sent": "2026-12-19T10:20:51.018484+00:00"
     }
   },
   "last_run": {
-    "source_file": "remote_boards_jobs.json",
+    "source_file": "linkedin_jobs.json",
     "min_fit": 0.0,
-    "discovered": 18,
-    "duplicate": 14,
-    "geography": 0,
-    "remote": 0,
+    "discovered": 35,
+    "duplicate": 2,
+    "geography": 1,
+    "remote": 13,
     "restricted": 0,
     "language": 0,
-    "domain": 0,
+    "domain": 1,
     "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 1,
+    "off_mission_role": 8,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 5,
     "failed": 0,
-    "pending_reconciliation": 0,
+    "pending_reconciliation": 1,
     "ledger_errors": 0,
     "country_restricted": 2,
-    "wrong_role": 1
+    "wrong_role": 2
   }
 }
