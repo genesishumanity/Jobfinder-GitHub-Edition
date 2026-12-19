@@ -45,6 +45,7 @@
     "1a09a223afbc4e1e2a838c1bae2e7fddefbf0775611f0343083c85bfb41da9c0",
     "1aa21f45a14d5f82489a98fcf57f1f55a4e251a8e8d6c3547dbe312210ad3276",
     "1afe1fca0f1b33c85fcbb6684be3653ba53e7d7c652ea144d021c151de0960dc",
+    "1b731e369eb94b36da4eca29a78ca1c4a03f7cc47e59541a3d3a82f551f01eef",
     "1bf8e2bcf80bd4c457b89c22011b99bf6ea181975fcceed5d902c52aefdaa551",
     "1c5af585b3f9c724979001e9f6d5b10d07a0f494c8be3ddee76c53958f4ce26e",
     "1ca76a9914ed76d483480d38f5be3d28e2cd5e10e54d7909d712aafde78059a6",
@@ -134,6 +135,7 @@
     "57dd06b9d45a70ddb4cc1fca172b5f81357db75ef43a7970f183712769f48f78",
     "57e30dbd110ba965a410dd71b528b6585f7c75fcb5d003177af35a4933468d5b",
     "58948922a037e92de4af11f09faee390293efb23c875bfa9a2140c68ea6b09f0",
+    "5910056d971c7023555eaef7af75f3d6792c07396f32ac4741fc7c7e7335bfeb",
     "5b1ea7db19f22082755c2fd565bd7940f84a121ab252923a7cafda12576638b7",
     "5be21fc40f1d65204302ed044f579cd9758b0a7b7f96d256518de7cfe97b1d8f",
     "5bfcd797b32933554e4dc0ef5f4fd3674116264a12c18e763f27a7a7857cec92",
@@ -160,6 +162,7 @@
     "66108eec87c72ad52cd32943cb9bff8b25d99be77e995849edf8a2e3731f6df3",
     "6643c6a2a0c5fade10e211aad782ab9ad314edede45728c6b32d5992d571e0f3",
     "672187185730c3f26ef14675c11ef2e20d077fd0042f0e0960c33a9675881167",
+    "6888bfc45a2fb3645ba54637f701fcd9f6f29ba48987865876581c52b5aa4cb2",
     "68982fe179dab48b828d5467f63dd35cce5dc7cb8c2839abb8ae8c6c280b2439",
     "68b1d5fc19f7aea36e897a9e668f1272a04deaa70b6248fdff2319db6180b35c",
     "69279272f447c10eaf6ca75bb71bcf0522db4aa416cde50b2a4003f64f91b784",
@@ -1634,29 +1637,42 @@
     "tether operations limited|ai filmmaker (100% remote worldwide)|albania, andorra, argentina, armenia, austria, belgium, brazil, bulgaria, colombia, costa rica, croatia, cyprus, czechia, denmark, estonia, georgia, greece, hungary, ireland, israel, italy, malta, mexico, montenegro, netherlands, poland, portugal, romania, serbia, south africa, spain, sweden, switzerland, turkey, united arab emirates, united kingdom, uruguay": {
       "material": "||True",
       "last_sent": "2026-12-19T12:54:04.725483+00:00"
+    },
+    "traliant|associate creative producer|anywhere": {
+      "material": "|Remote in-state eligible|True",
+      "last_sent": "2026-12-19T17:26:25.613392+00:00"
+    },
+    "native commerce|ai video editor|anywhere": {
+      "material": "|Remote in-state eligible|True",
+      "last_sent": "2026-12-19T17:26:29.370915+00:00"
+    },
+    "petlabco.|video editor and producer (ai & performance ads) remote in usa|anywhere": {
+      "material": "|Remote in-state eligible|True",
+      "last_sent": "2026-12-19T17:26:33.048204+00:00"
     }
   },
   "last_run": {
-    "source_file": "linkedin_jobs.json",
+    "source_file": "google_jobs.json",
     "min_fit": 0.0,
-    "discovered": 2,
+    "discovered": 25,
     "duplicate": 0,
-    "geography": 0,
+    "geography": 6,
     "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
     "gig_marketplace": 0,
-    "untrusted_source": 0,
+    "untrusted_source": 14,
     "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 3,
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0,
-    "country_restricted": 2
+    "us_employment": 1,
+    "country_restricted": 1
   }
 }
