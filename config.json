@@ -1,8 +1,8 @@
 {
-  "_README": "Search settings for this fork: video editor / creative producer / AI producer, full-time remote from Istanbul (worldwide remote first, Istanbul local accepted). No personal data belongs here (the repo may be public); candidate profile/CV stay in Actions secrets.",
+  "_README": "Search settings for this fork: video editor / creative producer / AI producer, full-time REMOTE for foreign employers (worldwide-remote first; Turkish local employment is not possible). No personal data belongs here (the repo may be public); candidate profile/CV stay in Actions secrets.",
   "profile": {
     "title": "Video & AI Producer Job Tracker",
-    "subtitle": "Remote worldwide · Istanbul",
+    "subtitle": "Remote worldwide · Video / Creative / AI Producer",
     "emoji": "🎬"
   },
   "keywords": {
@@ -114,11 +114,6 @@
         "location": "European Union",
         "geoId": "91000000",
         "f_WT": "2"
-      },
-      {
-        "name": "Istanbul",
-        "location": "Istanbul, Türkiye",
-        "geoId": ""
       }
     ],
     "indeed": [
@@ -129,18 +124,14 @@
       {
         "location": "remote",
         "country": "UK"
-      },
-      {
-        "location": "Istanbul",
-        "country": "Turkey"
       }
     ],
     "glassdoor": [],
     "ziprecruiter": [],
     "google_jobs": [
       {
-        "location": "Istanbul, Türkiye",
-        "country": "Turkey"
+        "location": "Anywhere",
+        "country": "USA"
       }
     ],
     "hiring_cafe": [],
@@ -159,11 +150,7 @@
       "anywhere",
       "global",
       "emea",
-      "europe",
-      "istanbul",
-      "türkiye",
-      "turkiye",
-      "turkey"
+      "europe"
     ]
   },
   "discovery_lanes": {
@@ -184,10 +171,6 @@
       [
         "AI video",
         "\\bai\\b|generative|genai"
-      ],
-      [
-        "Istanbul",
-        "istanbul|türkiye|turkiye|turkey"
       ]
     ]
   },
@@ -229,8 +212,7 @@
       "video editor remote jobs",
       "AI video editor jobs",
       "creative producer remote jobs",
-      "AI producer jobs",
-      "video editor jobs in Istanbul"
+      "AI producer jobs"
     ]
   }
 }

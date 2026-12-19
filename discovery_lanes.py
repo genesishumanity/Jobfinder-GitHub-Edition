@@ -17,7 +17,7 @@ US_ONLY = re.compile(
 )
 
 # Role families (2026-12-19 pivot): video editor, creative/video producer and
-# AI producer, full-time remote from Istanbul. The old creative-strategy /
+# AI producer, full-time remote (Can lives in Istanbul but cannot take Turkish local jobs). The old creative-strategy /
 # creative-director / brand-strategist families were retired on purpose; they
 # were the previous (Dubai-era) mission and no longer match what is wanted.
 ADJACENT_TERMS = [
@@ -99,17 +99,13 @@ ROTATING_REMOTE_TERM_GROUPS = [
 ]
 
 
-# Home base since 2026-12: Istanbul. Searched in any work arrangement, on top
-# of the global-remote geos (worldwide remote is still the priority).
-LOCAL_GEOS = {
-    "linkedin": [{"name": "Istanbul", "location": "Istanbul, Türkiye", "geoId": ""}],
-    "indeed": [{"location": "Istanbul", "country": "Turkey"}],
-    "google_jobs": [{"location": "Istanbul, Türkiye", "country": "Turkey"}],
-}
+# No local geos: Can cannot take Turkish local employment, so only global /
+# regional remote lanes are searched (2026-12-19).
+LOCAL_GEOS = {"linkedin": [], "indeed": [], "google_jobs": []}
 
 
 def _is_local_geo(geo):
-    return bool(re.search(r"istanbul|i̇stanbul|türkiye|turkiye|turkey", str(geo.get("location", "")), re.I))
+    return False
 
 
 def target_location(location):
@@ -182,13 +178,13 @@ def _prepare_remote_first(config):
         for source in ("linkedin", "indeed", "glassdoor", "google_jobs", "ziprecruiter"):
             _append_terms(config, source, remote_adjacent)
 
-    # Istanbul home-base geos: always searched, any arrangement.
+    # (No local geos: remote-only search.)
     for source, geos in LOCAL_GEOS.items():
         for geo in geos:
             _append_geo(config, source, geo)
 
     profile = config.setdefault("profile", {})
-    profile.setdefault("subtitle", "Remote worldwide + Istanbul · Video / Creative / AI Producer")
+    profile.setdefault("subtitle", "Remote worldwide · Video / Creative / AI Producer")
     return config
 
 
