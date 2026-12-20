@@ -25,6 +25,7 @@
     "0f5b300f8096a27b244681633471455ab8c440f97d565d1e460dfc3db7afdcbe",
     "0f6914f842640851f2a01e20604773a4c0bde6d7b85a33754b2c7480008359fe",
     "0fc0031bf180fb2d757a9df4f0b35ded4aba36100ad60f252aa3992d58a3d82f",
+    "0fd26e97ac87f4a560185253aa47274f30eb4b992930c75f725a40a12bf91e5a",
     "1066b701172f6b6344ed46c7b0d6450bc1b9b370bf9d939b132336085d9f9610",
     "11e49674ca8d5d5f0e2fb38b4c0468004da703418b592b11cea46127574a1363",
     "1263cdcc27d981318bd87db116880eb3c04d435fdd3d817f3aa42da7a9a2de4d",
@@ -54,6 +55,8 @@
     "203af9b1c832f9b54c037ae29bf523112cdcaf4599924a2e2b520bcf6c0c2d5f",
     "20ab2852ad25e36a3a0554cf0608b4129e4ff31897d5a5c64f4e2c3448f0987e",
     "20d7436f19a7702f39e9b3395b6112ae0106b2d6daa1a773c69349c2d646afae",
+    "2106f3fbb59ccbb28f62d411dc8363713e44cc57d2de240df4a9c6414713d9b8",
+    "21152b650690b450c516cb3cd985e41ecd7c9a848b4b82fbe6b66d4a7abd2f04",
     "2299218b3653923b28769268f79142d2246cd19badcc3249ca5add89d1cbd389",
     "22a7e624fd435361c171ffc49e097a1b46f1f618ee3b19f4c16f2d69e1770279",
     "23ef37f8c77e23e8341e554f68da99b2a41d0c8fe43c2492763e82053665b909",
@@ -272,6 +275,7 @@
     "b6d49783ced0fc5604182c28ad7ba0b7f71859fa1c0c1931a0eca98e5dda9b69",
     "b72f47ec0d491bdfdd240f5a0b6ae5dc37a14558c26d4c81a36983655b088ef3",
     "b8a99dcf237a152937d8a8bd31b3923eb9ad651c7736bab50956495aafd32b8e",
+    "b8d73edd885e55e8fa44cf794a464393d9e9f3874e6b4aff62543daa60265757",
     "b907fbdeaaa8722cf5282b4ede66f811c840b559bf00bcabbe5fa9b555aa5ba8",
     "b93a29a772c116788847fb1c6f8aab324c31b92df4f08f64d02d460d67c93732",
     "b9f08c690da05ac86b0e201db1ad0c1dc2570171dafe878f95b33d580c742da5",
@@ -335,6 +339,7 @@
     "ea49927a8931686c026b3ca0b0f17c764b94137f1e89e87b81f35dcf246dd69b",
     "eac34b045c5e3a97bd979db338f284b65e157105c035e4344ed48cb0c308aef0",
     "eccf398fa6e84c5e9e45b54c9edf58734b2d042866b5b4113650dc2a24c99fbe",
+    "ed3b1393b944582d55937b3bc654d57aa29e85a03b400f775486a17aad692cff",
     "ee02faf8a4a206adde9e4e0146c936e879ec93aa12deb2308d813c3d669284c1",
     "eed5b4caf5e1c2d2b866297dc02f6c272c8d166598d31fdb566dba72857e7541",
     "ef460aa2c120a0138a9e1c3d221674e8075346234c13516c9fb495755c654aa1",
@@ -355,6 +360,7 @@
     "f77425858b91ecf774da66ea02fee7770b5b30fd8abae5d9489e6e3025bf1e42",
     "fa3a4b10ee5531e3d311bf3acc9a0ad5e716fa2244e904d9130025522d2211d7",
     "fa485288b55811ce0cc4744dcb4b35e3773f1621b26b2326837b7be70d434b08",
+    "fa9454750f6f799009caca3cd356da0c7860946389a2634942da5b8dd23a4929",
     "fb55442a884143c9d5e044244b464dc100bdf0ca83c8173bd4f611d949b12b41",
     "fb5b6c70c516d6d1dbe44f4be71003eff84864b49a2f0f12a299fb91b06fce1c",
     "fd9608a8a1c8a13cd996d37fbe37556d4de6c092f2272764fcb3a7ce46cbeebd",
@@ -1649,26 +1655,50 @@
     "petlabco.|video editor and producer (ai & performance ads) remote in usa|anywhere": {
       "material": "|Remote in-state eligible|True",
       "last_sent": "2026-12-19T17:26:33.048204+00:00"
+    },
+    "default project|commercial video editor - ai specialist|anywhere": {
+      "material": "70–120 an hour|Remote in-state eligible|True",
+      "last_sent": "2026-12-20T12:50:12.669641+00:00"
+    },
+    "top position|video editor (remote)|anywhere": {
+      "material": "|Remote in-state eligible|True",
+      "last_sent": "2026-12-20T12:50:16.191235+00:00"
+    },
+    "turing enterprise inc.|remote video editor|anywhere": {
+      "material": "|Remote in-state eligible|True",
+      "last_sent": "2026-12-20T12:50:19.847887+00:00"
+    },
+    "enthuziastic|video editor - remote job|anywhere": {
+      "material": "|Remote in-state eligible|True",
+      "last_sent": "2026-12-20T12:50:23.428486+00:00"
+    },
+    "storm society|youtube video editor - storm chasing content (remote)|anywhere": {
+      "material": "50K–65K a year|Remote in-state eligible|True",
+      "last_sent": "2026-12-20T12:50:26.818175+00:00"
+    },
+    "hovercraft|senior creative producer|anywhere": {
+      "material": "100K–140K a year|Remote in-state eligible|True",
+      "last_sent": "2026-12-20T12:50:30.176897+00:00"
     }
   },
   "last_run": {
-    "source_file": "careerops_ats_jobs.json",
+    "source_file": "google_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
-    "duplicate": 0,
-    "geography": 0,
+    "discovered": 25,
+    "duplicate": 1,
+    "geography": 4,
     "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
     "gig_marketplace": 0,
-    "untrusted_source": 0,
+    "untrusted_source": 14,
     "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 6,
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0
