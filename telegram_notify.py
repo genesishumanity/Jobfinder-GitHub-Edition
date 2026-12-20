@@ -407,6 +407,29 @@ ITALIAN_TEXT = re.compile(
 )
 
 
+# Can wants full-time employment, not gigs: contract/freelance/part-time and
+# pay-per-piece listings are blocked (title/job_type first, then explicit
+# role-type phrases in the description; incidental "contract" prose is fine).
+NOT_FULL_TIME_FIELD = re.compile(
+    r"\b(?:contract(?:or)?|freelanc\w*|part[- ]time|temporary|temp|per[- ]diem|internship|intern|"
+    r"project[- ]based|gig|commission[- ]only|1099)\b", re.I)
+NOT_FULL_TIME_TEXT = re.compile(
+    r"\b(?:this|the)\s+(?:is\s+(?:a|an)\s+|role\s+is\s+(?:a|an)\s+)?(?:freelance|contract|part[- ]time|temporary|project[- ]based)\s+"
+    r"(?:role|position|opportunity|job|basis|engagement|gig)\b|"
+    r"\b(?:independent|1099)\s+contractor\b|\bon a (?:freelance|contract|part[- ]time|project) basis\b|"
+    r"\bpaid per (?:video|project|edit|piece)\b|\bper[- ]video (?:rate|pay)\b|\bhours? (?:per|a|/)\s*week\b.{0,20}\b(?:part|flexible)\b|"
+    r"\b(?:up to )?\$?\d+\s*(?:/|per)\s*(?:hr|hour)\b", re.I)
+US_ONLY = re.compile(
+    r"\bremote\W{0,3}(?:in\s+)?(?:the\s+)?(?:us|usa|u\.s\.a?\.?|united states)\b|"
+    r"\b(?:us|usa|u\.s\.a?\.?)[- ](?:based|only|remote|citizens?|residents?)\b|"
+    r"\b(?:must|need to|required to)\s+(?:be\s+)?(?:located|based|reside|live|residing|living)\s+in\s+(?:the\s+)?(?:us|usa|u\.s\.|united states)\b|"
+    r"\b(?:located|based|residing|living)\s+(?:in|within)\s+(?:the\s+)?(?:us|usa|united states)\b|"
+    r"\bwithin the (?:us|usa|united states)\b|"
+    r"\b(?:eligible|authori[sz]ed|legally authori[sz]ed)\s+to\s+work\s+in\s+the\s+(?:us|usa|u\.s\.|united states)\b|"
+    r"\bus time ?zones?\b|\b(?:EST|PST|CST|MST)\s*(?:/|-|or|and)\s*(?:EST|PST|CST|MST)\b", re.I)
+US_OK = re.compile(r"\b(?:outside|excluding|non)[- ](?:of )?the (?:us|usa|united states)\b|\bglobal(?:ly)?\b.{0,40}\bremote\b|\bworldwide\b", re.I)
+
+
 def precision_blocked(job):
     """Return a reason string when a listing can't be a fit, else None."""
     title = str(job.get("title", ""))
@@ -421,6 +444,12 @@ def precision_blocked(job):
         return "wrong_role"
     if US_EMPLOYMENT.search(str(job.get("description", ""))):
         return "us_employment"
+    fields = " ".join(str(job.get(k, "")) for k in ("title", "job_type", "work_arrangement"))
+    if NOT_FULL_TIME_FIELD.search(fields) or NOT_FULL_TIME_TEXT.search(description[:3000]):
+        return "not_full_time"
+    us_text = " ".join((title, str(job.get("location", "")), description[:3000]))
+    if US_ONLY.search(us_text) and not US_OK.search(us_text):
+        return "us_only"
     location = str(job.get("location", ""))
     leftover = re.sub(r"[^\w]+", " ", GENERIC_LOCATION.sub(" ", location)).strip()
     if leftover and not WORKABLE_PLACE.search(location):
