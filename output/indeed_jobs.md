@@ -1,11 +1,10 @@
 # 🟦 Indeed — Video & AI Producer Roles
-*Last updated: 2026-12-20 10:26 UTC*
+*Last updated: 2026-12-20 15:51 UTC*
 
 **1 new role(s)** since last run · 8 total in last 168h
 
-### [Video Editor](https://www.indeed.com/viewjob?jk=a5a68c6af20b35f3) — KAHLON ROADRUNNER INC
-- 📍 **Location:** Remote, USA
-- 💰 **Salary:** $9000–$25k/mo
+### [Video Editor (Student or Recent Graduate, Remote)](https://uk.indeed.com/viewjob?jk=e221057125e5b4ba) — Merlins Group
+- 📍 **Location:** Remote, UK
 - **Work mode:** Remote in-state eligible
-- **Job type:** fulltime
-- 🕒 **Posted:** 2026-12-20
+- **Job type:** parttime
+- 🕒 **Posted:** 2026-12-15
