@@ -1,0 +1,154 @@
+{
+  "at": "2026-12-21T23:16:41.615125+00:00",
+  "queries": [
+    {
+      "source": "Indeed",
+      "query": "video editor",
+      "location": "remote",
+      "lane": "core",
+      "raw": 15,
+      "errors": 0,
+      "unique_relevant": 6,
+      "target_remote_not_restricted": 2,
+      "explicit_international": 0,
+      "eligibility_unknown": 2,
+      "incremental_vs_core_this_run": null,
+      "historically_new_target_remote": 0,
+      "new_incremental_vs_core": null,
+      "job_hashes": [
+        "1b20cae8d5e57120348c0982df35575d623988d9c4011596c7896c380b9966a4",
+        "27357f664c5e54cf56e5a960f814ab405d5e3429ccb9d5d9ab0b61bbf41be454",
+        "3dc5c7619483bbc86ce0708e9b23d2531e2fbfb84fe651857b50d5ea975215c8",
+        "50bcb847ef49c3727b88b1c7a8a1beb2a831529b7adfbd8e66d5a896a5a6139a",
+        "94237f09e2833d45ccbdbec92c39a7fcde45f58db266980e9ff5781385c0c695",
+        "a2f4b274b16c4caf56cec363492e1116919f1433ade8319a7d5eb085cd3aafe7"
+      ]
+    },
+    {
+      "source": "Indeed",
+      "query": "senior video editor",
+      "location": "remote",
+      "lane": "core",
+      "raw": 12,
+      "errors": 0,
+      "unique_relevant": 4,
+      "target_remote_not_restricted": 0,
+      "explicit_international": 0,
+      "eligibility_unknown": 0,
+      "incremental_vs_core_this_run": null,
+      "historically_new_target_remote": 0,
+      "new_incremental_vs_core": null,
+      "job_hashes": [
+        "1b20cae8d5e57120348c0982df35575d623988d9c4011596c7896c380b9966a4",
+        "3dc5c7619483bbc86ce0708e9b23d2531e2fbfb84fe651857b50d5ea975215c8",
+        "50bcb847ef49c3727b88b1c7a8a1beb2a831529b7adfbd8e66d5a896a5a6139a",
+        "a2f4b274b16c4caf56cec363492e1116919f1433ade8319a7d5eb085cd3aafe7"
+      ]
+    },
+    {
+      "source": "Indeed",
+      "query": "AI video editor",
+      "location": "remote",
+      "lane": "core",
+      "raw": 1,
+      "errors": 0,
+      "unique_relevant": 0,
+      "target_remote_not_restricted": 0,
+      "explicit_international": 0,
+      "eligibility_unknown": 0,
+      "incremental_vs_core_this_run": null,
+      "historically_new_target_remote": 0,
+      "new_incremental_vs_core": null,
+      "job_hashes": []
+    },
+    {
+      "source": "Indeed",
+      "query": "short form video editor",
+      "location": "remote",
+      "lane": "core",
+      "raw": 5,
+      "errors": 0,
+      "unique_relevant": 1,
+      "target_remote_not_restricted": 0,
+      "explicit_international": 0,
+      "eligibility_unknown": 0,
+      "incremental_vs_core_this_run": null,
+      "historically_new_target_remote": 0,
+      "new_incremental_vs_core": null,
+      "job_hashes": [
+        "1b20cae8d5e57120348c0982df35575d623988d9c4011596c7896c380b9966a4"
+      ]
+    },
+    {
+      "source": "Indeed",
+      "query": "video producer",
+      "location": "remote",
+      "lane": "core",
+      "raw": 7,
+      "errors": 0,
+      "unique_relevant": 1,
+      "target_remote_not_restricted": 0,
+      "explicit_international": 0,
+      "eligibility_unknown": 0,
+      "incremental_vs_core_this_run": null,
+      "historically_new_target_remote": 0,
+      "new_incremental_vs_core": null,
+      "job_hashes": [
+        "4f455f17d69af8267df0c780bea588e784ad7bdcbc7443d49c1aff408e953fc3"
+      ]
+    },
+    {
+      "source": "Indeed",
+      "query": "creative producer",
+      "location": "remote",
+      "lane": "core",
+      "raw": 7,
+      "errors": 0,
+      "unique_relevant": 1,
+      "target_remote_not_restricted": 0,
+      "explicit_international": 0,
+      "eligibility_unknown": 0,
+      "incremental_vs_core_this_run": null,
+      "historically_new_target_remote": 0,
+      "new_incremental_vs_core": null,
+      "job_hashes": [
+        "4f455f17d69af8267df0c780bea588e784ad7bdcbc7443d49c1aff408e953fc3"
+      ]
+    },
+    {
+      "source": "Indeed",
+      "query": "AI producer",
+      "location": "remote",
+      "lane": "core",
+      "raw": 1,
+      "errors": 0,
+      "unique_relevant": 0,
+      "target_remote_not_restricted": 0,
+      "explicit_international": 0,
+      "eligibility_unknown": 0,
+      "incremental_vs_core_this_run": null,
+      "historically_new_target_remote": 0,
+      "new_incremental_vs_core": null,
+      "job_hashes": []
+    },
+    {
+      "source": "Indeed",
+      "query": "AI video producer",
+      "location": "remote",
+      "lane": "core",
+      "raw": 6,
+      "errors": 0,
+      "unique_relevant": 1,
+      "target_remote_not_restricted": 0,
+      "explicit_international": 0,
+      "eligibility_unknown": 0,
+      "incremental_vs_core_this_run": null,
+      "historically_new_target_remote": 0,
+      "new_incremental_vs_core": null,
+      "job_hashes": [
+        "4f455f17d69af8267df0c780bea588e784ad7bdcbc7443d49c1aff408e953fc3"
+      ]
+    }
+  ],
+  "scope": "Observed title-matched results; incremental counts compare this run only, not historical novelty. Eligibility unknown is not confirmed suitable."
+}
