@@ -1,8 +1,26 @@
 {
-  "scraped_at": "2026-12-20 20:19 UTC",
-  "total": 8,
-  "new_count": 0,
+  "scraped_at": "2026-12-21 12:22 UTC",
+  "total": 9,
+  "new_count": 1,
   "jobs": [
+    {
+      "company": "VATIK Marketing",
+      "title": "Video Editor (Remote, Contract)",
+      "location": "Remote, USA",
+      "url": "https://www.indeed.com/viewjob?jk=a53370d2c08d36df",
+      "direct_url": "",
+      "company_url": "https://www.indeed.com/cmp/Vatik-Marketing",
+      "date_posted": "2026-12-17",
+      "description": "VATIK is a Norfolk, Virginia digital marketing agency that has been helping service businesses and B2B brands grow since 2018. Video is a big part of how we do that: Meta and Google ads, short-form social content, brand films, testimonials, and job-site stories for clients like contractors, pool builders, law firms, schools, and healthcare practices. We're looking for a fast, reliable video editor to join our creative team on a remote contract basis, with real potential to grow into a full-time role.\n\n**What you'll do:**\n\n* Edit short-form ads and social content (Reels, TikTok, Shorts) that stop the scroll and drive leads\n* Cut longer brand stories, testimonials, and talking-head videos from raw footage our team shoots\n* Add captions, motion graphics, music, sound design, and color correction\n* Deliver multiple formats and aspect ratios (9:16, 1:1, 16:9) for each project\n* Turn revisions around quickly based on feedback from our creative lead\n\n**What we're looking for:**\n\n* A strong portfolio of edited work, especially short-form ads or social content\n* Proficiency in Premiere Pro, DaVinci Resolve, Final Cut, or CapCut\n* A good eye for pacing, hooks, and storytelling\n* Speed and reliability: you hit deadlines and follow direction well\n* You use AI tools to work faster (transcription, captions, cleanup, b-roll)\n* Clear written English and at least 4 hours of daily overlap with US Eastern time\n\n**Why VATIK:**\n\n* $30 to $40 per hour, based on experience\n* Fully remote, flexible schedule\n* Steady work across a wide range of brands and industries\n* Contract to start, with potential for full-time work for the right person\n\n**To apply:** Include a link to your portfolio or reel. Applications without one won't be reviewed. Shortlisted candidates will complete a short paid test edit.\n\nThis role does not offer visa sponsorship.\n\nPay: $30.00 - $40.00 per hour\n\nBenefits:\n\n* Flexible schedule\n\nApplication Question(s):\n\n* Please share a link to your video editing portfolio or reel (YouTube, Vimeo, Google Drive, website, etc.).\n\nWork Location: Remote",
+      "salary": "$30–$40/hr",
+      "salary_source": "direct_data",
+      "salary_currency": "USD",
+      "job_type": "contract",
+      "is_remote": true,
+      "work_arrangement": "Remote in-state eligible",
+      "emails": "",
+      "ats": "Indeed"
+    },
     {
       "company": "Zibtek",
       "title": "Professional Video Editor & Motion Graphics Designer",
@@ -148,5 +166,24 @@
       "ats": "Indeed"
     }
   ],
-  "new_jobs": []
+  "new_jobs": [
+    {
+      "company": "VATIK Marketing",
+      "title": "Video Editor (Remote, Contract)",
+      "location": "Remote, USA",
+      "url": "https://www.indeed.com/viewjob?jk=a53370d2c08d36df",
+      "direct_url": "",
+      "company_url": "https://www.indeed.com/cmp/Vatik-Marketing",
+      "date_posted": "2026-12-17",
+      "description": "VATIK is a Norfolk, Virginia digital marketing agency that has been helping service businesses and B2B brands grow since 2018. Video is a big part of how we do that: Meta and Google ads, short-form social content, brand films, testimonials, and job-site stories for clients like contractors, pool builders, law firms, schools, and healthcare practices. We're looking for a fast, reliable video editor to join our creative team on a remote contract basis, with real potential to grow into a full-time role.\n\n**What you'll do:**\n\n* Edit short-form ads and social content (Reels, TikTok, Shorts) that stop the scroll and drive leads\n* Cut longer brand stories, testimonials, and talking-head videos from raw footage our team shoots\n* Add captions, motion graphics, music, sound design, and color correction\n* Deliver multiple formats and aspect ratios (9:16, 1:1, 16:9) for each project\n* Turn revisions around quickly based on feedback from our creative lead\n\n**What we're looking for:**\n\n* A strong portfolio of edited work, especially short-form ads or social content\n* Proficiency in Premiere Pro, DaVinci Resolve, Final Cut, or CapCut\n* A good eye for pacing, hooks, and storytelling\n* Speed and reliability: you hit deadlines and follow direction well\n* You use AI tools to work faster (transcription, captions, cleanup, b-roll)\n* Clear written English and at least 4 hours of daily overlap with US Eastern time\n\n**Why VATIK:**\n\n* $30 to $40 per hour, based on experience\n* Fully remote, flexible schedule\n* Steady work across a wide range of brands and industries\n* Contract to start, with potential for full-time work for the right person\n\n**To apply:** Include a link to your portfolio or reel. Applications without one won't be reviewed. Shortlisted candidates will complete a short paid test edit.\n\nThis role does not offer visa sponsorship.\n\nPay: $30.00 - $40.00 per hour\n\nBenefits:\n\n* Flexible schedule\n\nApplication Question(s):\n\n* Please share a link to your video editing portfolio or reel (YouTube, Vimeo, Google Drive, website, etc.).\n\nWork Location: Remote",
+      "salary": "$30–$40/hr",
+      "salary_source": "direct_data",
+      "salary_currency": "USD",
+      "job_type": "contract",
+      "is_remote": true,
+      "work_arrangement": "Remote in-state eligible",
+      "emails": "",
+      "ats": "Indeed"
+    }
+  ]
 }
