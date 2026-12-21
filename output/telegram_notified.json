@@ -286,6 +286,7 @@
     "bdd93298d9adb382200c3015ddc096ec2a776dc57a170b30d6f5c325d6fa8c20",
     "bde2ed51212ce1dcfe81c9f2c4c9fa1f34488833af56caeb63b1fc6ede29a5da",
     "bf392fca2ca379ae85441832d1ffd572c68aa686e167b1683521fdbde64b035b",
+    "bf861d1b1e6db32ed527d7d4c5b5848d2af2a06566414b32daa733abfe8862c4",
     "c04ccaa4502cd701eeeb41c0459c53177bc5ff2ae00b3e75083571e7807ab4b0",
     "c0598e6375cbf2f040119e0b297c2529b8877a73bb488086a656085cc8e36d41",
     "c066913e34842df7d6e7eb5ea6aa27a119180e2ef1347d3964e1c281bec1fe4d",
@@ -1679,28 +1680,33 @@
     "hovercraft|senior creative producer|anywhere": {
       "material": "100K–140K a year|Remote in-state eligible|True",
       "last_sent": "2026-12-20T12:50:30.176897+00:00"
+    },
+    "lunavia|ai drama video editor - $2.5k–$3k/mo base + % of ad spend + uncapped bonuses (full-time, remote)|anywhere": {
+      "material": "50K a year|Remote in-state eligible|True",
+      "last_sent": "2026-12-21T16:06:24.383675+00:00"
     }
   },
   "last_run": {
-    "source_file": "careerops_ats_jobs.json",
+    "source_file": "google_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
-    "duplicate": 0,
-    "geography": 0,
+    "discovered": 20,
+    "duplicate": 2,
+    "geography": 3,
     "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
     "gig_marketplace": 0,
-    "untrusted_source": 0,
+    "untrusted_source": 13,
     "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "country_restricted": 1
   }
 }
