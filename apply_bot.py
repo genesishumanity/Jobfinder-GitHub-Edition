@@ -26,7 +26,12 @@ def _api(method, payload):
         with urllib.request.urlopen(urllib.request.Request(API.format(token=token, method=method), data=data), timeout=20) as response:
             return json.load(response)
     except urllib.error.HTTPError as exc:
-        print(f"Telegram {method} failed: HTTP {exc.code}")  # never print the token/URL
+        try:
+            reason = str(json.load(exc).get("description", ""))[:160]
+        except (ValueError, OSError, AttributeError):
+            reason = ""
+        print(f"Telegram {method} failed: HTTP {exc.code} {reason}")  # never print the token/URL
+        return {"ok": False, "code": exc.code}
     except Exception as exc:
         print(f"Telegram {method} failed: {type(exc).__name__}")
     return {"ok": False}
@@ -85,6 +90,11 @@ def main():
         "allowed_updates": ["callback_query", "message"],
     })
     updates = result.get("result") or [] if result.get("ok") else []
+    if result.get("code") == 409:  # someone else receives this bot's messages
+        hook = (_api("getWebhookInfo", {}).get("result") or {}).get("url", "")
+        # Public log: only the hosting domain, never the address itself.
+        owner = ".".join((urllib.parse.urlsplit(hook).hostname or "").split(".")[-2:])
+        print("::error::Button taps are not reaching this bot: " + (f"a webhook on {owner} receives them" if hook else "another program is polling the same bot"))
     changed = 0
     for update in updates:
         if handle_update(update, state, chat_id):

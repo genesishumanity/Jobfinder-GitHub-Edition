@@ -86,3 +86,17 @@ def test_ai_reason_on_card_and_turkey_block(monkeypatch):
     monkeypatch.setattr(gemini_scorer, "score_job", fake)
     assert tn.fit(job) == 0.0
     assert "🤖 Dünya geneli remote" in tn.label(job, 0)
+
+
+def test_a_taken_bot_is_reported_without_the_address(monkeypatch, tmp_path, capsys):
+    import apply_bot
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t"); monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    monkeypatch.setattr(t, "STATE_PATH", str(tmp_path / "s.json"))
+    monkeypatch.setattr(t.save_state, "__defaults__", (str(tmp_path / "s.json"),))
+    monkeypatch.setattr(t.load_state, "__defaults__", (str(tmp_path / "s.json"),))
+    answers = {"getUpdates": {"ok": False, "code": 409},
+               "getWebhookInfo": {"ok": True, "result": {"url": "https://my-bot.someone.workers.dev/secret-path"}}}
+    monkeypatch.setattr(apply_bot, "_api", lambda method, payload: answers.get(method, {"ok": True}))
+    apply_bot.main()
+    out = capsys.readouterr().out
+    assert "workers.dev" in out and "secret-path" not in out and "someone" not in out
