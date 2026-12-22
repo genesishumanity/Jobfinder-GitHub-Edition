@@ -319,6 +319,7 @@
     "c066913e34842df7d6e7eb5ea6aa27a119180e2ef1347d3964e1c281bec1fe4d",
     "c0b7350ddae35d25c7a171a64ffc80c5dc245fb5b51b99243cf01472d09188ce",
     "c2445d49cdb46d1f9d799d2e1d557070797eae7787d2642f2f2b6d79a2126dd7",
+    "c2b44950aabbb03d8de5fdf1a4d63225945b00b8f8a0a714ceddd6b2ff151acb",
     "c3891d8add0de75b3439ace3965d81f4962ff73df71470be5aa9596d7000222f",
     "c3dc86afde4c60b8f2b57b4d68cabfda0709dd081ce311e11b23f8e982051508",
     "c4723cfc300cbb92dc03da04871125f622c050ba129e5076c9ee537c52512129",
@@ -382,6 +383,7 @@
     "f141b77463949fba295d4ef22be212f21305ac07179f2fc1b299a37d7805945a",
     "f16e0520c34d1a32e217774ba820a5834c575ae6ab2187e6f7de408c422c23da",
     "f1b6922a11a92f0f81d1e37bf8a4664580d7e43d9ed21031a59f826a77da7391",
+    "f27225a4294a9fafb6ef3a323dbc6d762f1de02a2e24144328a2e446b7eade29",
     "f3305292ef57a6cf23810d9cae34e0501c2e7fc18546e6e057423913e0d97f23",
     "f33228d6496c871bcca895b91ed4ad31bc30eddf9252bf5dc16f2a8cc1214371",
     "f33c813b6b8f7ce5512a040bda5f8b274528493203ee4277585097e478b37e24",
@@ -1826,6 +1828,14 @@
     "elavate|dtc lead video editor (europe)|ats": {
       "material": "60,000-70,000 GBP/year||True",
       "last_sent": "2026-12-22T20:11:06.406419+00:00"
+    },
+    "shadow light studios|short form video editor - shadow light studios (latam)|ats": {
+      "material": "||True",
+      "last_sent": "2026-12-22T21:04:56.820250+00:00"
+    },
+    "ryze|\"frankenstein\" video editor|ats": {
+      "material": "||True",
+      "last_sent": "2026-12-22T21:05:00.610086+00:00"
     }
   },
   "last_run": {
@@ -1849,5 +1859,10 @@
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0
-  }
+  },
+  "judged": {
+    "shadow light studios|short form video editor - shadow light studios (latam)|ats": "2026-12-22T21:03:18.301529+00:00",
+    "ryze|\"frankenstein\" video editor|ats": "2026-12-22T21:03:18.301529+00:00"
+  },
+  "queue": {}
 }
