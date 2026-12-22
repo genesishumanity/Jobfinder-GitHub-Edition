@@ -801,6 +801,8 @@ def main():
         key, fingerprint = role_key(job), material(job)
         previous = records.get(key)
         if (previous and not material_changed(previous["material"], fingerprint)) or (identity(job) in sent_ids and not previous):
+            if not previous:  # sent earlier but its record was lost: /takip needs the name
+                records[key] = {"material": fingerprint, "last_sent": datetime.now(timezone.utc).isoformat()}
             counts["duplicate"] += 1
             continue
         if job.get("key_location") and not previous and recently_sent(job, records):
