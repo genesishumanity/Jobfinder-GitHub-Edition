@@ -47,3 +47,11 @@ def test_wrong_roles_stay_out():
 
 def test_creative_lead_is_a_searched_role():
     assert ROLE_TERMS.search("AI Creative Lead") and ROLE_TERMS.search("Creative Team Lead")
+
+
+def test_a_named_region_beats_work_from_anywhere():
+    import telegram_notify as tn
+    text = "This a Full Remote job, the offer is available from: {} We edit ads. Fully remote, from anywhere in the world."
+    assert not fb.wanted(row(source="jobgether", description=text.format("South America, Latin America, Colombia")), NOW)
+    assert not fb.wanted(row(title="Short Form Video Editor (LATAM)"), NOW)
+    assert tn.precision_blocked({"title": "Video Editor (LATAM)", "location": "Worldwide"}) == "country_restricted"

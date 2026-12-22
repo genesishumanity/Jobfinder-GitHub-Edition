@@ -39,6 +39,9 @@ OTHER_REGION = re.compile(r"latin america|latam|north america|asia|apac|africa|u
 EUROPE = re.compile(r"\b(?:based |located )?(?:anywhere|remote(?:ly)?) (?:in|within|across) europe\b|\bacross europe\b", re.I)
 EU_PERMIT = re.compile(r"\b(?:eu|european union|eea) (?:citizen\w*|passport|work permit|residen\w+)|right to work in (?:the )?(?:eu\b|european)", re.I)
 WORLDWIDE_COUNTRIES = 120  # freehire lists this many only for a posting open everywhere
+# Jobgether opens every posting with the places it accepts; that list beats the prose below it.
+ACCEPTED = re.compile(r"the offer is available from: *([^\n.]{0,400})", re.I)
+ACCEPTED_TR = re.compile(r"\bemea\b|\bmiddle east\b|\bworldwide\b|\banywhere\b|\bturkey\b|t[uü]rkiye", re.I)
 BASED_ELSEWHERE = re.compile(r"\bbased in (?:latam|latin america|the philippines|india|the us\b|asia)", re.I)
 
 
@@ -75,6 +78,9 @@ def reachable(row):
     text = str(row.get("description") or "")
     if TURKEY.search(place):
         return True
+    accepted = ACCEPTED.search(text)
+    if accepted and not ACCEPTED_TR.search(accepted.group(1)):
+        return False
     if BASED_ELSEWHERE.search(text):
         return False
     if open_to_turkey(to_job(row, False)):
