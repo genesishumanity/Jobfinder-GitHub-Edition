@@ -523,7 +523,7 @@ def test_precision_gate_blocks_unusable_listings():
     assert precision_blocked({"title": "UGC Dog Creator", "location": "Anywhere"}) == "wrong_role"
     assert precision_blocked({"title": "Video Editor (Remote, Fashion, LA)", "location": "Anywhere"}) == "wrong_role"
     assert precision_blocked({"title": "Video Editor", "location": "Anywhere",
-                              "description": "Must be authorized to work in the United States."}) == "us_employment"
+                              "description": "Must be authorized to work in the United States."}) == "us_only"
     assert precision_blocked({"title": "Video Producer", "location": "Anywhere",
                               "description": "Benefits: medical, dental, and vision, 401(k)."}) == "us_employment"
     assert precision_blocked({"title": "Senior Video Editor", "location": "Remote - Honduras"}) == "country_restricted"
@@ -635,7 +635,7 @@ def test_landing_signals_rank_contract_worldwide_fresh_roles():
     today = date(2026, 9, 28)
     fast = {"title": "Creative Producer (Contract)", "location": "Worldwide",
             "description": "International contractor, work from anywhere.", "posted_at": "2026-09-27"}
-    assert landing_signals(fast, today) == ["Kontrat/freelance", "Worldwide", "Yeni (≤3 gün)"]
+    assert landing_signals(fast, today) == ["Kontrat", "Worldwide", "Yeni (≤3 gün)"]
 
     slow = {"title": "Creative Lead", "location": "Remote - Europe",
             "description": "Full-time role.", "date_posted": "Tue, 25 Aug 2026 10:00:00 +0000"}

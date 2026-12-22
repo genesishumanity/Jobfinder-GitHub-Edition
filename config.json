@@ -68,14 +68,12 @@
   },
   "search_terms": {
     "linkedin": [
-      "video editor",
-      "senior video editor",
-      "AI video editor",
-      "short form video editor",
-      "video producer",
-      "creative producer",
-      "AI producer",
-      "AI video producer"
+      "video editor remote",
+      "AI video remote",
+      "creative producer remote",
+      "video producer remote",
+      "AI producer remote",
+      "short form video editor remote"
     ],
     "indeed": [
       "video editor",
@@ -104,15 +102,21 @@
   "locations": {
     "linkedin": [
       {
+        "name": "Türkiye (foreign remote employers)",
+        "location": "Türkiye",
+        "geoId": "102105699",
+        "f_WT": "2"
+      },
+      {
         "name": "Worldwide (remote)",
         "location": "Worldwide",
         "geoId": "92000000",
         "f_WT": "2"
       },
       {
-        "name": "European Union (remote)",
-        "location": "European Union",
-        "geoId": "91000000",
+        "name": "EMEA (remote)",
+        "location": "EMEA",
+        "geoId": "91000007",
         "f_WT": "2"
       }
     ],

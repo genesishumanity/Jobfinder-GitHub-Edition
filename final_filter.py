@@ -44,8 +44,64 @@ OPEN_GEO = re.compile(r"\b(?:worldwide|anywhere|global|emea|europe|european|inte
 US_TITLE = re.compile(r"\bremote[\s,/-]*\(?\s*(?:us|usa|u\.s\.|united states)\b|\((?:us|usa|u\.s\.)(?:[\s,/-]*only)?\)", re.I)
 
 
-def home_local(job):
-    return bool(HOME_LOCAL.search(str(job.get("location", ""))))
+# What the listing itself says beats where the company put its map pin: LinkedIn
+# ignores its own remote filter for guests and shows a city for fully remote roles.
+_CLOSED = r"(?!\s+(?:in|within|across)\s+(?:the\s+)?(?:us\b|usa|u\.s|united|uk\b|eu\b|europe|canada|india|latin|latam|north america|australia|philippines))"
+OPEN_TEXT = re.compile(
+    r"\banywhere in the world\b|\b(?:work|working|remote|remotely|live|based|be) from (?:literally )?anywhere\b" + _CLOSED + r"|"
+    r"\b(?:remote|location)\W{1,4}(?:fully remote\W{1,4}|remote\W{1,4})?(?:worldwide|global|anywhere)\b" + _CLOSED + r"|"
+    r"\bremote (?:worldwide|globally)\b|\b(?:candidates|applicants|applications|hire|hiring|talent)\b[^.\n]{0,40}\b(?:worldwide|globally|any country|around the world|all over the world)\b|"
+    r"\bregardless of (?:your )?location\b|\bfrom any country\b",
+    re.I,
+)
+STRONG_REMOTE = re.compile(
+    r"\b(?:fully|100%|completely|entirely|permanently)[ -]remote\b|\b(?:is|as) (?:a )?(?:full[- ]time,? )?remote (?:role|position|job|opportunity)\b|"
+    r"\bremote (?:role|position|job|opportunity)\b|\bremote[- ]first\b|\b(?:location|work ?place|work mode)\W{1,4}remote\b|"
+    r"\bwork(?:ing)? (?:fully |100% )?remotely\b|\(remote\)|\bfull[- ]time,? remote\b|\bremote,? full[- ]time\b",
+    re.I,
+)
+TURKEY = re.compile(r"istanbul|i̇stanbul|türkiye|turkiye|turkey|ankara|antalya|izmir", re.I)
+TURKISH_TEXT = re.compile(r"(?<!['’])\b(?:ve|için|ile|bir|olarak|deneyim\w*|arıyoruz|aranan|nitelikler|tercihen|çalışma|ekibimiz\w*|başvuru)\b", re.I)
+_REGIONS = {
+    "europe": "albania|armenia|austria|belgium|bosnia|bulgaria|croatia|cyprus|czechia|czech republic|denmark|estonia|finland|france|georgia|germany|greece|hungary|ireland|italy|kosovo|latvia|lithuania|malta|moldova|montenegro|netherlands|north macedonia|norway|poland|portugal|romania|serbia|slovakia|slovenia|spain|sweden|switzerland|ukraine|united kingdom",
+    "asia": "bangladesh|india|indonesia|japan|kazakhstan|malaysia|nepal|pakistan|philippines|singapore|sri lanka|thailand|vietnam",
+    "mena_africa": "algeria|egypt|ghana|israel|jordan|kenya|lebanon|morocco|nigeria|qatar|saudi arabia|senegal|south africa|tunisia|united arab emirates",
+    "latam": "argentina|bolivia|brazil|chile|colombia|costa rica|ecuador|el salvador|guatemala|honduras|mexico|panama|paraguay|peru|uruguay|venezuela",
+}
+_REGION_RE = {name: re.compile(rf"\b(?:{words})\b", re.I) for name, words in _REGIONS.items()}
+
+
+def multi_country(location):
+    """Same remote role advertised in 4+ countries on 2+ continents: the employer
+    hires internationally, so a country missing from the list is worth asking about."""
+    hits = {name: {m.lower() for m in rx.findall(str(location or ""))} for name, rx in _REGION_RE.items()}
+    return sum(map(len, hits.values())) >= 4 and sum(bool(v) for v in hits.values()) >= 2
+
+
+def says_remote(job):
+    return job.get("is_remote") is True or bool(
+        STRONG_REMOTE.search(f"{job.get('title', '')}\n{job.get('description', '')}")
+        or OPEN_TEXT.search(f"{job.get('title', '')}\n{job.get('description', '')}"))
+
+
+def open_to_turkey(job):
+    """Positive evidence that someone living in Türkiye can take this remote role."""
+    location = str(job.get("location", ""))
+    if OPEN_TEXT.search(f"{job.get('title', '')}\n{job.get('description', '')}"):
+        return True
+    return says_remote(job) and bool(TURKEY.search(location) or multi_country(location))
+
+
+def non_latin(job):
+    """Listing written in Cyrillic/Arabic etc.: expects a speaker without saying so."""
+    letters = [c for c in str(job.get("description", "")) if c.isalpha()]
+    return len(letters) > 100 and sum(ord(c) > 0x36F for c in letters) > 0.3 * len(letters)
+
+
+def turkish_local(job):
+    """A listing written in Turkish is a local employer (local payroll: not possible)."""
+    return len(TURKISH_TEXT.findall(str(job.get("description", "")))) >= 8
+
 
 LOCAL_LANGUAGE_REQUIRED = re.compile(
     r"\b(?:native|fluent|professional|working|full|business|c1|c2)\s+"
@@ -115,7 +171,7 @@ def eligible_location(job):
     # UK/EU city name.
     if US_ONLY.search(text) or US_TITLE.search(str(job.get("title", ""))):
         return False
-    if OFFICE_GEO.search(location_text) and not (job.get("is_remote") is True or REMOTE.search(location_text)):
+    if OFFICE_GEO.search(location_text) and not (says_remote(job) or REMOTE.search(location_text)):
         return False
     if NOT_REMOTE.search(text):
         return False
@@ -123,7 +179,7 @@ def eligible_location(job):
         return False
     # A remote role whose only stated geography is the US can't be taken from Italy.
     location_only = str(job.get("location", ""))
-    if US_LOCATION.search(location_only) and not (OPEN_GEO.search(text) or TARGET_GEO.search(location_only)):
+    if US_LOCATION.search(location_only) and not (OPEN_GEO.search(text) or TARGET_GEO.search(location_only) or open_to_turkey(job)):
         return False
     # Require remote evidence in the listing text, OR let an explicit approved
     # city/country in the location field itself stand in for it — a listing
