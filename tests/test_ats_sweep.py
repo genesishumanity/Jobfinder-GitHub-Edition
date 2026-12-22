@@ -111,3 +111,20 @@ def test_same_role_already_sent_with_another_location_is_not_repeated():
     assert t.recently_sent(role, records, now=now)
     assert not t.recently_sent({**role, "title": "Creative Producer"}, records, now=now)
     assert not t.recently_sent(role, {k: {"last_sent": "2026-09-01T10:00:00+00:00"} for k in records}, now=now)
+
+
+def test_lost_record_is_restored_without_resending(monkeypatch, tmp_path):
+    role = job(company="Homa", title="Creative Producer", location="Turkey", key_location="ats", url="https://x.example/1", description="Remote role")
+    source, state = tmp_path / "jobs.json", tmp_path / "state.json"
+    source.write_text(json.dumps({"new_jobs": [role]}))
+    state.write_text(json.dumps({"ids": [t.identity(role)], "records": {}}))
+    monkeypatch.setattr(t, "STATE_PATH", str(state))
+    monkeypatch.setattr(t, "send", lambda *a, **k: (_ for _ in ()).throw(AssertionError("re-sent")))
+    monkeypatch.setattr(f, "dead_link", lambda j: False)
+    monkeypatch.setattr(t.sys, "argv", ["telegram_notify.py", str(source)])
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t"); monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    t.main()
+    assert t.role_key(role) in json.loads(state.read_text())["records"]
