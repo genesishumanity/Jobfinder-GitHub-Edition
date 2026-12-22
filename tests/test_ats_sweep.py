@@ -22,7 +22,7 @@ def test_same_role_in_many_countries_becomes_one_card_led_by_turkey():
 
 
 def test_contract_label_with_full_time_text_passes_but_gigs_do_not():
-    everywhere = "Romania, India, Ukraine, Philippines"
+    everywhere = "Turkey, Romania, India, Philippines"
     assert t.precision_blocked(job(location=everywhere, job_type="Contract", description="Fully remote, full-time")) is None
     assert t.precision_blocked(job(location=everywhere, job_type="Contract", description="Fully remote")) == "not_full_time"
     assert t.precision_blocked(job(location=everywhere, job_type="Part-time", description="full-time later")) == "not_full_time"

@@ -21,6 +21,7 @@ sized accordingly.
 import argparse
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -33,7 +34,7 @@ REMOTE_OK_API = "https://remoteok.com/api"
 REMOTIVE_API = "https://remotive.com/api/remote-jobs"
 WWR_RSS = "https://weworkremotely.com/remote-jobs.rss"
 HIMALAYAS_SEARCH = "https://himalayas.app/jobs/api/search?country=TR&q="
-HIMALAYAS_TERMS = ("video editor", "video producer", "creative producer", "AI video", "AI producer", "short form video")
+HIMALAYAS_TERMS = ("video editor", "video producer", "creative producer", "AI video", "AI producer", "short form video", "filmmaker", "youtube editor", "video content")
 JOBICY_API = "https://jobicy.com/api/v2/remote-jobs?count=100&tag="
 JOBICY_TAGS = ("video", "video editor", "creative", "ai")
 USER_AGENT = "JobFinderBot/1.0 (+https://github.com/genesishumanity/Jobfinder-GitHub-Edition)"
@@ -214,6 +215,8 @@ def fetch_himalayas():
                 "direct_url": str(row.get("applicationLink") or row.get("guid") or "").strip(),
                 "date_posted": datetime.fromtimestamp(posted, timezone.utc).strftime("%Y-%m-%d") if posted else "",
                 "salary": salary,
+                "job_type": str(row.get("employmentType") or ""),
+                "turkey_ok": True,
                 "ats": "Himalayas",
                 "description": str(row.get("description", ""))[:4000],
                 # country=TR already limits results to roles open to Turkey-based candidates.
@@ -255,6 +258,94 @@ def fetch_jobicy():
     return jobs
 
 
+YTJOBS = "https://app.ytjobs.co/api/jobs"
+YT_FULL_TIME, YT_VIDEO_EDITING, YT_THUMBNAIL = "3", "1", "3"
+YT_TITLE = re.compile(r"produc|video|editor|post[- ]production|shorts|short[- ]form|creative director", re.I)
+YT_SKIP = re.compile(r"script ?writer|thumbnail|strategist|launch|clipper|minecraft|roblox|revenue share|channel manager|on-camera|host\b|onlyfans", re.I)
+YT_MAX_NEW = 6        # per run, best first, so a backlog never floods Telegram
+YT_MIN_YEARLY = 15000  # stated top pay below this is not a living wage
+YT_MAX_AGE_DAYS = 35
+
+
+def yt_candidate(row):
+    """Full-time, remote, no country set by the employer, in the target craft."""
+    title = str(row.get("jobTitle", ""))
+    place = row.get("locationDetails") or {}
+    top = row.get("maxSalary") or row.get("minSalary")
+    return (str(row.get("jobType")) == YT_FULL_TIME and row.get("locationType") == "Remote"
+            and not place.get("countryName") and not row.get("location")
+            and str(row.get("functionalArea")) != YT_THUMBNAIL
+            and bool(str(row.get("functionalArea")) == YT_VIDEO_EDITING or YT_TITLE.search(title))
+            and not YT_SKIP.search(title) and not (top and float(top) < YT_MIN_YEARLY))
+
+
+def yt_rank(row):
+    """Editor/producer/AI roles before creative directors, then stated pay, then the newest."""
+    title = str(row.get("jobTitle", ""))
+    return (bool(re.search(r"\bai\b|produc|editor", title, re.I)),
+            float(row.get("maxSalary") or row.get("minSalary") or 0), int(row["id"]))
+
+
+def yt_job(row, detail):
+    from ats_sweep import plain
+    low, high = row.get("minSalary"), row.get("maxSalary")
+    month, day, year = str(detail.get("createdAt", "")).split("/")
+    return {
+        "company": str((row.get("company") or {}).get("name", "")).strip(),
+        "title": str(row.get("jobTitle", "")).strip(),
+        "location": "Remote",
+        "url": f"https://ytjobs.co/job/{row['id']}",
+        "direct_url": f"https://ytjobs.co/job/{row['id']}",
+        "date_posted": f"{year}-{month}-{day}",
+        "salary": f"${low or high:,}-{high or low:,}/yıl" if low or high else "",
+        "job_type": "Full-time",
+        "turkey_ok": True,
+        "ats": "YT Jobs",
+        "description": plain(detail.get("htmlContent"))[:6000],
+        "is_remote": True,
+    }
+
+
+def fetch_ytjobs(previous):
+    """YouTube channels hiring their own editors/producers. Returns the still-open
+    known roles plus at most YT_MAX_NEW unseen ones."""
+    from telegram_notify import domain_blocked, off_mission_role, on_camera_gig_blocked, precision_blocked
+    rows, page, last = [], 1, 1
+    while page <= last and page <= 10:
+        raw = _fetch_json(f"{YTJOBS}?limit=100&page={page}")
+        if not isinstance(raw, dict):
+            break
+        rows += raw.get("data") or []
+        last = (raw.get("meta") or {}).get("last_page") or 1
+        page += 1
+    known = {j["url"]: j for j in previous if j.get("ats") == "YT Jobs"}
+    if not rows:  # an outage must not make every known role look new next time
+        return list(known.values())
+    wanted = sorted(filter(yt_candidate, rows), key=yt_rank, reverse=True)
+    jobs, new = [], 0
+    for row in wanted:
+        url = f"https://ytjobs.co/job/{row['id']}"
+        if url in known:
+            jobs.append(known[url])
+            continue
+        if new >= YT_MAX_NEW:
+            continue
+        detail = _fetch_json(f"{YTJOBS}/{row['id']}")
+        if not isinstance(detail, dict):
+            continue
+        try:
+            job = yt_job(row, detail)
+            age = (datetime.now(timezone.utc).date() - datetime.fromisoformat(job["date_posted"]).date()).days
+        except (KeyError, TypeError, ValueError):
+            continue
+        if age > YT_MAX_AGE_DAYS or precision_blocked(job) or domain_blocked(job) or off_mission_role(job) or on_camera_gig_blocked(job):
+            continue
+        jobs.append(job)
+        new += 1
+    print(f"  YT Jobs: {len(rows)} open, {len(wanted)} wanted, {new} new this run")
+    return jobs
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("dest_json")
@@ -265,18 +356,19 @@ def main():
     wwr_jobs = fetch_wwr()
     himalayas_jobs = fetch_himalayas()
     jobicy_jobs = fetch_jobicy()
-    jobs_by_url = {}
-    for job in remoteok_jobs + remotive_jobs + wwr_jobs + himalayas_jobs + jobicy_jobs:
-        if job["url"]:
-            jobs_by_url[job["url"]] = job
-    jobs = list(jobs_by_url.values())
-
     previous = {}
     try:
         with open(args.dest_json, encoding="utf-8") as handle:
             previous = json.load(handle)
     except (OSError, json.JSONDecodeError):
         pass
+    yt_jobs = fetch_ytjobs([j for j in previous.get("jobs", []) if isinstance(j, dict)])
+    jobs_by_url = {}
+    for job in remoteok_jobs + remotive_jobs + wwr_jobs + himalayas_jobs + jobicy_jobs + yt_jobs:
+        if job["url"]:
+            jobs_by_url[job["url"]] = job
+    jobs = list(jobs_by_url.values())
+
     previous_urls = {str(j.get("url", "")) for j in previous.get("jobs", []) if isinstance(j, dict)}
     new_jobs = [j for j in jobs if j["url"] not in previous_urls]
 
@@ -290,6 +382,7 @@ def main():
             "wwr_matched": len(wwr_jobs),
             "himalayas_matched": len(himalayas_jobs),
             "jobicy_matched": len(jobicy_jobs),
+            "ytjobs_matched": len(yt_jobs),
         },
         "jobs": jobs,
         "new_jobs": new_jobs,

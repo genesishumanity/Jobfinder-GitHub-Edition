@@ -54,9 +54,10 @@ Score how well this specific listing matches this specific candidate's real prof
 Also judge from the description text itself:
 - "open_from_turkey": can this person do the job fully remotely from Istanbul, Turkey, for a foreign employer? false ONLY if the text clearly restricts to other countries/regions or requires an office/hybrid presence; null if unclear.
 - "full_time": true/false/null (null if unclear).
+- "turkish_employer": true ONLY if the employer is clearly a Turkish company hiring for its own team in Turkey; otherwise false.
 Score 0-20 when open_from_turkey is false.
 
-Respond with ONLY a JSON object, no other text: {{"score": <integer 0-100>, "reason": "<one short Turkish sentence naming the deciding factor>", "open_from_turkey": true|false|null, "full_time": true|false|null}}"""
+Respond with ONLY a JSON object, no other text: {{"score": <integer 0-100>, "reason": "<one short Turkish sentence naming the deciding factor>", "open_from_turkey": true|false|null, "full_time": true|false|null, "turkish_employer": true|false}}"""
 
 
 def _gemini_api_key():
@@ -118,6 +119,7 @@ def score_job(job):
         job["ai_reason"] = reason
         job["ai_open_from_turkey"] = parsed.get("open_from_turkey")
         job["ai_full_time"] = parsed.get("full_time")
+        job["ai_turkish_employer"] = parsed.get("turkish_employer")
         return score
     except urllib.error.HTTPError as exc:
         detail = ""

@@ -369,7 +369,7 @@ def test_video_editing_is_now_a_target_role():
     # since 2026-12-19 it is a primary target.
     for title in ["Video Editor", "Senior Video Editor", "Short-Form Video Editor"]:
         assert not off_mission_role({"title": title}), title
-        assert precision_blocked({"title": title, "location": "Remote"}) is None, title
+        assert precision_blocked({"title": title, "location": "Worldwide"}) is None, title
     # Shooting-only roles are still not what is wanted.
     for title in ["Videographer", "Camera Operator"]:
         assert precision_blocked({"title": title, "location": "Remote"}) == "wrong_role", title
@@ -531,13 +531,14 @@ def test_precision_gate_blocks_unusable_listings():
     assert precision_blocked({"title": "Video Editor", "location": "Dubai, United Arab Emirates"}) == "country_restricted"
 
     for ok in [
-        {"title": "Video Editor", "location": "Remote"},
-        {"title": "AI Creative Producer", "location": "Europe"},
-        {"title": "Video Editor", "location": "Istanbul, Türkiye"},
+        {"title": "AI Creative Producer", "location": "EMEA"},
+        {"title": "Video Editor", "location": "Istanbul, Türkiye", "is_remote": True},
         {"title": "Creative Producer", "location": "Worldwide"},
-        {"title": "Creative Producer", "location": ""},
     ]:
         assert precision_blocked(ok) is None, ok
+    # 2026-12-22: silence about location is no longer good enough to send a card.
+    for unclear in ("Remote", "Europe", "Istanbul, Türkiye", "", "Anywhere"):
+        assert precision_blocked({"title": "Creative Producer", "location": unclear}) == "no_turkey_evidence", unclear
 
 
 def test_gemini_stops_calling_after_quota_error(monkeypatch):
@@ -572,7 +573,7 @@ def test_mandate_gate_and_brief_2026_12_19():
                               "location": "Istanbul, Türkiye"}) == "country_restricted"
     assert precision_blocked({"title": "Video Editor", "location": "Istanbul, Türkiye",
                               "description": "Fluent in Italian and English."}) == "language_required"
-    assert precision_blocked({"title": "Video Editor", "location": "Remote",
+    assert precision_blocked({"title": "Video Editor", "location": "Worldwide",
                               "description": "Fluent English; Italian is a plus."}) is None
 
     stretch = role_brief({"title": "Head of Video Production", "description": "8+ years agency experience required."})
@@ -654,7 +655,7 @@ def test_blank_field_on_rescrape_is_not_a_resend_2026_10_10():
 def test_engineering_manager_is_wrong_role_2026_10_11():
     from telegram_notify import precision_blocked
     assert precision_blocked({"title": "AI Lead / Engineering Manager", "location": "Europe"}) == "wrong_role"
-    assert precision_blocked({"title": "AI Lead", "location": "Europe"}) is None
+    assert precision_blocked({"title": "AI Lead", "location": "EMEA"}) is None
 
 
 def test_multilingual_russian_role_is_blocked_2026_10_12():
@@ -669,7 +670,7 @@ def test_interior_and_retail_design_roles_are_wrong_role_2026_10_13():
     from telegram_notify import precision_blocked
     for title in ["Senior Creative Retail Design Manager", "ID Creative Lead", "Interior Design Creative Lead"]:
         assert precision_blocked({"title": title, "location": "Istanbul, Türkiye"}) == "wrong_role", title
-    assert precision_blocked({"title": "Creative Producer", "location": "Istanbul, Türkiye"}) is None
+    assert precision_blocked({"title": "Creative Producer", "location": "Remote - Türkiye"}) is None
 
 
 def test_same_role_with_location_variants_is_one_key_2026_10_15():

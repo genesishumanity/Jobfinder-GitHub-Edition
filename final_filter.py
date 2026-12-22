@@ -72,8 +72,8 @@ _REGION_RE = {name: re.compile(rf"\b(?:{words})\b", re.I) for name, words in _RE
 
 
 def multi_country(location):
-    """Same remote role advertised in 4+ countries on 2+ continents: the employer
-    hires internationally, so a country missing from the list is worth asking about."""
+    """Same remote role advertised in 4+ countries on 2+ continents. Not proof that
+    Türkiye is accepted; it only counts when Türkiye is named or the text is open."""
     hits = {name: {m.lower() for m in rx.findall(str(location or ""))} for name, rx in _REGION_RE.items()}
     return sum(map(len, hits.values())) >= 4 and sum(bool(v) for v in hits.values()) >= 2
 
@@ -89,7 +89,19 @@ def open_to_turkey(job):
     location = str(job.get("location", ""))
     if OPEN_TEXT.search(f"{job.get('title', '')}\n{job.get('description', '')}"):
         return True
-    return says_remote(job) and bool(TURKEY.search(location) or multi_country(location))
+    return says_remote(job) and bool(TURKEY.search(location))
+
+
+# A bare "Anywhere" is not here on purpose: Google Jobs prints it on US-only roles.
+OPEN_PLACE = re.compile(r"\b(?:worldwide|global|emea|anywhere in the world|middle east|mena)\b", re.I)
+
+
+def turkey_evidence(job):
+    """No card without proof: the text or location is open, or the source itself
+    says so (turkey_ok: a board's own Türkiye filter / no country set by the employer)."""
+    place = f"{job.get('location', '')} {job.get('work_arrangement', '')}"
+    return bool(job.get("turkey_ok") or open_to_turkey(job) or OPEN_PLACE.search(place)
+                or TURKEY.search(place) and REMOTE.search(place))
 
 
 def non_latin(job):

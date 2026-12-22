@@ -66,14 +66,36 @@ def search_serpapi(query, key):
             for r in data.get("organic_results", [])]
 
 
+def post_text(url):
+    """Full text of a public post (search snippets cut off the country rules)."""
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/126 Safari/537.36"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            page = response.read(1_500_000).decode("utf-8", "replace")
+    except Exception:
+        return ""
+    found = []
+    body = re.search(r'"articleBody":("(?:[^"\\]|\\.)*")', page)
+    if body:
+        try:
+            found.append(json.loads(body.group(1)))
+        except ValueError:
+            pass
+    meta = re.search(r'property="og:description" content="([^"]*)"', page)
+    if meta:
+        found.append(html_lib.unescape(meta.group(1)))
+    return max(found, key=len, default="")
+
+
 def acceptable(hit):
-    """True when a search hit looks like a genuine, workable hiring post."""
+    """True when a hiring post is a genuine role that says it is open to Türkiye."""
     if not LI_POST.search(hit["url"]):
         return False
-    text = f"{hit['title']} {hit['snippet']}"
+    body = f"{hit['snippet']}\n{hit.get('text', '')}"
+    text = f"{hit['title']} {body}"
     if not (HIRING.search(text) and ROLE.search(text) and REMOTE.search(text)):
         return False
-    job = {"title": hit["title"], "description": hit["snippet"], "location": ""}
+    job = {"title": hit["title"], "description": body, "location": ""}
     return tn.precision_blocked(job) is None
 
 
@@ -126,12 +148,16 @@ def collect():
 
 def main():
     seen = load_seen()
-    sent = checked = 0
+    sent = checked = read = 0
     for hit in collect():
         pid = post_id(hit["url"]) if hit["url"] else ""
         if not pid or pid in seen:
             continue
         checked += 1
+        if not LI_POST.search(hit["url"]):
+            continue
+        hit["text"] = post_text(hit["url"])
+        read += bool(hit["text"])
         if not acceptable(hit):
             continue
         if sent >= MAX_PER_RUN:
@@ -140,7 +166,7 @@ def main():
             sent += 1
             seen.add(pid)
     save_seen(seen)
-    print(f"Hiring posts: {checked} new hit(s) checked, {sent} sent")
+    print(f"Hiring posts: {checked} new hit(s) checked, {read} read in full, {sent} sent")
     return 0
 
 
