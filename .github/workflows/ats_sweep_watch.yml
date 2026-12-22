@@ -1,11 +1,11 @@
 name: Company Career Pages Watcher
 
 # Every public Greenhouse / Lever / Ashby board plus Workable's public search.
-# No login and no API key. A full sweep takes about 5 minutes.
+# No login and no API key. A full sweep takes 10-15 minutes.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "27 5,14 * * *"
+    - cron: "27 4,10,16 * * *"
 
 permissions:
   contents: write
@@ -40,5 +40,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f output/ats_sweep_jobs.json output/ats_dead_boards.json output/telegram_notified.json
           git diff --cached --quiet || git commit -m "chore: update company career page listings [$(date -u +'%Y-%m-%d %H:%MZ')]"
+          git config merge.tgstate.driver "python3 merge_state.py %O %A %B"
           git pull --rebase -X ours origin main
           git push

@@ -252,6 +252,20 @@ def off_mission_role(job):
     return not bool(ROLE_TERMS.search(title)) or bool(OFF_MISSION_TITLE.search(title))
 
 
+def recently_sent(job, records, days=60, now=None):
+    """Same company + title already sent under another location spelling."""
+    prefix = role_key({**job, "key_location": "", "location": ""})
+    now = now or datetime.now(timezone.utc)
+    for key, record in records.items():
+        if key.rpartition("|")[0] + "|" == prefix:
+            try:
+                if (now - datetime.fromisoformat(record["last_sent"])).days < days:
+                    return True
+            except (KeyError, TypeError, ValueError):
+                continue
+    return False
+
+
 def identity(job):
     url = str(job.get("direct_url") or job.get("url") or "").strip()
     parts = urllib.parse.urlsplit(url)
@@ -789,6 +803,9 @@ def main():
         if (previous and not material_changed(previous["material"], fingerprint)) or (identity(job) in sent_ids and not previous):
             counts["duplicate"] += 1
             continue
+        if job.get("key_location") and not previous and recently_sent(job, records):
+            counts["duplicate"] += 1
+            continue
         receipt = receipt_key(key, fingerprint)
         if ledger:
             try:
@@ -798,6 +815,8 @@ def main():
                 print("::error::Shared delivery claim failed: " + type(exc).__name__)
                 continue
             if claim != "claimed":
+                if claim == "sent":  # delivered, but the local record was lost
+                    records[key] = {"material": fingerprint, "last_sent": datetime.now(timezone.utc).isoformat()}
                 counts["duplicate" if claim == "sent" else "pending_reconciliation"] += 1
                 continue
         note = apply_assist.draft_note(job) if apply_assist else ""

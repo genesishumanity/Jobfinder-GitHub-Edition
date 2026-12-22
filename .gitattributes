@@ -6,3 +6,6 @@ workflow_runs.jsonl merge=union
 # prevents surprises if a conflict somehow occurs anyway.
 config.json merge=ours
 scoring_profile.json merge=ours
+
+# Keep both sides' delivery records when two watchers push together (merge_state.py)
+output/telegram_notified.json merge=tgstate
