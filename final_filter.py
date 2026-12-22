@@ -101,7 +101,10 @@ def open_to_turkey(job):
     """Positive evidence that someone living in Türkiye can take this remote role."""
     location = str(job.get("location", ""))
     if OPEN_TEXT.search(f"{job.get('title', '')}\n{job.get('description', '')}"):
-        return True
+        # "We hire globally" at a company with a London office says nothing unless the job is remote.
+        text = f"{job.get('title', '')}\n{location}\n{job.get('work_arrangement', '')}\n{job.get('description', '')}"
+        return job.get("is_remote") is True or not countries_in(location) or bool(
+            re.search(r"\bremote|\banywhere\b|\bdistributed team|\bwork from home", text, re.I))
     return says_remote(job) and bool(TURKEY.search(location))
 
 

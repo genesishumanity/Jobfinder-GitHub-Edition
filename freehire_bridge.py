@@ -2,14 +2,11 @@
 
 freehire collects postings from company career boards and says when each one was
 last seen open, so dead and recycled listings can be dropped. The API needs no key
-for personal, non-commercial use. Listings are not stored in this repository: only
-hashes of the ones already offered are kept.
+for personal, non-commercial use. Listings are read fresh by daily_pick.py and are not
+stored in this repository.
 """
-import hashlib
 import json
-import os
 import re
-import sys
 import time
 import urllib.error
 import urllib.parse
@@ -24,19 +21,17 @@ API = "https://freehire.me/api/v1/agent/jobs/search?"
 UA = {"User-Agent": "personal-job-search/1.0", "Accept": "application/json"}
 QUERIES = ("video editor", "video producer", "creative producer", "creative lead", "ai video",
            "ai creative", "ai producer", "content producer", "performance creative", "motion designer")
-# Reposters hide the employer or repeat old listings; LinkedIn has its own watcher.
-SKIP_SOURCES = {"jobgether", "linkedin", "himalayas", "weworkremotely", "remotive"}
-SEEN_PATH = os.path.join("output", "freehire_seen.json")
-MAX_NEW = 6
+# These have their own watcher here.
+SKIP_SOURCES = {"linkedin", "himalayas", "weworkremotely", "remotive"}
 MAX_AGE_DAYS = 45
 LAST_SEEN_DAYS = 14
 
 ROLE = re.compile(
     r"\b(?:video|film|reels?|short[- ]form|youtube)\b.{0,25}\b(?:editor|producer|lead|creator)\b|\beditor\b.{0,6}\bvideo\b|"
-    r"\b(?:creative|content|ai|post)\s+producer\b|\bcreative\s+(?:design\s+)?(?:team\s+)?lead\b|\blead\s+creative\b|"
+    r"\b(?:creative|content|ai|post)\s+producer\b|\bcreative\b.{0,16}\bproducer\b|\bcreative\s+(?:design\s+)?(?:team\s+)?lead\b|\blead\s+creative\b|"
     r"\bai\s+(?:creative|artist|filmmaker|video)\b|\bcreative\s+director\b|\bpost[- ]production\b|\bfilmmaker\b", re.I)
 SKIP_TITLE = re.compile(
-    r"\b(?:videographer|copy\w*|designer|engineer|developer|strategist|game|ugc|intern(?:ship)?|junior|assistant|coordinator|"
+    r"\b(?:videographer|copy\w*|designer|engineer|developer|strategist(?!.*producer)|game|ugc|intern(?:ship)?|junior|assistant|coordinator|"
     r"director of|account|sales|marketing manager|mandarin|marathi|tamil|kannada|hindi|telugu)\b", re.I)
 # A place in the location field that leaves Türkiye out ("Latin America (Remote)").
 OTHER_REGION = re.compile(r"latin america|latam|north america|asia|apac|africa|united states|usa?\b|canada|india|philippines|australia", re.I)
@@ -133,41 +128,19 @@ def rank(row):
     return bool(TURKEY.search(str(row.get("location") or ""))), bool(agency), str(row.get("posted_at") or "")
 
 
-def key(row):
-    text = re.sub(r"\W+", " ", f"{row.get('company')} {row.get('title')}".lower()).strip()
-    return hashlib.sha1(text.encode()).hexdigest()[:12]
-
-
-def load_seen():
-    try:
-        with open(SEEN_PATH, encoding="utf-8") as handle:
-            return list(json.load(handle))
-    except (OSError, ValueError):
-        return []
-
-
-def main(dest):
+def collect():
+    """Every suitable role open right now, best first."""
     rows = {}
     with ThreadPoolExecutor(3) as pool:  # well under the API's 300 requests a minute
         for page in pool.map(lambda args: fetch(*args), [(q, offset) for offset in (0, 100) for q in QUERIES]):
             rows.update({row["public_slug"]: row for row in page if row.get("public_slug")})
     if not rows:
-        raise SystemExit("freehire returned nothing")  # a broken source must show as a failed run
-    seen, picked = load_seen(), {}
+        print("::warning::freehire returned nothing")
     good = sorted((row for row in rows.values() if wanted(row)), key=rank, reverse=True)
-    for row in good:
-        if key(row) not in seen and len(picked) < MAX_NEW:
-            picked.setdefault(key(row), row)
-    jobs = [to_job(row) for row in picked.values()]
-    os.makedirs("output", exist_ok=True)
-    with open(dest, "w", encoding="utf-8") as handle:
-        json.dump({"jobs": jobs, "new_jobs": jobs}, handle, ensure_ascii=False)
-    with open(SEEN_PATH, "w", encoding="utf-8") as handle:
-        json.dump((seen + list(picked))[-3000:], handle)
-    print(f"freehire: {len(rows)} read, {len(good)} suitable, {len(jobs)} new this run")
-    for job in jobs:
-        print("  +", job["title"], "|", job["company"], "|", job["location"][:60], "|", job["salary"], "|", job["date_posted"])
+    print(f"freehire: {len(rows)} read, {len(good)} suitable")
+    return [to_job(row) for row in good]
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "/tmp/freehire_jobs.json")
+    for found in collect():
+        print("  +", found["title"], "|", found["company"], "|", found["location"][:60], "|", found["salary"], "|", found["date_posted"])

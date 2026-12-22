@@ -1,0 +1,101 @@
+import json
+from datetime import datetime, timedelta, timezone
+
+import daily_pick as dp
+import job_judge
+import merge_state
+import telegram_notify as tn
+
+GOOD = {"employer": "agency", "daily_work": "edit ads", "can_work_from_turkey": "yes", "full_time": "yes",
+        "role_match": 9, "skill_match": 8, "reason": "Reklam videosu kurgusu."}
+NOW = datetime.now(timezone.utc)
+
+
+def job(n=1, **over):
+    return {"title": "Video Editor", "company": f"Acme {n}", "location": "Worldwide", "url": f"https://jobs.lever.co/acme{n}/{n}",
+            "description": "Edit paid ads. Work from anywhere in the world.", "job_type": "full_time", "is_remote": True,
+            "date_posted": "2026-12-20", "queued_at": NOW.isoformat(), **over}
+
+
+def test_verdict_rules():
+    assert job_judge.suits(GOOD)
+    for bad in ({"employer": "creator"}, {"employer": "gig_platform"}, {"can_work_from_turkey": "no"},
+                {"full_time": "no"}, {"role_match": 5}, {"skill_match": 3}):
+        assert not job_judge.suits({**GOOD, **bad}), bad
+    assert job_judge.points(GOOD) > job_judge.points({**GOOD, "employer": "brand"})
+
+
+def run(monkeypatch, tmp_path, state, verdicts, send=lambda *a, **k: True):
+    path = tmp_path / "state.json"
+    path.write_text(json.dumps(state))
+    cards = []
+    monkeypatch.setattr(tn, "STATE_PATH", str(path))
+    monkeypatch.setattr(tn, "config", lambda: {"daily_max": 5})
+    monkeypatch.setattr(tn, "send", lambda text, **k: cards.append(text) or send())
+    monkeypatch.setattr(dp.freehire_bridge, "collect", lambda: [])
+    monkeypatch.setattr(dp.pick, "__defaults__", (lambda j, p: verdicts(j), dp.time.monotonic))
+    monkeypatch.setenv("CANDIDATE_PROFILE", "SECRET-PROFILE")
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    return dp.main(), cards, json.loads(path.read_text())
+
+
+def test_sends_at_most_five_and_keeps_the_rest(monkeypatch, tmp_path):
+    queue = {tn.role_key(job(n)): job(n) for n in range(8)}
+    code, cards, state = run(monkeypatch, tmp_path, {"ids": [], "records": {}, "queue": queue}, lambda j: GOOD)
+    assert code == 0 and len(cards) == 5 and len(state["queue"]) == 3 and len(state["records"]) == 5
+    assert "Reklam videosu kurgusu." in cards[0]
+    code, cards, _ = run(monkeypatch, tmp_path, state, lambda j: GOOD)
+    assert cards == []  # the day's room is used
+
+
+def test_no_good_job_means_no_message(monkeypatch, tmp_path):
+    queue = {tn.role_key(job()): job()}
+    code, cards, state = run(monkeypatch, tmp_path, {"ids": [], "records": {}, "queue": queue}, lambda j: {**GOOD, "employer": "creator"})
+    assert code == 0 and cards == [] and state["queue"] == {} and len(state["judged"]) == 1
+
+
+def test_silent_model_is_a_failed_run_and_loses_nothing(monkeypatch, tmp_path):
+    queue = {tn.role_key(job()): job()}
+    code, cards, state = run(monkeypatch, tmp_path, {"ids": [], "records": {}, "queue": queue}, lambda j: None)
+    assert code == 1 and cards == [] and state["queue"] == queue
+
+
+def test_log_never_shows_the_models_words(monkeypatch, tmp_path, capsys):
+    queue = {tn.role_key(job()): job()}
+    run(monkeypatch, tmp_path, {"ids": [], "records": {}, "queue": queue}, lambda j: GOOD)
+    out = capsys.readouterr().out
+    assert "SECRET-PROFILE" not in out and "Reklam videosu" not in out
+
+
+def test_watcher_queues_instead_of_sending(monkeypatch, tmp_path):
+    source, path = tmp_path / "jobs.json", tmp_path / "state.json"
+    source.write_text(json.dumps({"new_jobs": [job(verified_live=True)]}))
+    path.write_text(json.dumps({"ids": [], "records": {}}))
+    monkeypatch.setattr(tn, "STATE_PATH", str(path))
+    monkeypatch.setattr(tn, "config", lambda: {"daily_pick": True})
+    monkeypatch.setattr(tn, "send", lambda *a, **k: (_ for _ in ()).throw(AssertionError("sent")))
+    monkeypatch.setattr(tn.sys, "argv", ["telegram_notify.py", str(source)])
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    tn.main()
+    assert list(json.loads(path.read_text())["queue"]) == [tn.role_key(job())]
+
+
+def test_merge_keeps_both_queues_but_not_judged_jobs():
+    a = {"records": {}, "ids": [], "queue": {"x": {}, "y": {}}, "judged": {}}
+    b = {"records": {"z": {"last_sent": "2026"}}, "ids": [], "queue": {"w": {}, "z": {}}, "judged": {"y": "2026"}}
+    merged = merge_state.merge(a, b)
+    assert set(merged["queue"]) == {"x", "w"} and set(merged["judged"]) == {"y"}
+
+
+def test_old_queue_entries_expire():
+    old = job(queued_at=(NOW - timedelta(days=11)).isoformat())
+    assert dp.fresh_queue({"queue": {"k": old}}, NOW) == {}
+
+
+def test_hiring_globally_from_an_office_is_not_remote():
+    from final_filter import open_to_turkey
+    office = {"title": "Video Editor", "location": "London, England, United Kingdom", "description": "As we hire globally, benefits vary by location."}
+    assert not open_to_turkey(office)
+    assert open_to_turkey({**office, "description": "Fully remote role. We hire globally."})

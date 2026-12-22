@@ -752,6 +752,65 @@ def send(text, html=False, reply_markup=None, retries=2):
         return False
 
 
+def rejection(job):
+    """The hard rule a listing breaks, or None when it may be judged and sent."""
+    from final_filter import language_blocked, dead_link
+    if not target_location_allowed(job):
+        return "geography"
+    if not remote_plausible(job):
+        return "remote"
+    if international_remote_status(job).startswith("⛔"):
+        return "restricted"
+    if untrusted_source(job):
+        return "untrusted_source"
+    if domain_blocked(job):
+        return "domain"
+    if gig_marketplace_blocked(job):
+        return "gig_marketplace"
+    if off_mission_role(job):
+        return "off_mission_role"
+    if on_camera_gig_blocked(job):
+        return "on_camera_gig"
+    reason = precision_blocked(job)
+    if reason:
+        return reason
+    if language_blocked(job):
+        return "language"
+    if not job.get("verified_live") and dead_link(job):
+        return "dead_link"
+    return None
+
+
+def already_sent(job, state):
+    records = state.get("records", {})
+    return role_key(job) in records or identity(job) in state.get("ids", []) or recently_sent(job, records)
+
+
+def deliver(score, job, state):
+    """Send one card under a shared claim and record it. True once Telegram accepted it."""
+    from delivery_ledger import Ledger, receipt_key
+    key, fingerprint = role_key(job), material(job)
+    ledger = Ledger() if os.environ.get("GITHUB_ACTIONS") == "true" else None
+    receipt = receipt_key(key, fingerprint)
+    try:
+        claim = ledger.claim(receipt) if ledger else "claimed"
+    except Exception as exc:
+        print("::error::Shared delivery claim failed: " + type(exc).__name__)
+        return False
+    accepted = claim == "claimed" and send(
+        label(job, score, note=apply_assist.draft_note(job) if apply_assist else ""), html=True,
+        reply_markup=apply_tracker.keyboard(apply_tracker.job_id(key)) if apply_tracker else None)
+    if accepted and ledger:
+        try:
+            ledger.finish(receipt)
+        except Exception:
+            print("::error::Telegram accepted message but ledger finalization failed; do not resend automatically")
+    if accepted or claim == "sent":
+        state["ids"] = sorted(set(state.get("ids", [])) | {identity(job)})
+        state.setdefault("records", {})[key] = {"material": fingerprint, "last_sent": datetime.now(timezone.utc).isoformat()}
+    return accepted
+
+
 def main():
     if "--test" in sys.argv:
         sys.exit(0 if send("✅ JobFinder GitHub Edition Telegram bağlantısı çalışıyor.") else 1)
@@ -787,39 +846,27 @@ def main():
 
     candidates = []
     for job in new_jobs:
-        if not target_location_allowed(job):
-            counts["geography"] += 1
-        elif not remote_plausible(job):
-            counts["remote"] += 1
-        elif international_remote_status(job).startswith("⛔"):
-            counts["restricted"] += 1
-        else:
-            from final_filter import language_blocked, dead_link
-            if untrusted_source(job):
-                counts["untrusted_source"] += 1
-            elif domain_blocked(job):
-                counts["domain"] += 1
-            elif gig_marketplace_blocked(job):
-                counts["gig_marketplace"] += 1
-            elif off_mission_role(job):
-                counts["off_mission_role"] += 1
-            elif on_camera_gig_blocked(job):
-                counts["on_camera_gig"] += 1
-            elif precision_blocked(job):
-                reason = precision_blocked(job)
-                counts[reason] = counts.get(reason, 0) + 1
-            elif language_blocked(job):
-                counts["language"] += 1
-            elif not job.get("verified_live") and dead_link(job):
-                counts["dead_link"] += 1
+        reason = rejection(job)
+        if reason:
+            counts[reason] = counts.get(reason, 0) + 1
+        elif notify_cfg.get("daily_pick"):  # daily_pick.py judges and sends the best few
+            if already_sent(job, state) or role_key(job) in state.get("judged", {}):
+                counts["duplicate"] += 1
+                if identity(job) in sent_ids and role_key(job) not in records:  # /takip needs the name
+                    records[role_key(job)] = {"material": material(job), "last_sent": datetime.now(timezone.utc).isoformat()}
             else:
-                score = float(fit(job))
-                if job.get("ai_blocked"):
-                    counts["ai_not_open"] = counts.get("ai_not_open", 0) + 1
-                elif score < min_fit:
-                    counts["low_fit"] += 1
-                else:
-                    candidates.append((score, job))
+                counts["queued"] = counts.get("queued", 0) + 1
+                state.setdefault("queue", {}).setdefault(role_key(job), {
+                    **job, "description": str(job.get("description", ""))[:4000],
+                    "queued_at": datetime.now(timezone.utc).isoformat()})
+        else:
+            score = float(fit(job))
+            if job.get("ai_blocked"):
+                counts["ai_not_open"] = counts.get("ai_not_open", 0) + 1
+            elif score < min_fit:
+                counts["low_fit"] += 1
+            else:
+                candidates.append((score, job))
 
     # Fast-landing roles first (contract, worldwide, fresh), then fit.
     candidates.sort(key=lambda pair: (
