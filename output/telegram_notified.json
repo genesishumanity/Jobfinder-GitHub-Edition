@@ -377,6 +377,7 @@
     "fddee99d7065cde209746e73f0d22ac7d306d00f1b41f8b04bdd94461f7c6554",
     "fed6b6c52e62ef09e2fd9ca6e6ce065d66e36306bc2b75627465513e953a0bae",
     "fee4d090044b255931a082c15e41faadf4f9d5be4c969f499a203cff568d2916",
+    "ff9faca4aa4742ef53dd8a03d6a67adaa62dc3cfe29e38504f95a61bc0862f8c",
     "ffbbcc6d18944ea46619b9f4368a9e277b7ff77b75f1f2a793be390868c23247",
     "ffede4761f3de25fddfd0bed1eab76bd05ef3c0c620a9bcd8f35506b8eb4e39a",
     "fileneresearchinstitute|audiencecontentstrategydirectorfilenewitxorco||httpswwwlinkedincomjobsview4463919758",
@@ -1701,30 +1702,32 @@
     "homa|lead creative producer - puzzle|ats": {
       "material": "|remote|True",
       "last_sent": "2026-12-22T14:06:10.703448+00:00"
+    },
+    "superwipes|we’re hiring: video editor who uses ai agents and automation|anywhere": {
+      "material": "10–20 an hour|Remote in-state eligible|True",
+      "last_sent": "2026-12-22T14:33:18.838874+00:00"
     }
   },
   "last_run": {
-    "source_file": "linkedin_jobs.json",
+    "source_file": "google_jobs.json",
     "min_fit": 0.0,
-    "discovered": 8,
+    "discovered": 11,
     "duplicate": 1,
-    "geography": 5,
+    "geography": 3,
     "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
     "gig_marketplace": 0,
-    "untrusted_source": 0,
-    "off_mission_role": 1,
+    "untrusted_source": 6,
+    "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0,
-    "not_full_time": 1,
-    "country_restricted": 1
+    "ledger_errors": 0
   }
 }
