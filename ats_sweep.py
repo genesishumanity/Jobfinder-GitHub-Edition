@@ -29,14 +29,14 @@ BOARDS = {
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}",
 }
-WORKERS = {"greenhouse": 24, "lever": 8, "ashby": 12}
+WORKERS = {"greenhouse": 10, "lever": 8, "ashby": 12}
 WORKABLE = "https://jobs.workable.com/api/v1/jobs?"
-WORKABLE_TERMS = ("video editor", "video producer", "creative producer", "AI video", "AI producer")
+WORKABLE_TERMS = ("creative producer", "video editor", "AI video", "video producer", "AI producer")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; job-board-reader)", "Accept": "application/json"}
 DEAD_PATH = os.path.join("output", "ats_dead_boards.json")
 DEST = os.path.join("output", "ats_sweep_jobs.json")
 MAX_AGE_DAYS = 45
-BUDGET_SECONDS = 600  # a throttling board host must not hold up delivery
+BUDGET_SECONDS = 840  # a throttling board host must not hold up delivery
 
 
 NOT_MEDIA = re.compile(r"automotive|attendant|technician|inspector|mechanic", re.I)  # car dealers' "post production"
@@ -46,7 +46,7 @@ def is_role(title):
     return bool(ROLE_TERMS.search(title or "")) and not NOT_MEDIA.search(title)
 
 
-def get_json(url, timeout=20, tries=3):
+def get_json(url, timeout=20, tries=3, wait=2):
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as response:
@@ -57,7 +57,7 @@ def get_json(url, timeout=20, tries=3):
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt == tries - 1:
                 raise
-        time.sleep(2 * (attempt + 1))
+        time.sleep(wait * (attempt + 1))
 
 
 def plain(markup):
@@ -163,7 +163,8 @@ def workable():
             if token:
                 query["pageToken"] = token
             try:
-                data = get_json(WORKABLE + urllib.parse.urlencode(query))
+                time.sleep(8)  # the public search throttles bursts
+                data = get_json(WORKABLE + urllib.parse.urlencode(query), tries=4, wait=25)
             except Exception as exc:
                 print(f"  WARNING: workable '{term}': {type(exc).__name__} {getattr(exc, 'code', '')}")
                 break

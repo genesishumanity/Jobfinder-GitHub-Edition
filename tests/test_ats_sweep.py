@@ -91,3 +91,23 @@ def test_real_misses_from_the_first_sweep():
     english = "You've built things we've shipped and they've grown; I've seen what you've made and we've loved it, you've got taste, we've got work, you've fun."
     assert not f.turkish_local(job(description=english))
     assert not a.is_role("Lot Attendant - Post Production") and a.is_role("Post Production Producer")
+
+
+def test_state_merge_keeps_records_from_both_watchers(tmp_path):
+    import subprocess, sys
+    for name, key in (("o", None), ("a", "homa|x|ats"), ("b", "dragonfruit|y|turkiye")):
+        records = {key: {"last_sent": "2026-12-22T13:49:00+00:00"}} if key else {}
+        (tmp_path / name).write_text(json.dumps({"date": "", "ids": [name], "records": records}))
+    subprocess.run([sys.executable, "merge_state.py", *(str(tmp_path / n) for n in "oab")], check=True)
+    out = json.loads((tmp_path / "a").read_text())
+    assert set(out["records"]) == {"homa|x|ats", "dragonfruit|y|turkiye"} and out["ids"] == ["a", "b"]
+
+
+def test_same_role_already_sent_with_another_location_is_not_repeated():
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 22, tzinfo=timezone.utc)
+    records = {"ruby-labs|senior creative producer|poland, serbia": {"last_sent": "2026-12-04T10:00:00+00:00"}}
+    role = job(company="ruby-labs", title="Senior Creative Producer", key_location="ats")
+    assert t.recently_sent(role, records, now=now)
+    assert not t.recently_sent({**role, "title": "Creative Producer"}, records, now=now)
+    assert not t.recently_sent(role, {k: {"last_sent": "2026-09-01T10:00:00+00:00"} for k in records}, now=now)

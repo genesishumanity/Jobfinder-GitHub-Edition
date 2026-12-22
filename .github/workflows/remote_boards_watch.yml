@@ -66,5 +66,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update Remote OK/Remotive listings [$(date -u +'%Y-%m-%d %H:%MZ')]"
+          git config merge.tgstate.driver "python3 merge_state.py %O %A %B"
           git pull --rebase -X ours origin "${GITHUB_REF_NAME}"
           git push origin HEAD:"${GITHUB_REF_NAME}"

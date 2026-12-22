@@ -92,5 +92,6 @@ jobs:
           if [ -d output/query_metrics ]; then git add -f output/query_metrics; fi
           git add -f output/indeed_jobs.json output/indeed_jobs.md output/indeed_jobs.html output/workflow_runs.jsonl output/all_jobs.json output/notified.json output/telegram_notified.json
           git diff --cached --quiet || git commit -m "chore: update indeed listings [$(date -u '+%Y-%m-%d %H:%MZ')]"
+          git config merge.tgstate.driver "python3 merge_state.py %O %A %B"
           git pull --rebase -X ours origin main
           git push
