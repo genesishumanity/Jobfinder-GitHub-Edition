@@ -49,7 +49,7 @@ US_TITLE = re.compile(r"\bremote[\s,/-]*\(?\s*(?:us|usa|u\.s\.|united states)\b|
 _CLOSED = r"(?!\s+(?:in|within|across)\s+(?:the\s+)?(?:us\b|usa|u\.s|united|uk\b|eu\b|europe|canada|india|latin|latam|north america|australia|philippines))"
 OPEN_TEXT = re.compile(
     r"\banywhere in the world\b|\b(?:work|working|remote|remotely|live|based|be) from (?:literally )?anywhere\b" + _CLOSED + r"|"
-    r"\b(?:remote|location)\W{1,4}(?:fully remote\W{1,4}|remote\W{1,4})?(?:worldwide|global|anywhere)\b" + _CLOSED + r"|"
+    r"\b(?:remote|location)\W{1,4}(?:fully remote\W{1,4}|remote\W{1,4})?(?:worldwide|global(?!\s+(?:team|company|workforce|organi[sz]ation|business|brand))|anywhere)\b" + _CLOSED + r"|"
     r"\bremote (?:worldwide|globally)\b|\b(?:candidates|applicants|applications|hire|hiring|talent)\b[^.\n]{0,40}\b(?:worldwide|globally|any country|around the world|all over the world)\b|"
     r"\bregardless of (?:your )?location\b|\bfrom any country\b",
     re.I,
@@ -69,6 +69,19 @@ _REGIONS = {
     "latam": "argentina|bolivia|brazil|chile|colombia|costa rica|ecuador|el salvador|guatemala|honduras|mexico|panama|paraguay|peru|uruguay|venezuela",
 }
 _REGION_RE = {name: re.compile(rf"\b(?:{words})\b", re.I) for name, words in _REGIONS.items()}
+
+
+# Office or hybrid work described in prose, often next to a "work from anywhere"
+# perk that only covers a few weeks a year (Surfshark, 2026-12-22).
+HYBRID_TEXT = re.compile(
+    r"\bremote days? (?:per|a|each) week\b|\bdays? (?:per|a|each|/) ?week (?:in|at|from) (?:the|our) (?:\w+ )?office\b|"
+    r"\b(?:in|at|from) (?:the|our) (?:\w+ )?office (?:\w+ ){0,3}days?\b|\bhybrid (?:work|role|position|model|schedule|setup)\w*\b",
+    re.I,
+)
+
+
+def countries_in(text):
+    return {m.lower() for rx in _REGION_RE.values() for m in rx.findall(str(text or ""))}
 
 
 def multi_country(location):

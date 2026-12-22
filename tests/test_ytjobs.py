@@ -64,3 +64,18 @@ def test_person_must_live_elsewhere_blocks_despite_open_wording():
 def test_remote_boards_list_is_force_added():
     # output/ is git-ignored: without -f the known-roles list is lost every run.
     assert "git add -f output/remote_boards_jobs.json" in open(".github/workflows/remote_boards_watch.yml").read()
+
+
+def test_send_retries_only_when_telegram_was_never_reached(monkeypatch):
+    import urllib.error
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "x")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    monkeypatch.setattr(t.time, "sleep", lambda s: None)
+    for error, expected in ((urllib.error.URLError(ConnectionRefusedError()), 3), (urllib.error.URLError(ConnectionResetError()), 1), (TimeoutError(), 1)):
+        calls = []
+
+        def fail(*a, **k):
+            calls.append(1)
+            raise error
+        monkeypatch.setattr(t.urllib.request, "urlopen", fail)
+        assert t.send("hi") is False and len(calls) == expected

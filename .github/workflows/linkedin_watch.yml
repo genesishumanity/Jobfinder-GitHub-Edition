@@ -36,7 +36,7 @@ jobs:
   scrape:
     name: LinkedIn scrape
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     permissions:
       contents: write
@@ -99,7 +99,8 @@ jobs:
           git config user.name  "${{ github.actor }}"
           git config user.email "${{ github.actor }}@users.noreply.github.com"
           if [ -d output/query_metrics ]; then git add -f output/query_metrics; fi
-          git add -f output/linkedin_jobs.json output/linkedin_jobs.md output/linkedin_jobs.html output/workflow_runs.jsonl output/all_jobs.json output/notified.json output/telegram_notified.json
+          [ -f output/linkedin_rejected.json ] || echo "[]" > output/linkedin_rejected.json
+          git add -f output/linkedin_rejected.json output/linkedin_jobs.json output/linkedin_jobs.md output/linkedin_jobs.html output/workflow_runs.jsonl output/all_jobs.json output/notified.json output/telegram_notified.json
           git diff --cached --quiet || git commit -m "chore: update linkedin listings [$(date -u '+%Y-%m-%d %H:%MZ')]"
           git config merge.tgstate.driver "python3 merge_state.py %O %A %B"
           git pull --rebase -X ours origin main
