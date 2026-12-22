@@ -631,7 +631,6 @@ def brief_lines(job):
         f"🎯 Öncelik: {b['priority']}",
         "✓ Uyum: " + (", ".join(b["fits"]) or "ilan metni kısa, doğrula"),
         "△ Eksik/risk: " + (", ".join(b["gaps"]) or "belirgin değil"),
-        f"📁 Göster: {b['angle']}",
         f"✉️ Kime: {b['owner']} · Açı: 15 dk tek sayfa fikir + {b['angle'].split(' (')[0]}",
     ])
 
@@ -705,10 +704,13 @@ def label(job, score=None, update=False, note=""):
     address = apply_assist.email_apply(job) if apply_assist else ""
     if address:
         details.append(f"✉️ E-posta ile başvuru: {address}")
-    if note:
-        details.append("📝 Başvuru notu taslağı:\n" + note)
     detail_text = "\n".join(d for d in details if d)[:2500]
     lines.append(f"<blockquote expandable>{esc(detail_text)}</blockquote>")
+    if note:
+        import application_note
+        name, link, _ = application_note.portfolio_pick(job)
+        lines.append(f'📁 Göster: <a href="{esc(link)}">{esc(name)}</a>')
+        lines.append(f"✍️ Başvuru mesajın (okumadan gönderme, dokununca kopyalanır):\n<pre>{esc(note[:1200])}</pre>")
     return "\n".join(lines)
 
 
@@ -792,7 +794,7 @@ def already_sent(job, state):
     return role_key(job) in records or identity(job) in state.get("ids", []) or recently_sent(job, records)
 
 
-def deliver(score, job, state):
+def deliver(score, job, state, write_note=None):
     """Send one card under a shared claim and record it. True once Telegram accepted it."""
     from delivery_ledger import Ledger, receipt_key
     key, fingerprint = role_key(job), material(job)
@@ -804,7 +806,7 @@ def deliver(score, job, state):
         print("::error::Shared delivery claim failed: " + type(exc).__name__)
         return False
     accepted = claim == "claimed" and send(
-        label(job, score, note=apply_assist.draft_note(job) if apply_assist else ""), html=True,
+        label(job, score, note=write_note(job) if write_note else ""), html=True,
         reply_markup=apply_tracker.keyboard(apply_tracker.job_id(key)) if apply_tracker else None)
     if accepted and ledger:
         try:

@@ -56,22 +56,29 @@ SCHEMA["required"] = list(SCHEMA["properties"])
 MIN_ROLE, MIN_SKILL = 7, 6
 
 
-def judge(job, profile):
-    """The model's verdict as a dict, or None when it could not answer."""
-    prompt = PROMPT.format(
-        profile=profile.strip()[:3000], goal=GOAL, title=job.get("title", ""), company=job.get("company", ""),
-        location=str(job.get("location", ""))[:200], job_type=job.get("job_type") or "not stated",
-        text=re.sub(r"\s+", " ", str(job.get("description") or ""))[:3500])
-    body = {"model": MODEL, "stream": False, "think": False, "format": SCHEMA, "keep_alive": "30m",
-            "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 260},
+def ask(prompt, schema, temperature=0, tokens=260):
+    """The model's JSON answer, or None when it could not answer."""
+    body = {"model": MODEL, "stream": False, "think": False, "format": schema, "keep_alive": "30m",
+            "options": {"temperature": temperature, "num_ctx": 4096, "num_predict": tokens},
             "messages": [{"role": "user", "content": prompt}]}
     request = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-            verdict = json.loads(json.load(response)["message"]["content"])
-        return {**verdict, "role_match": int(verdict["role_match"]), "skill_match": int(verdict["skill_match"])}
+            return json.loads(json.load(response)["message"]["content"])
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        print(f"  WARNING: no verdict ({type(exc).__name__})")
+        print(f"  WARNING: no answer ({type(exc).__name__})")
+        return None
+
+
+def judge(job, profile):
+    """The model's verdict as a dict, or None when it could not answer."""
+    verdict = ask(PROMPT.format(
+        profile=profile.strip()[:3000], goal=GOAL, title=job.get("title", ""), company=job.get("company", ""),
+        location=str(job.get("location", ""))[:200], job_type=job.get("job_type") or "not stated",
+        text=re.sub(r"\s+", " ", str(job.get("description") or ""))[:3500]), SCHEMA)
+    try:
+        return {**verdict, "role_match": int(verdict["role_match"]), "skill_match": int(verdict["skill_match"])}
+    except (KeyError, TypeError, ValueError):
         return None
 
 
