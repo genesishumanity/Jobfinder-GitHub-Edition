@@ -306,6 +306,11 @@ def yt_job(row, detail):
     }
 
 
+def use_ytjobs():
+    from telegram_notify import CONFIG_PATH, load_json
+    return bool(load_json(CONFIG_PATH, {}).get("ytjobs"))
+
+
 def fetch_ytjobs(previous):
     """YouTube channels hiring their own editors/producers. Returns the still-open
     known roles plus at most YT_MAX_NEW unseen ones."""
@@ -362,7 +367,8 @@ def main():
             previous = json.load(handle)
     except (OSError, json.JSONDecodeError):
         pass
-    yt_jobs = fetch_ytjobs([j for j in previous.get("jobs", []) if isinstance(j, dict)])
+    # Personal YouTube channels: off unless config.json asks for them.
+    yt_jobs = fetch_ytjobs([j for j in previous.get("jobs", []) if isinstance(j, dict)]) if use_ytjobs() else []
     jobs_by_url = {}
     for job in remoteok_jobs + remotive_jobs + wwr_jobs + himalayas_jobs + jobicy_jobs + yt_jobs:
         if job["url"]:

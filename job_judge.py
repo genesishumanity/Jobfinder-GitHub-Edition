@@ -1,0 +1,86 @@
+"""Judge one job against the candidate with a free open model running on the workflow's own machine.
+
+The model (Qwen, served by Ollama on localhost) needs no key and has no quota, and the
+candidate profile never leaves the runner. It decides what kind of employer and work a job
+is; whether the job is open to Türkiye stays with the rules in telegram_notify.py, because
+small models answer that question too kindly.
+"""
+import json
+import os
+import re
+import urllib.request
+
+MODEL = os.environ.get("JUDGE_MODEL", "qwen3.5:4b")
+URL = os.environ.get("JUDGE_URL", "http://127.0.0.1:11434") + "/api/chat"
+TIMEOUT_SECONDS = 240
+
+GOAL = """Wants ONE full-time, fully remote job with a company outside Turkey, working from Istanbul, starting soon.
+Best: advertising agencies and brands that make ads. Roles: video editor, creative producer, creative lead, AI creative, AI producer, AI video editor.
+Not: videographer, freelance or part-time gigs, personal YouTube channels or influencers, AI-training or data-labelling gigs, game producer, pure designer, engineer, Turkish employers."""
+
+PROMPT = """You decide whether ONE job is worth sending to ONE candidate. Be strict: most jobs are not.
+
+CANDIDATE
+{profile}
+{goal}
+
+JOB
+Title: {title}
+Company: {company}
+Location field: {location}
+Type: {job_type}
+Text: {text}
+
+Answer in JSON, in this order:
+- "employer": one of "agency" (makes ads/content for clients), "brand" (sells its own product or service), "creator" (a YouTube channel, influencer or person), "gig_platform" (AI training, data labelling, freelancer marketplace), "other"
+- "daily_work": max 12 words, English
+- "can_work_from_turkey": "yes" if the text or location field says worldwide/anywhere/EMEA/Turkey; "no" if it is limited to other countries, needs an office, or needs a work permit; else "unclear"
+- "full_time": "yes", "no" or "unclear"
+- "role_match": 0-10, how close the daily work is to the candidate's wanted roles
+- "skill_match": 0-10, does the candidate meet the must-have requirements (years, tools, languages)
+- "reason": one short, simple Turkish sentence speaking to the candidate as "sen": what this company makes, and which concrete part of the job suits you. Name facts from the job text, no praise. Example: "Şirket kozmetik markalarına reklam videosu yapıyor, senden Premiere Pro ile günlük Meta reklamı kurgulaman isteniyor.\""""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "employer": {"type": "string", "enum": ["agency", "brand", "creator", "gig_platform", "other"]},
+        "daily_work": {"type": "string"},
+        "can_work_from_turkey": {"type": "string", "enum": ["yes", "no", "unclear"]},
+        "full_time": {"type": "string", "enum": ["yes", "no", "unclear"]},
+        "role_match": {"type": "integer"},
+        "skill_match": {"type": "integer"},
+        "reason": {"type": "string"},
+    },
+}
+SCHEMA["required"] = list(SCHEMA["properties"])
+MIN_ROLE, MIN_SKILL = 7, 6
+
+
+def judge(job, profile):
+    """The model's verdict as a dict, or None when it could not answer."""
+    prompt = PROMPT.format(
+        profile=profile.strip()[:3000], goal=GOAL, title=job.get("title", ""), company=job.get("company", ""),
+        location=str(job.get("location", ""))[:200], job_type=job.get("job_type") or "not stated",
+        text=re.sub(r"\s+", " ", str(job.get("description") or ""))[:3500])
+    body = {"model": MODEL, "stream": False, "think": False, "format": SCHEMA, "keep_alive": "30m",
+            "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 260},
+            "messages": [{"role": "user", "content": prompt}]}
+    request = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+            verdict = json.loads(json.load(response)["message"]["content"])
+        return {**verdict, "role_match": int(verdict["role_match"]), "skill_match": int(verdict["skill_match"])}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"  WARNING: no verdict ({type(exc).__name__})")
+        return None
+
+
+def suits(verdict):
+    return (verdict["employer"] not in ("creator", "gig_platform") and verdict["can_work_from_turkey"] != "no"
+            and verdict["full_time"] != "no" and verdict["role_match"] >= MIN_ROLE and verdict["skill_match"] >= MIN_SKILL)
+
+
+def points(verdict):
+    """0-100. Role fit weighs most, then whether the candidate would pass the requirements."""
+    bonus = 5 * (verdict["employer"] == "agency") + 5 * (verdict["full_time"] == "yes")
+    return min(100, verdict["role_match"] * 5 + verdict["skill_match"] * 4 + bonus)

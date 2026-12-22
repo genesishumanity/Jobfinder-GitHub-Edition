@@ -208,6 +208,8 @@
     "min_fit": 60,
     "telegram_min_fit": 0,
     "daily_cap": 30,
+    "daily_pick": true,
+    "daily_max": 5,
     "weekly_digest": {
       "enabled": false,
       "days": 7

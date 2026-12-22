@@ -13,7 +13,11 @@ def merge(a, b):
     for key, record in newer.get("records", {}).items():
         if str(record.get("last_sent", "")) >= str(records.get(key, {}).get("last_sent", "")):
             records[key] = record
-    return {**older, **newer, "ids": sorted(set(a.get("ids", [])) | set(b.get("ids", []))), "records": records}
+    judged = {**a.get("judged", {}), **b.get("judged", {})}
+    queue = {key: job for key, job in {**older.get("queue", {}), **newer.get("queue", {})}.items()
+             if key not in judged and key not in records}
+    extra = {name: value for name, value in (("judged", judged), ("queue", queue)) if name in a or name in b}
+    return {**older, **newer, **extra, "ids": sorted(set(a.get("ids", [])) | set(b.get("ids", []))), "records": records}
 
 
 if __name__ == "__main__":

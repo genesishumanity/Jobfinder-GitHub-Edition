@@ -23,7 +23,7 @@ def test_dead_old_or_reposted_is_not():
     assert not fb.wanted(row(last_seen_at="2026-11-20T00:00:00Z"), NOW)
     assert not fb.wanted(row(posted_at="2026-09-01T00:00:00Z"), NOW)
     assert not fb.wanted(row(closed_at="2026-12-21T00:00:00Z"), NOW)
-    assert not fb.wanted(row(source="jobgether"), NOW)
+    assert not fb.wanted(row(source="linkedin"), NOW)
 
 
 def test_place_must_include_turkey():
@@ -41,7 +41,7 @@ def test_europe_wide_is_labelled_and_needs_no_eu_permit():
 
 
 def test_wrong_roles_stay_out():
-    for title in ("Videographer", "Graphic Designer", "Part-Time Video Editor", "Creative Strategist"):
+    for title in ("Videographer", "Graphic Designer", "Part-Time Video Editor", "Creative Strategist", "Game Producer"):
         assert not fb.wanted(row(title=title), NOW)
 
 
