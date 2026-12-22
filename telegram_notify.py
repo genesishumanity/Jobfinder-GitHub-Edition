@@ -181,6 +181,8 @@ ALLOWED_SOURCE_DOMAINS = re.compile(
 
 
 def untrusted_source(job):
+    if job.get("key_location") == "ats":  # read from the employer's own board by ats_sweep.py
+        return False
     # "url" is the discovery listing (indeed.com, linkedin.com, ...);
     # "direct_url" is often the employer's own apply link on their own ATS
     # domain (found live 2026-09-17 — checking direct_url first wrongly
@@ -445,7 +447,8 @@ def not_full_time(job):
     kind = f"{job.get('job_type', '')} {job.get('work_arrangement', '')}"
     if GIG_TITLE.search(str(job.get("title", ""))) or GIG_TYPE.search(kind):
         return True
-    return bool(CONTRACT_TYPE.search(kind) or NOT_FULL_TIME_TEXT.search(description)) and not FULL_TIME.search(description)
+    return bool(CONTRACT_TYPE.search(kind) or NOT_FULL_TIME_TEXT.search(description)) and not (
+        FULL_TIME.search(description) or FULL_TIME.search(kind))
 
 
 def precision_blocked(job):
@@ -460,7 +463,9 @@ def precision_blocked(job):
         return "wrong_role"
     if WRONG_ROLE_TITLE.search(title) or (UGC_TITLE.search(title) and not UGC_SENIOR.search(title)):
         return "wrong_role"
-    from final_filter import TURKEY, open_to_turkey, turkish_local
+    from final_filter import non_latin, open_to_turkey, turkish_local
+    if non_latin(job):
+        return "language_required"
     if not_full_time(job):
         return "not_full_time"
     if US_ONLY.search(f"{title}\n{job.get('location', '')}\n{description}"):

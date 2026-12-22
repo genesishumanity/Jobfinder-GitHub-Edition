@@ -39,6 +39,13 @@ MAX_AGE_DAYS = 45
 BUDGET_SECONDS = 600  # a throttling board host must not hold up delivery
 
 
+NOT_MEDIA = re.compile(r"automotive|attendant|technician|inspector|mechanic", re.I)  # car dealers' "post production"
+
+
+def is_role(title):
+    return bool(ROLE_TERMS.search(title or "")) and not NOT_MEDIA.search(title)
+
+
 def get_json(url, timeout=20, tries=3):
     for attempt in range(tries):
         try:
@@ -88,14 +95,14 @@ def parse_board(ats, slug, data):
     out = []
     if ats == "greenhouse":
         for j in data.get("jobs", []):
-            if ROLE_TERMS.search(j.get("title", "")):
+            if is_role(j.get("title", "")):
                 detail = get_json(BOARDS[ats].format(slug) + f"/{j['id']}")
                 out.append(make("Greenhouse", j.get("company_name") or slug, j["title"],
                                 (j.get("location") or {}).get("name"), j.get("absolute_url"),
                                 j.get("first_published") or j.get("updated_at"), plain(detail.get("content"))))
     elif ats == "lever":
         for j in data if isinstance(data, list) else []:
-            if ROLE_TERMS.search(j.get("text", "")):
+            if is_role(j.get("text", "")):
                 cat = j.get("categories") or {}
                 places = cat.get("allLocations") or [cat.get("location")]
                 body = "\n".join([j.get("descriptionPlain") or ""]
@@ -105,7 +112,7 @@ def parse_board(ats, slug, data):
                                 j.get("createdAt"), body, _tag(j.get("workplaceType")), cat.get("commitment")))
     elif ats == "ashby":
         for j in data.get("jobs", []):
-            if j.get("isListed") is not False and ROLE_TERMS.search(j.get("title", "")):
+            if j.get("isListed") is not False and is_role(j.get("title", "")):
                 places = [j.get("location")] + [s.get("location") for s in j.get("secondaryLocations") or []]
                 remote = _tag(j.get("workplaceType"))
                 if remote is None and j.get("isRemote") is True:
@@ -161,7 +168,7 @@ def workable():
                 print(f"  WARNING: workable '{term}': {type(exc).__name__} {getattr(exc, 'code', '')}")
                 break
             for j in data.get("jobs", []):
-                if j.get("id") in seen or not ROLE_TERMS.search(j.get("title", "")):
+                if j.get("id") in seen or not is_role(j.get("title", "")):
                     continue
                 seen.add(j.get("id"))
                 body = "\n".join(plain(j.get(k)) for k in ("description", "requirementsSection", "benefitsSection"))

@@ -61,7 +61,7 @@ STRONG_REMOTE = re.compile(
     re.I,
 )
 TURKEY = re.compile(r"istanbul|i̇stanbul|türkiye|turkiye|turkey|ankara|antalya|izmir", re.I)
-TURKISH_TEXT = re.compile(r"\b(?:ve|için|ile|bir|olarak|deneyim\w*|arıyoruz|aranan|nitelikler|tercihen|çalışma|ekibimiz\w*|başvuru)\b", re.I)
+TURKISH_TEXT = re.compile(r"(?<!['’])\b(?:ve|için|ile|bir|olarak|deneyim\w*|arıyoruz|aranan|nitelikler|tercihen|çalışma|ekibimiz\w*|başvuru)\b", re.I)
 _REGIONS = {
     "europe": "albania|armenia|austria|belgium|bosnia|bulgaria|croatia|cyprus|czechia|czech republic|denmark|estonia|finland|france|georgia|germany|greece|hungary|ireland|italy|kosovo|latvia|lithuania|malta|moldova|montenegro|netherlands|north macedonia|norway|poland|portugal|romania|serbia|slovakia|slovenia|spain|sweden|switzerland|ukraine|united kingdom",
     "asia": "bangladesh|india|indonesia|japan|kazakhstan|malaysia|nepal|pakistan|philippines|singapore|sri lanka|thailand|vietnam",
@@ -90,6 +90,12 @@ def open_to_turkey(job):
     if OPEN_TEXT.search(f"{job.get('title', '')}\n{job.get('description', '')}"):
         return True
     return says_remote(job) and bool(TURKEY.search(location) or multi_country(location))
+
+
+def non_latin(job):
+    """Listing written in Cyrillic/Arabic etc.: expects a speaker without saying so."""
+    letters = [c for c in str(job.get("description", "")) if c.isalpha()]
+    return len(letters) > 100 and sum(ord(c) > 0x36F for c in letters) > 0.3 * len(letters)
 
 
 def turkish_local(job):

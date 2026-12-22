@@ -81,3 +81,13 @@ def test_parse_ashby_and_lever():
     lever = a.parse_board("lever", "acme", [{"text": "Creative Producer", "categories": {"location": "Berlin", "commitment": "Full-time"},
                                              "workplaceType": "hybrid", "hostedUrl": "https://jobs.lever.co/acme/1", "createdAt": 1765000000000}])
     assert lever[0]["is_remote"] is False and not t.remote_plausible(lever[0])
+
+
+def test_real_misses_from_the_first_sweep():
+    ruby = job(location="Ukraine, Albania, Turkey, Serbia", job_type="Full-Time", key_location="ats", url="https://ruby.example/jobs/1",
+               description="Applicants from any country are welcome. Flexible Independent Contractor Agreement.")
+    assert t.precision_blocked(ruby) is None and not t.untrusted_source(ruby)
+    assert t.precision_blocked(job(location="Remote", description="Шукаємо монтажера відео до нашої команди. " * 6)) == "language_required"
+    english = "You've built things we've shipped and they've grown; I've seen what you've made and we've loved it, you've got taste, we've got work, you've fun."
+    assert not f.turkish_local(job(description=english))
+    assert not a.is_role("Lot Attendant - Post Production") and a.is_role("Post Production Producer")
