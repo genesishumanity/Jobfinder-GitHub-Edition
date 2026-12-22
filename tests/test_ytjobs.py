@@ -1,0 +1,52 @@
+import remote_boards_bridge as r
+import telegram_notify as t
+
+
+def row(**kw):
+    return {"id": "1", "jobTitle": "Video Editor", "functionalArea": "1", "jobType": "3", "locationType": "Remote",
+            "location": None, "locationDetails": {"countryName": None}, "minSalary": 24000, "maxSalary": 36000,
+            "company": {"name": "Chan"}, **kw}
+
+
+DETAIL = {"createdAt": r.datetime.now(r.timezone.utc).strftime("%m/%d/%Y"), "htmlContent": "<p>Edit long-form videos.</p>"}
+
+
+def test_only_full_time_remote_open_country_paid_roles():
+    assert r.yt_candidate(row()) and r.yt_candidate(row(minSalary=None, maxSalary=None))
+    for bad in ({"jobType": "1"}, {"jobType": "5"}, {"locationType": "Hybrid"}, {"maxSalary": 8000},
+                {"locationDetails": {"countryName": "United States"}}, {"jobTitle": "Scriptwriter", "functionalArea": "8"},
+                {"functionalArea": "3"}):
+        assert not r.yt_candidate(row(**bad)), bad
+
+
+def test_card_passes_gates_and_text_restriction_blocks():
+    job = r.yt_job(row(), DETAIL)
+    assert t.precision_blocked(job) is None and t.target_location_allowed(job) and not t.untrusted_source(job)
+    assert t.international_remote_status(job).startswith("✅")
+    assert t.precision_blocked({**job, "description": "You must be based in the US."}) == "us_only"
+
+
+def test_backlog_is_metered_and_known_roles_are_not_new(monkeypatch):
+    rows = [row(id=str(i)) for i in range(1, 11)]
+    monkeypatch.setattr(r, "_fetch_json", lambda url: DETAIL if "?" not in url else {"data": rows, "meta": {"last_page": 1}})
+    first = r.fetch_ytjobs([])
+    assert len(first) == r.YT_MAX_NEW
+    assert len(r.fetch_ytjobs(first)) == 10
+    monkeypatch.setattr(r, "_fetch_json", lambda url: None)
+    assert r.fetch_ytjobs(first) == first
+
+
+def test_no_card_without_turkey_evidence():
+    base = {"title": "Video Editor", "company": "Acme", "is_remote": True, "description": "Remote role. Full-time."}
+    assert t.precision_blocked({**base, "location": "Anywhere"}) == "no_turkey_evidence"  # Google Jobs label
+    assert t.precision_blocked({**base, "location": "Romania, India, Ukraine, Philippines"}) == "country_restricted"
+    for place in ("Worldwide", "Anywhere in the World", "EMEA", "Türkiye"):
+        assert t.precision_blocked({**base, "location": place}) is None, place
+
+
+def test_ai_blocks_turkish_employer(monkeypatch):
+    import gemini_scorer
+    monkeypatch.setattr(gemini_scorer, "score_job", lambda j: j.update(ai_turkish_employer=True) or 90.0)
+    job = {"title": "Video Editor", "location": "Türkiye", "description": "Remote role"}
+    t.fit(job)
+    assert job["ai_blocked"]

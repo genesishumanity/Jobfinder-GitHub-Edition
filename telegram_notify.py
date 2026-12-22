@@ -153,6 +153,9 @@ def domain_blocked(job):
 # under their own brand on an otherwise-trusted domain like LinkedIn).
 GIG_MARKETPLACE_COMPANIES = {
     "jobgether", "hirelatam", "crossing hurdles",
+    # AI-training / data-labelling gig platforms, not jobs (2026-12-22)
+    "micro1", "mercor", "alignerr", "mindrift", "turing", "turing enterprise inc", "turing enterprises inc",
+    "rise data labs", "invisible technologies", "outlier", "outlier ai", "dataannotation",
 }
 # Junk site crackdown 2026-09-17: Can reported quality collapsed, most
 # deliveries from generic reposting/aggregator/subscription-harvest sites.
@@ -174,6 +177,7 @@ ALLOWED_SOURCE_DOMAINS = re.compile(
     r"(?:^|\.)weworkremotely\.com$|"
     r"(?:^|\.)himalayas\.app$|"
     r"(?:^|\.)jobicy\.com$|"
+    r"(?:^|\.)ytjobs\.co$|"
     r"(?:^|\.)ziprecruiter\.com$|"
     r"(?:^|\.)glassdoor\.com$",
     re.I,
@@ -223,7 +227,7 @@ ON_CAMERA_GIG = re.compile(
 
 def on_camera_gig_blocked(job):
     title = str(job.get("title", ""))
-    return bool(ON_CAMERA_GIG.search(title))
+    return bool(ON_CAMERA_GIG.search(title)) and not re.search(r"\beditor\b", title, re.I)
 
 
 # Title-level blockers for sources that skip the scraper's keywords.exclude
@@ -249,7 +253,9 @@ def off_mission_role(job):
     # the other four sources.
     from discovery_lanes import ROLE_TERMS
     title = str(job.get("title", ""))
-    return not bool(ROLE_TERMS.search(title)) or bool(OFF_MISSION_TITLE.search(title))
+    # YT Jobs titles ("YouTube Producer") were already vetted by yt_candidate().
+    known_role = job.get("ats") == "YT Jobs" or bool(ROLE_TERMS.search(title))
+    return not known_role or bool(OFF_MISSION_TITLE.search(title))
 
 
 def recently_sent(job, records, days=60, now=None):
@@ -324,6 +330,9 @@ def fit(job):
             if job.get("ai_open_from_turkey") is False and len(str(job.get("description", ""))) > 300 and not open_to_turkey(job):
                 job["ai_blocked"] = True
                 return 0.0
+            if job.get("ai_turkish_employer") is True:  # local payroll: not possible for Can
+                job["ai_blocked"] = True
+                return 0.0
             return gemini_score
     except Exception as exc:
         print(f"  WARNING: gemini_scorer unavailable, using keyword fit: {type(exc).__name__}: {exc}")
@@ -355,14 +364,14 @@ def international_remote_status(job):
     )
     if any(term in text for term in restricted):
         return "⛔ Ülke kısıtı var — Türkiye'den uygun görünmüyor"
-    from final_filter import TURKEY, multi_country, open_to_turkey, says_remote
+    from final_filter import OPEN_PLACE, TURKEY, open_to_turkey, says_remote
     location = str(job.get("location", ""))
     if TURKEY.search(location) and says_remote(job):
         return "✅ İlan Türkiye'den remote çalışmaya açık"
-    if any(term in text for term in worldwide) or open_to_turkey(job) and not multi_country(location):
+    if any(term in text for term in worldwide) or open_to_turkey(job) or OPEN_PLACE.search(location):
         return "✅ Uluslararası / contractor uygunluğu açık"
-    if multi_country(location):
-        return "🟡 Birçok ülkeden remote alıyor, Türkiye listede yok — başvururken sor"
+    if job.get("turkey_ok"):
+        return "✅ Uzaktan, işveren ülke şartı koymamış"
     return "⚪ Türkiye/uluslararası uygunluğu ilanda net değil"
 
 
@@ -477,7 +486,7 @@ def precision_blocked(job):
         return "wrong_role"
     if WRONG_ROLE_TITLE.search(title) or (UGC_TITLE.search(title) and not UGC_SENIOR.search(title)):
         return "wrong_role"
-    from final_filter import non_latin, open_to_turkey, turkish_local
+    from final_filter import non_latin, open_to_turkey, turkey_evidence, turkish_local
     if non_latin(job):
         return "language_required"
     if not_full_time(job):
@@ -494,7 +503,7 @@ def precision_blocked(job):
     leftover = re.sub(r"[^\w]+", " ", GENERIC_LOCATION.sub(" ", location)).strip()
     if leftover and not WORKABLE_PLACE.search(location):
         return "country_restricted"
-    return None
+    return None if turkey_evidence(job) else "no_turkey_evidence"
 
 
 # Signals that a role closes fast: contract/freelance hiring skips most of a
@@ -655,7 +664,7 @@ def label(job, score=None, update=False, note=""):
     if tags:
         meta.append(esc(" · ".join(tags)))
     lines = [head, "🌍 " + " · ".join(meta)]
-    if status[0] in "⛔🟡" or status.startswith("✅ İlan"):
+    if status[0] == "⛔" or status.startswith(("✅ İlan", "✅ Uzaktan")):
         lines.append(esc(status))
     if job.get("ai_reason"):
         flags = []
