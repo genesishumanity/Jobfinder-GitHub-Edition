@@ -491,7 +491,7 @@ def precision_blocked(job):
     description = str(job.get("description", ""))
     if REQUIRED_LANGUAGE.search(f"{title}\n{description}") or len(set(m.lower() for m in ITALIAN_TEXT.findall(description))) >= 3:
         return "language_required"
-    if CRAFT_TITLE.search(title) and not re.search(r"conceptual|creative technolog", title, re.I):
+    if CRAFT_TITLE.search(title) and not re.search(r"conceptual|creative technolog|creative design team lead", title, re.I):
         return "wrong_role"
     if WRONG_ROLE_TITLE.search(title) or (UGC_TITLE.search(title) and not UGC_SENIOR.search(title)):
         return "wrong_role"
@@ -810,7 +810,7 @@ def main():
                 counts[reason] = counts.get(reason, 0) + 1
             elif language_blocked(job):
                 counts["language"] += 1
-            elif dead_link(job):
+            elif not job.get("verified_live") and dead_link(job):
                 counts["dead_link"] += 1
             else:
                 score = float(fit(job))

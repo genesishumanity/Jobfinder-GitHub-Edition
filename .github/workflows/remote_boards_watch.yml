@@ -18,6 +18,7 @@ on:
     paths:
       - ".github/workflows/remote_boards_watch.yml"
       - "remote_boards_bridge.py"
+      - "freehire_bridge.py"
   schedule:
     - cron: "52 5,11,17 * * *"
 
@@ -31,7 +32,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -56,11 +57,27 @@ jobs:
           CANDIDATE_PROFILE: ${{ secrets.CANDIDATE_PROFILE }}
         run: python telegram_notify.py output/remote_boards_jobs.json
 
+      # Company career boards, read through freehire's public API.
+      - name: Fetch company-board roles open to Turkiye
+        run: python freehire_bridge.py /tmp/freehire_jobs.json
+
+      - name: Deliver company-board roles
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CANDIDATE_PROFILE: ${{ secrets.CANDIDATE_PROFILE }}
+        run: python telegram_notify.py /tmp/freehire_jobs.json
+
       - name: Persist results and delivery state
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f output/remote_boards_jobs.json output/all_jobs.json output/telegram_notified.json
+          if [ -f output/freehire_seen.json ]; then git add -f output/freehire_seen.json; fi
           if git diff --cached --quiet; then
             echo "No state changes"
             exit 0
