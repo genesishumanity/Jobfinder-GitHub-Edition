@@ -132,6 +132,7 @@
     "4eaeb89b1857809998401434ea15e7f167b822cc38a8611521f95c9cd3edfa7a",
     "4f63f409ee0c10784743be9e3209d9607918a78dd1bd753b96deba45c4adf40d",
     "505e1b0c51042b1db5b6271218022e182170c8e54ab00912d3843ba0f1850ee7",
+    "526b9c1243b5a36ef993c708cc72724181130f51c4741bfc254390eecd0b16d7",
     "54ffd439c8344e9f53510da32b5d53da39ed11b1e41f7fd673e43534360b438f",
     "55bddbf8147b66e719dd1ece4190dacd5487246ec8d8aff8acd94ea3d867038a",
     "55d7b77fbd51ccd6c8257925e4d3c86aeaf880f68e5a330e398277770054a0b1",
@@ -1684,14 +1685,18 @@
     "lunavia|ai drama video editor - $2.5k–$3k/mo base + % of ad spend + uncapped bonuses (full-time, remote)|anywhere": {
       "material": "50K a year|Remote in-state eligible|True",
       "last_sent": "2026-12-21T16:06:24.383675+00:00"
+    },
+    "dragonfruit|video editor|türkiye": {
+      "material": "||",
+      "last_sent": "2026-12-22T13:49:14.311692+00:00"
     }
   },
   "last_run": {
-    "source_file": "remote_boards_jobs.json",
+    "source_file": "linkedin_jobs.json",
     "min_fit": 0.0,
-    "discovered": 11,
-    "duplicate": 8,
-    "geography": 0,
+    "discovered": 8,
+    "duplicate": 0,
+    "geography": 5,
     "remote": 0,
     "restricted": 0,
     "language": 0,
@@ -1703,11 +1708,10 @@
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 0,
+    "delivered": 1,
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0,
-    "not_full_time": 1,
-    "us_only": 1
+    "country_restricted": 1
   }
 }
