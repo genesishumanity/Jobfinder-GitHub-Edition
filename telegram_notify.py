@@ -483,6 +483,10 @@ def not_full_time(job):
         FULL_TIME.search(description) or FULL_TIME.search(kind))
 
 
+# "Video Editor (LATAM)": the title limits who can apply, whatever the text says.
+REGION_TITLE = re.compile(r"\b(?:latam|latin america|south america|north america|apac|south asia)\b", re.I)
+
+
 def precision_blocked(job):
     """Return a reason string when a listing can't be a fit, else None."""
     title = str(job.get("title", ""))
@@ -506,6 +510,8 @@ def precision_blocked(job):
     if elsewhere and not TURKEY.search(description[elsewhere.start():elsewhere.end() + 150]):
         return "country_restricted"
     # "Video Editor (Philippines, Remote)": the title already says who can apply.
+    if REGION_TITLE.search(title) and not TURKEY.search(title) and not re.search(r"emea|europe|worldwide|global", title, re.I):
+        return "country_restricted"
     if (countries_in(title) or HYBRID_TEXT.search(description)) and not TURKEY.search(title):
         return "country_restricted"
     if turkish_local(job):
