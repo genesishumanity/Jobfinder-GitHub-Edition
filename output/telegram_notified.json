@@ -67,6 +67,7 @@
     "25fa1eebef54386590b0f78bc29582e5c7e619d215d3307afdaa460471c1f33f",
     "272ce8ec273633df48719e43f8991fda27eacabad18c82b70569ba726af5f31b",
     "282057ffe6259ee5267709015c2288d2670e0a6fc331768a2a8d7f4f42ac6185",
+    "283089cc887f35b79b36096734844ffa5b8441b75f82db4fd6cfa11d6301cb6b",
     "28648f59527adc4329ff16119561a837cb899ccf3be62543c3c73540bd7e2b9c",
     "28694672b0e36782e1bbe9df5858045bf4f3fd7426bdf0adb94aa090cd4fbdb5",
     "2888decb99e41645af5fdf7fcf2679ac40393c9e6eda104ca0408c0397d33ab3",
@@ -102,6 +103,7 @@
     "3b90886fb591b65c451fdda0b0f83efe1ea47e9fe8100b416e1c69fafad6c79e",
     "3bb4feafff7e0643e6df23b5cc34f752073d3027efa32833b60109ec80f72414",
     "3bbf2d0abbdfd161464a011a19fdae2c5df28eeaefc9c4a148f0368115036e0c",
+    "3bfde51f1493f3a2226ac774274bb127f555f1fa067210b15933462a5bd1f6fd",
     "3c67202c39195aa88f626535e7f299eb7e187eb0eb1adc43ac8402176daa0032",
     "3cc8843f43d2677812e48b10916668799c9e2939c6207754383d091f9f6595b6",
     "3d31ac8b74579ef04d3f147df86e28d7ee87f566db8cd50c8a713a78009bee24",
@@ -132,6 +134,7 @@
     "4a64a02340c74b7b2359933ef57895bd7da62282f623f746d29c5be4b0cf4898",
     "4ce5a1fe5ce048b28858577315993c36b8799da336e5649df0f9448d0997e462",
     "4d9c8119c010f62bdb94ae42d51fecd2ea28ffba98f92769b1f3fd549c9f2cb3",
+    "4dd7410b1cb1a211473e4c3e988284222b5c9cba067c38ca2074b45f158335b9",
     "4eaeb89b1857809998401434ea15e7f167b822cc38a8611521f95c9cd3edfa7a",
     "4f63f409ee0c10784743be9e3209d9607918a78dd1bd753b96deba45c4adf40d",
     "505e1b0c51042b1db5b6271218022e182170c8e54ab00912d3843ba0f1850ee7",
@@ -146,6 +149,7 @@
     "5b1ea7db19f22082755c2fd565bd7940f84a121ab252923a7cafda12576638b7",
     "5be21fc40f1d65204302ed044f579cd9758b0a7b7f96d256518de7cfe97b1d8f",
     "5bfcd797b32933554e4dc0ef5f4fd3674116264a12c18e763f27a7a7857cec92",
+    "5c42650355a0ea325e3549c270ee74a20a6d40197ee8d2cc25b63302d360644f",
     "5d0e9dfa238cce6a793b284287d1177b9f32d9701f6afd99cbbbcc5a7877ce0c",
     "5e3733e046d83ed5f8f226b35e1ff1382dfb44f0e02db9c415bc33fdc47c39ff",
     "5ecc6f62bb40d991cb243b129521770ba358ca9382a5767423dd274b6fd7ee34",
@@ -251,6 +255,7 @@
     "a3a577fd023324f92f312e7abfcd42964389918815a800873e21fb789ce3ae80",
     "a42aef43e7cd2415b7f0055eba5a547b13e7701f900766220b2a77fc1c0b683b",
     "a4475656b4186e5135c6d8b724c99ec2d4d1dcfe461c60a182e12ac9be5014d6",
+    "a475a7f1643f4a37f8751e819eb81e69b3233cd6012cae74f03306e638ec8c7f",
     "a5e59f92c6d2f47d218967b27b89e4be4956ac14ed4c9a16a1f05fb069218fc2",
     "a618e7a86fe4ac64ae1d90639338cfdab653baf0203bb0381497e93df2810dd7",
     "a6249cc6d440452d0f2d08f8b2d36e1a1b522695158f2612f49a9f8f4db5c151",
@@ -1706,28 +1711,50 @@
     "superwipes|we’re hiring: video editor who uses ai agents and automation|anywhere": {
       "material": "10–20 an hour|Remote in-state eligible|True",
       "last_sent": "2026-12-22T14:33:18.838874+00:00"
+    },
+    "yuno gummies|video editor- ai meta adds|remote": {
+      "material": "$50,000-100,000/yıl||True",
+      "last_sent": "2026-12-22T16:23:44.910209+00:00"
+    },
+    "tyrone vitelli|short form video editor (must be responsive)|remote": {
+      "material": "$12,000-48,000/yıl||True",
+      "last_sent": "2026-12-22T16:23:48.957494+00:00"
+    },
+    "yairbmotivation|short form video editor|remote": {
+      "material": "$12,000-36,000/yıl||True",
+      "last_sent": "2026-12-22T16:23:52.813071+00:00"
+    },
+    "sergeant curtis|youtube producer - sgt. curtis|remote": {
+      "material": "$60,000-120,000/yıl||True",
+      "last_sent": "2026-12-22T16:23:56.827123+00:00"
+    },
+    "solas media|youtube production manager (remote)|remote": {
+      "material": "$12,000-48,000/yıl||True",
+      "last_sent": "2026-12-22T16:24:00.877347+00:00"
     }
   },
   "last_run": {
-    "source_file": "google_jobs.json",
+    "source_file": "remote_boards_jobs.json",
     "min_fit": 0.0,
-    "discovered": 11,
-    "duplicate": 1,
-    "geography": 3,
+    "discovered": 18,
+    "duplicate": 5,
+    "geography": 0,
     "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
-    "gig_marketplace": 0,
-    "untrusted_source": 6,
-    "off_mission_role": 0,
+    "gig_marketplace": 3,
+    "untrusted_source": 0,
+    "off_mission_role": 1,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
-    "delivered": 1,
-    "failed": 0,
-    "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "delivered": 5,
+    "failed": 1,
+    "pending_reconciliation": 1,
+    "ledger_errors": 0,
+    "not_full_time": 1,
+    "country_restricted": 2
   }
 }
