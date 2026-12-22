@@ -200,7 +200,8 @@ def untrusted_source(job):
 def gig_marketplace_blocked(job):
     company = str(job.get("company", ""))
     company_norm = re.sub(r"[^a-z0-9& ]", "", company.lower()).strip()
-    return company_norm in GIG_MARKETPLACE_COMPANIES or company_norm.startswith("jobs for ")
+    return (company_norm in GIG_MARKETPLACE_COMPANIES or company_norm.startswith("jobs for ")
+            or bool(re.search(r"\b(?:upwork|fiverr) is a\b", str(job.get("description", "")), re.I)))
 
 
 # On-camera-talent / casting-call gigs get mislabeled as "UGC" jobs but are
@@ -465,6 +466,13 @@ US_ONLY = re.compile(
     r"\b(?:eligible|authori[sz]ed|authori[sz]ation|right)\s+to\s+work\s+in\s+" + _US + r"|\banywhere (?:in|within) " + _US, re.I)
 
 
+# "Fully remote position based in South Africa", "must be located in Canada".
+_OPEN_BASE = r"(?!(?:the\s+)?(?:T[uü]rk|Istanbul|İstanbul|EMEA|Middle East|MENA|Any))"
+PERSON_ELSEWHERE = re.compile(
+    r"\b(?:[Pp]osition|[Rr]ole|[Jj]ob)\s+(?:is\s+)?(?:based|located)\s+in\s+" + _OPEN_BASE + r"(?:the\s+)?[A-Z]\w+|"
+    r"\b(?:[Mm]ust|[Nn]eed to|[Rr]equired to|[Hh]as to|[Hh]ave to)\s+(?:currently\s+)?(?:be\s+)?(?:based|located|resid\w+|live|living)\s+in\s+" + _OPEN_BASE + r"(?:the\s+)?[A-Z]\w+")
+
+
 def not_full_time(job):
     description = str(job.get("description", ""))
     kind = f"{job.get('job_type', '')} {job.get('work_arrangement', '')}"
@@ -486,13 +494,16 @@ def precision_blocked(job):
         return "wrong_role"
     if WRONG_ROLE_TITLE.search(title) or (UGC_TITLE.search(title) and not UGC_SENIOR.search(title)):
         return "wrong_role"
-    from final_filter import non_latin, open_to_turkey, turkey_evidence, turkish_local
+    from final_filter import TURKEY, non_latin, open_to_turkey, turkey_evidence, turkish_local
     if non_latin(job):
         return "language_required"
     if not_full_time(job):
         return "not_full_time"
     if US_ONLY.search(f"{title}\n{job.get('location', '')}\n{description}"):
         return "us_only"
+    elsewhere = PERSON_ELSEWHERE.search(description)
+    if elsewhere and not TURKEY.search(description[elsewhere.start():elsewhere.end() + 150]):
+        return "country_restricted"
     if turkish_local(job):
         return "local_employment"
     if open_to_turkey(job):
