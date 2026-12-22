@@ -1720,6 +1720,26 @@
       "material": "10–20 an hour|Remote in-state eligible|True",
       "last_sent": "2026-12-22T14:33:18.838874+00:00"
     },
+    "yuno gummies|video editor- ai meta adds|remote": {
+      "material": "$50,000-100,000/yıl||True",
+      "last_sent": "2026-12-22T16:23:44.910209+00:00"
+    },
+    "tyrone vitelli|short form video editor (must be responsive)|remote": {
+      "material": "$12,000-48,000/yıl||True",
+      "last_sent": "2026-12-22T16:23:48.957494+00:00"
+    },
+    "yairbmotivation|short form video editor|remote": {
+      "material": "$12,000-36,000/yıl||True",
+      "last_sent": "2026-12-22T16:23:52.813071+00:00"
+    },
+    "sergeant curtis|youtube producer - sgt. curtis|remote": {
+      "material": "$60,000-120,000/yıl||True",
+      "last_sent": "2026-12-22T16:23:56.827123+00:00"
+    },
+    "solas media|youtube production manager (remote)|remote": {
+      "material": "$12,000-48,000/yıl||True",
+      "last_sent": "2026-12-22T16:24:00.877347+00:00"
+    },
     "mysource digital marketing|video editor|kalispell": {
       "material": "||",
       "last_sent": "2026-12-22T17:06:34.215368+00:00"
@@ -1751,50 +1771,28 @@
     "surfshark|performance video editor (heypolo)|vilnius, vilniaus, lithuania": {
       "material": "||",
       "last_sent": "2026-12-22T17:07:17.584733+00:00"
-    },
-    "yuno gummies|video editor- ai meta adds|remote": {
-      "material": "$50,000-100,000/yıl||True",
-      "last_sent": "2026-12-22T16:23:44.910209+00:00"
-    },
-    "tyrone vitelli|short form video editor (must be responsive)|remote": {
-      "material": "$12,000-48,000/yıl||True",
-      "last_sent": "2026-12-22T16:23:48.957494+00:00"
-    },
-    "yairbmotivation|short form video editor|remote": {
-      "material": "$12,000-36,000/yıl||True",
-      "last_sent": "2026-12-22T16:23:52.813071+00:00"
-    },
-    "sergeant curtis|youtube producer - sgt. curtis|remote": {
-      "material": "$60,000-120,000/yıl||True",
-      "last_sent": "2026-12-22T16:23:56.827123+00:00"
-    },
-    "solas media|youtube production manager (remote)|remote": {
-      "material": "$12,000-48,000/yıl||True",
-      "last_sent": "2026-12-22T16:24:00.877347+00:00"
     }
   },
   "last_run": {
-    "source_file": "remote_boards_jobs.json",
+    "source_file": "linkedin_jobs.json",
     "min_fit": 0.0,
-    "discovered": 18,
-    "duplicate": 10,
+    "discovered": 0,
+    "duplicate": 0,
     "geography": 0,
     "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
-    "gig_marketplace": 3,
+    "gig_marketplace": 0,
     "untrusted_source": 0,
-    "off_mission_role": 1,
+    "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
     "low_fit": 0,
     "capped": 0,
     "delivered": 0,
     "failed": 0,
-    "pending_reconciliation": 1,
-    "ledger_errors": 0,
-    "not_full_time": 1,
-    "country_restricted": 2
+    "pending_reconciliation": 0,
+    "ledger_errors": 0
   }
 }
