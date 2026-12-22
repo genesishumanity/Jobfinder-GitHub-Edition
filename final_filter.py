@@ -274,6 +274,7 @@ DEAD_LISTING_TEXT = re.compile(
     r"job no longer available|"
     r"no longer accepting applications|"
     r"this position has been filled|"
+    r"this job is closed|"
     r"diese stellenanzeige ist nicht mehr verfügbar|"
     r"diese position (?:ist|wurde) (?:bereits )?besetzt",
     re.I,

@@ -34,7 +34,7 @@ REMOTE_OK_API = "https://remoteok.com/api"
 REMOTIVE_API = "https://remotive.com/api/remote-jobs"
 WWR_RSS = "https://weworkremotely.com/remote-jobs.rss"
 HIMALAYAS_SEARCH = "https://himalayas.app/jobs/api/search?country=TR&q="
-HIMALAYAS_TERMS = ("video editor", "video producer", "creative producer", "AI video", "AI producer", "short form video", "filmmaker", "youtube editor", "video content")
+HIMALAYAS_TERMS = ("video editor", "video producer", "creative producer", "AI video", "AI producer", "short form video", "filmmaker", "youtube editor", "video content", "creative lead", "AI creative")
 JOBICY_API = "https://jobicy.com/api/v2/remote-jobs?count=100&tag="
 JOBICY_TAGS = ("video", "video editor", "creative", "ai")
 USER_AGENT = "JobFinderBot/1.0 (+https://github.com/genesishumanity/Jobfinder-GitHub-Edition)"
