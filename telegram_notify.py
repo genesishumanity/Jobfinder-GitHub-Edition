@@ -168,6 +168,7 @@ ALLOWED_SOURCE_DOMAINS = re.compile(
     r"(?:^|\.)lever\.co$|"
     r"(?:^|\.)ashbyhq\.com$|"
     r"(?:^|\.)myworkdayjobs\.com$|"
+    r"(?:^|\.)workable\.com$|"
     r"(?:^|\.)remoteok\.com$|"
     r"(?:^|\.)remotive\.com$|"
     r"(?:^|\.)weworkremotely\.com$|"
@@ -277,7 +278,7 @@ def normalize_key(key):
 
 
 def role_key(job):
-    return normalize_key("|".join(re.sub(r"\s+", " ", str(job.get(k, "")).strip().casefold()) for k in ("company", "title", "location")))
+    return normalize_key("|".join(re.sub(r"\s+", " ", str(job.get(k, "")).strip().casefold()) for k in ("company", "title")) + "|" + re.sub(r"\s+", " ", str(job.get("key_location") or job.get("location", "")).strip().casefold()))
 
 
 def material(job):
@@ -303,7 +304,9 @@ def fit(job):
         if gemini_score is not None:
             # Gemini read the full description and found a clear country/office
             # restriction: not workable from Türkiye, whatever the keyword score says.
-            if job.get("ai_open_from_turkey") is False and len(str(job.get("description", ""))) > 300:
+            from final_filter import open_to_turkey
+            if job.get("ai_open_from_turkey") is False and len(str(job.get("description", ""))) > 300 and not open_to_turkey(job):
+                job["ai_blocked"] = True
                 return 0.0
             return gemini_score
     except Exception as exc:
@@ -336,8 +339,14 @@ def international_remote_status(job):
     )
     if any(term in text for term in restricted):
         return "⛔ Ülke kısıtı var — Türkiye'den uygun görünmüyor"
-    if any(term in text for term in worldwide):
+    from final_filter import TURKEY, multi_country, open_to_turkey, says_remote
+    location = str(job.get("location", ""))
+    if TURKEY.search(location) and says_remote(job):
+        return "✅ İlan Türkiye'den remote çalışmaya açık"
+    if any(term in text for term in worldwide) or open_to_turkey(job) and not multi_country(location):
         return "✅ Uluslararası / contractor uygunluğu açık"
+    if multi_country(location):
+        return "🟡 Birçok ülkeden remote alıyor, Türkiye listede yok — başvururken sor"
     return "⚪ Türkiye/uluslararası uygunluğu ilanda net değil"
 
 
@@ -378,7 +387,7 @@ WORKABLE_PLACE = re.compile(
     r"istanbul|i̇stanbul|türkiye|turkiye|turkey",
     re.I,
 )
-GENERIC_LOCATION = re.compile(r"\b(?:remote|hybrid|work from home|wfh|flexible|multiple locations)\b", re.I)
+GENERIC_LOCATION = re.compile(r"\b(?:remote|telecommute|hybrid|work from home|wfh|flexible|multiple locations)\b", re.I)
 
 
 # Required relocation anywhere but Istanbul, and required languages the
@@ -407,27 +416,36 @@ ITALIAN_TEXT = re.compile(
 )
 
 
-# Can wants full-time employment, not gigs: contract/freelance/part-time and
-# pay-per-piece listings are blocked (title/job_type first, then explicit
-# role-type phrases in the description; incidental "contract" prose is fine).
-NOT_FULL_TIME_FIELD = re.compile(
-    r"\b(?:contract(?:or)?|freelanc\w*|part[- ]time|temporary|temp|per[- ]diem|internship|intern|"
-    r"project[- ]based|gig|commission[- ]only|1099)\b", re.I)
+# Can wants full-time work, not gigs. A foreign employer hiring in Türkiye usually
+# labels a full-time job "contract" (it is the only legal route without a local
+# entity), so the label alone doesn't block when the text says full-time.
+GIG_TITLE = re.compile(
+    r"\b(?:freelanc\w*|part[- ]time|temporary|temp|per[- ]diem|internship|intern|project[- ]based|gig|commission[- ]only|1099|contract(?:or)?)\b", re.I)
+GIG_TYPE = re.compile(r"\b(?:part[- ]?time|temporary|intern\w*|per[- ]diem)\b", re.I)
+CONTRACT_TYPE = re.compile(r"\b(?:contract\w*|freelanc\w*)\b", re.I)
 NOT_FULL_TIME_TEXT = re.compile(
     r"\b(?:this|the)\s+(?:is\s+(?:a|an)\s+|role\s+is\s+(?:a|an)\s+)?(?:freelance|contract|part[- ]time|temporary|project[- ]based)\s+"
     r"(?:role|position|opportunity|job|basis|engagement|gig)\b|"
     r"\b(?:independent|1099)\s+contractor\b|\bon a (?:freelance|contract|part[- ]time|project) basis\b|"
-    r"\bpaid per (?:video|project|edit|piece)\b|\bper[- ]video (?:rate|pay)\b|\bhours? (?:per|a|/)\s*week\b.{0,20}\b(?:part|flexible)\b|"
-    r"\b(?:up to )?\$?\d+\s*(?:/|per)\s*(?:hr|hour)\b", re.I)
+    r"\bpaid per (?:video|project|edit|piece)\b|\bper[- ]video (?:rate|pay)\b|"
+    r"\$\s?\d+(?:\.\d+)?\s*(?:/|per|an)\s*(?:hr|hour)\b", re.I)
+FULL_TIME = re.compile(
+    r"(?<!not )(?<!not a )(?<!part-time or )(?<!become )(?<!into )(?<!to )\bfull[- ]?time\b(?! (?:opportunit|potential|conversion))|\b40\+? ?(?:hours|hrs)\b", re.I)
+# "US-based company" or "US clients" is normal for employers that hire abroad;
+# only wording about the PERSON's location or work permit counts.
+_US = r"(?:the\s+)?(?:us|usa|u\.s\.(?:a\.)?|united states)(?![\w-])"
 US_ONLY = re.compile(
-    r"\bremote\W{0,3}(?:in\s+)?(?:the\s+)?(?:us|usa|u\.s\.a?\.?|united states)\b|"
-    r"\b(?:us|usa|u\.s\.a?\.?)[- ](?:based|only|remote|citizens?|residents?)\b|"
-    r"\b(?:must|need to|required to)\s+(?:be\s+)?(?:located|based|reside|live|residing|living)\s+in\s+(?:the\s+)?(?:us|usa|u\.s\.|united states)\b|"
-    r"\b(?:located|based|residing|living)\s+(?:in|within)\s+(?:the\s+)?(?:us|usa|united states)\b|"
-    r"\bwithin the (?:us|usa|united states)\b|"
-    r"\b(?:eligible|authori[sz]ed|legally authori[sz]ed)\s+to\s+work\s+in\s+the\s+(?:us|usa|u\.s\.|united states)\b|"
-    r"\bus time ?zones?\b|\b(?:EST|PST|CST|MST)\s*(?:/|-|or|and)\s*(?:EST|PST|CST|MST)\b", re.I)
-US_OK = re.compile(r"\b(?:outside|excluding|non)[- ](?:of )?the (?:us|usa|united states)\b|\bglobal(?:ly)?\b.{0,40}\bremote\b|\bworldwide\b", re.I)
+    r"\bremote\W{0,3}(?:in\s+|within\s+)?" + _US + r"|\b(?:us|usa|u\.s\.)[- ](?:only|remote|citizens?|residents?)\b|"
+    r"\b(?:must|need to|required to|candidates?|applicants?|you(?:'re| are)?)\b[^.\n]{0,40}\b(?:located|based|reside|live|residing|living)\s+(?:in|within)\s+" + _US + r"|"
+    r"\b(?:eligible|authori[sz]ed|authori[sz]ation|right)\s+to\s+work\s+in\s+" + _US + r"|\banywhere (?:in|within) " + _US, re.I)
+
+
+def not_full_time(job):
+    description = str(job.get("description", ""))
+    kind = f"{job.get('job_type', '')} {job.get('work_arrangement', '')}"
+    if GIG_TITLE.search(str(job.get("title", ""))) or GIG_TYPE.search(kind):
+        return True
+    return bool(CONTRACT_TYPE.search(kind) or NOT_FULL_TIME_TEXT.search(description)) and not FULL_TIME.search(description)
 
 
 def precision_blocked(job):
@@ -436,20 +454,23 @@ def precision_blocked(job):
     if RELOCATION_TITLE.search(title):
         return "country_restricted"
     description = str(job.get("description", ""))
-    if REQUIRED_LANGUAGE.search(description) or len(set(m.lower() for m in ITALIAN_TEXT.findall(description))) >= 3:
+    if REQUIRED_LANGUAGE.search(f"{title}\n{description}") or len(set(m.lower() for m in ITALIAN_TEXT.findall(description))) >= 3:
         return "language_required"
     if CRAFT_TITLE.search(title) and not re.search(r"conceptual|creative technolog", title, re.I):
         return "wrong_role"
     if WRONG_ROLE_TITLE.search(title) or (UGC_TITLE.search(title) and not UGC_SENIOR.search(title)):
         return "wrong_role"
-    if US_EMPLOYMENT.search(str(job.get("description", ""))):
-        return "us_employment"
-    fields = " ".join(str(job.get(k, "")) for k in ("title", "job_type", "work_arrangement"))
-    if NOT_FULL_TIME_FIELD.search(fields) or NOT_FULL_TIME_TEXT.search(description[:3000]):
+    from final_filter import TURKEY, open_to_turkey, turkish_local
+    if not_full_time(job):
         return "not_full_time"
-    us_text = " ".join((title, str(job.get("location", "")), description[:3000]))
-    if US_ONLY.search(us_text) and not US_OK.search(us_text):
+    if US_ONLY.search(f"{title}\n{job.get('location', '')}\n{description}"):
         return "us_only"
+    if turkish_local(job):
+        return "local_employment"
+    if open_to_turkey(job):
+        return None
+    if US_EMPLOYMENT.search(description):
+        return "us_employment"
     location = str(job.get("location", ""))
     leftover = re.sub(r"[^\w]+", " ", GENERIC_LOCATION.sub(" ", location)).strip()
     if leftover and not WORKABLE_PLACE.search(location):
@@ -486,7 +507,7 @@ def landing_signals(job, today=None):
     tags = []
     text = " ".join(str(job.get(k, "")) for k in ("title", "job_type", "work_arrangement", "description"))
     if CONTRACT_TERMS.search(text):
-        tags.append("Kontrat/freelance")
+        tags.append("Kontrat (tam zamanlı)" if FULL_TIME.search(text) else "Kontrat")
     if international_remote_status(job).startswith("✅"):
         tags.append("Worldwide")
     posted = _posted_date(job)
@@ -615,7 +636,7 @@ def label(job, score=None, update=False, note=""):
     if tags:
         meta.append(esc(" · ".join(tags)))
     lines = [head, "🌍 " + " · ".join(meta)]
-    if status.startswith("⛔"):
+    if status[0] in "⛔🟡" or status.startswith("✅ İlan"):
         lines.append(esc(status))
     if job.get("ai_reason"):
         flags = []
@@ -741,7 +762,9 @@ def main():
                 counts["dead_link"] += 1
             else:
                 score = float(fit(job))
-                if score < min_fit:
+                if job.get("ai_blocked"):
+                    counts["ai_not_open"] = counts.get("ai_not_open", 0) + 1
+                elif score < min_fit:
                     counts["low_fit"] += 1
                 else:
                     candidates.append((score, job))
