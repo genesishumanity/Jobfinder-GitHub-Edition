@@ -17,6 +17,7 @@
     "0b1e9ab1b577ef0c7ab4919c4351900a68f0ff27ec63d821aed274c72bdce9d4",
     "0bf1a9315d306158c71c936612262646be68ab1350be737db3fceaf83e6efda4",
     "0bf8eb82beb1085e3d6533d3a2444430a0a4f7eee201775df8516ed32da046e1",
+    "0cc90461ac9a1c27f1422f471d9ddf684e9da52fe0127cc9b52d83baaac4d786",
     "0cca0b7798b0445b615eb1def0b29fc9fdcfcbc8d62387c02f106604132f0300",
     "0d5c161e1915ca7b6d2010f79ec78daf1702e8dff56b8e4e8c07cf0861136dd3",
     "0d918e174c72f55664dd62e472bcb5dce0b2c47d38f52f9638f582c69499603a",
@@ -1696,6 +1697,10 @@
     "dragonfruit|video editor|türkiye": {
       "material": "||",
       "last_sent": "2026-12-22T13:49:14.311692+00:00"
+    },
+    "homa|lead creative producer - puzzle|ats": {
+      "material": "|remote|True",
+      "last_sent": "2026-12-22T14:06:10.703448+00:00"
     }
   },
   "last_run": {
