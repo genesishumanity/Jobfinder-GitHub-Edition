@@ -1,6 +1,8 @@
 # 🔥 LinkedIn — Video & AI Producer Roles
-*Last updated: 2026-12-22 17:25 UTC*
+*Last updated: 2026-12-22 19:48 UTC*
 
-**0 new role(s)** since last run · 20 total in last 168h
+**1 new role(s)** since last run · 20 total in last 168h
 
-No new roles since the last run.
+### [Videographer | Video İçerik Üreticisi & Video Editörü](https://www.linkedin.com/jobs/view/4501613140/) — Tuna Medya
+- 📍 **Location:** Adana, Türkiye
+- 🕒 **Posted:** 2026-12-16
