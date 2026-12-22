@@ -24,3 +24,28 @@ def test_youtube_production_titles_are_relevant():
     import telegram_notify as t
     for title in ("PRODUCTION MANAGER, YOUTUBE CHANNELS (Full-time, Remote)", "YouTube Producer"):
         assert r._hourly_relevant(title) and not t.off_mission_role({"title": title}), title
+
+
+def test_rejected_roles_are_not_read_twice(monkeypatch, tmp_path):
+    monkeypatch.setattr(r.jobs, "OUTPUT_DIR", str(tmp_path))
+    read, saved = [], []
+    monkeypatch.setattr(r, "_hourly_search", lambda *a, **k: ([{"url": "x", "location": "Kyiv"}, {"url": "y", "location": "Kyiv"}], 10))
+
+    def enrich(found):
+        read.append([j["url"] for j in found])
+        for j in found:
+            j["description"] = "" if j["url"] == "y" else "Office role."
+    monkeypatch.setattr(r.jobs, "_enrich_linkedin_postings", enrich)
+    monkeypatch.setattr(r.jobs, "save_linkedin_results", saved.append)
+    r.main()
+    r.main()
+    assert read == [["x", "y"], ["y"]] and saved == [[], []]
+
+
+def test_live_leaks_2026_12_22():
+    import telegram_notify as t
+    job = lambda title="Video Editor", loc="Vilnius, Lithuania", text="": {"title": title, "company": "A", "location": loc, "description": text}
+    assert t.precision_blocked(job("Video Editor (Philippines, Remote)", "Philippines", "Join our 100% remote global team today!"))
+    assert t.precision_blocked(job(loc="Philippines", text="Join our 100% remote global team today!"))
+    assert t.precision_blocked(job(text="Up to two remote days per week. With our WFA policy you can work from anywhere in the world."))
+    assert t.precision_blocked(job(loc="Serbia", text="Work from anywhere! We're a 100% remote team.")) is None

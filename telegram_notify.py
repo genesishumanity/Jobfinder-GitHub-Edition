@@ -12,6 +12,7 @@ import os
 import html as html_lib
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -494,7 +495,7 @@ def precision_blocked(job):
         return "wrong_role"
     if WRONG_ROLE_TITLE.search(title) or (UGC_TITLE.search(title) and not UGC_SENIOR.search(title)):
         return "wrong_role"
-    from final_filter import TURKEY, non_latin, open_to_turkey, turkey_evidence, turkish_local
+    from final_filter import HYBRID_TEXT, TURKEY, countries_in, non_latin, open_to_turkey, turkey_evidence, turkish_local
     if non_latin(job):
         return "language_required"
     if not_full_time(job):
@@ -503,6 +504,9 @@ def precision_blocked(job):
         return "us_only"
     elsewhere = PERSON_ELSEWHERE.search(description)
     if elsewhere and not TURKEY.search(description[elsewhere.start():elsewhere.end() + 150]):
+        return "country_restricted"
+    # "Video Editor (Philippines, Remote)": the title already says who can apply.
+    if (countries_in(title) or HYBRID_TEXT.search(description)) and not TURKEY.search(title):
         return "country_restricted"
     if turkish_local(job):
         return "local_employment"
@@ -708,7 +712,7 @@ def language_status(job):
     return "Dil şartı: " + ("; ".join(requirements)[:350] if requirements else "ilan metninden doğrulanamadı")
 
 
-def send(text, html=False, reply_markup=None):
+def send(text, html=False, reply_markup=None, retries=2):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
@@ -733,6 +737,15 @@ def send(text, html=False, reply_markup=None):
             plain = html_lib.unescape(re.sub(r"</?(?:b|a|blockquote)[^>]*>", "", text))
             return send(plain, html=False, reply_markup=reply_markup)
         print(f"Telegram delivery failed: HTTPError {exc.code}")
+        return False
+    except urllib.error.URLError as exc:
+        # urllib wraps only connect/send-stage errors in URLError; a lost reply is
+        # raised unwrapped. Resets are ambiguous, the rest never reached Telegram.
+        if retries and not isinstance(exc.reason, (ConnectionResetError, BrokenPipeError)):
+            print(f"Telegram not reached ({type(exc.reason).__name__}); retrying")
+            time.sleep(4)
+            return send(text, html, reply_markup, retries - 1)
+        print(f"Telegram delivery failed: URLError ({type(exc.reason).__name__})")
         return False
     except Exception as exc:
         print(f"Telegram delivery failed: {type(exc).__name__}")
@@ -825,7 +838,7 @@ def main():
                 records[key] = {"material": fingerprint, "last_sent": datetime.now(timezone.utc).isoformat()}
             counts["duplicate"] += 1
             continue
-        if job.get("key_location") and not previous and recently_sent(job, records):
+        if not previous and recently_sent(job, records):
             counts["duplicate"] += 1
             continue
         receipt = receipt_key(key, fingerprint)

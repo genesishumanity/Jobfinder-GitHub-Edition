@@ -5,6 +5,7 @@ pin threw most of them away unread (2026-12-22: 46 found, 36 discarded). Now the
 description is fetched first and location is decided on what the listing says.
 """
 import re
+import json
 import os
 
 import scrape_jobs as jobs
@@ -46,13 +47,24 @@ RESULTS_PER_SEARCH = 20
 
 
 def _hourly_search(terms, lookback_seconds, geos=None, max_results=500):
-    # Two guest-result pages (20 cards) per term/geo; more gets rate-limited.
-    return _original_search(
-        terms,
-        lookback_seconds,
-        geos=geos,
-        max_results=min(int(max_results or RESULTS_PER_SEARCH), RESULTS_PER_SEARCH),
-    )
+    # Two guest-result pages (20 cards) worldwide, one page for the narrower
+    # regions; more than that gets rate-limited and the run takes too long.
+    merged, raw = {}, 0
+    for geo in jobs.LINKEDIN_GEOS if geos is None else geos:
+        depth = RESULTS_PER_SEARCH if geo.get("location") == "Worldwide" else 10
+        found, cards = _original_search(terms, lookback_seconds, geos=[geo], max_results=depth)
+        raw += cards
+        for job in found:
+            merged.setdefault(job["url"], job)
+    return list(merged.values()), raw
+
+
+def load_rejected(path):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return list(json.load(handle))
+    except (OSError, ValueError):
+        return []
 
 
 def read_then_filter(found, known):
@@ -75,8 +87,17 @@ def main():
         print(f"⛔ LinkedIn returned 0 cards (likely blocked); keeping previous {len(previous)}")
         result = previous
     else:
-        result = read_then_filter(found, {j.get("url"): j for j in previous})
-        print(f"📍 Read {len(found)} roles, kept {len(result)} reachable from Türkiye")
+        # Reading takes seconds per role: skip the ones already read and rejected.
+        rejected_path = os.path.join(jobs.OUTPUT_DIR, "linkedin_rejected.json")
+        rejected = load_rejected(rejected_path)
+        fresh = [j for j in found if j["url"] not in set(rejected)]
+        result = read_then_filter(fresh, {j.get("url"): j for j in previous})
+        kept = {j["url"] for j in result}
+        # An unread role (failed fetch) stays eligible for the next run.
+        rejected += [j["url"] for j in fresh if j["url"] not in kept and j.get("description")]
+        with open(rejected_path, "w", encoding="utf-8") as handle:
+            json.dump(rejected[-1500:], handle)
+        print(f"📍 Found {len(found)}, read {len(fresh)}, kept {len(result)} reachable from Türkiye")
     jobs.save_linkedin_results(result)
 
 
