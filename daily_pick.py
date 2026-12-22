@@ -10,6 +10,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
+import application_note
 import freehire_bridge
 import job_judge
 import telegram_notify as tn
@@ -98,7 +99,7 @@ def main():
         company = str(job.get("company", "")).lower()
         if company in companies:  # one card per company a day; the other waits
             continue
-        if tn.deliver(score, job, state):
+        if tn.deliver(score, job, state, write_note=lambda j: application_note.write(j, profile)):
             companies.add(company)
             done.append(key)
             sent += 1

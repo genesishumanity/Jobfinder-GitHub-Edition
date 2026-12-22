@@ -34,6 +34,7 @@ def run(monkeypatch, tmp_path, state, verdicts, send=lambda *a, **k: True):
     monkeypatch.setattr(tn, "send", lambda text, **k: cards.append(text) or send())
     monkeypatch.setattr(dp.freehire_bridge, "collect", lambda: [])
     monkeypatch.setattr(dp.pick, "__defaults__", (lambda j, p: verdicts(j), dp.time.monotonic))
+    monkeypatch.setattr(dp.application_note, "write", lambda j, p: "NOTE for " + j["company"])
     monkeypatch.setenv("CANDIDATE_PROFILE", "SECRET-PROFILE")
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
@@ -44,7 +45,7 @@ def test_sends_at_most_five_and_keeps_the_rest(monkeypatch, tmp_path):
     queue = {tn.role_key(job(n)): job(n) for n in range(8)}
     code, cards, state = run(monkeypatch, tmp_path, {"ids": [], "records": {}, "queue": queue}, lambda j: GOOD)
     assert code == 0 and len(cards) == 5 and len(state["queue"]) == 3 and len(state["records"]) == 5
-    assert "Reklam videosu kurgusu." in cards[0]
+    assert "Reklam videosu kurgusu." in cards[0] and "<pre>NOTE for Acme" in cards[0] and "cnonclstudio.com/#" in cards[0]
     code, cards, _ = run(monkeypatch, tmp_path, state, lambda j: GOOD)
     assert cards == []  # the day's room is used
 
