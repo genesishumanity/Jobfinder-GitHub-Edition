@@ -50,3 +50,17 @@ def test_ai_blocks_turkish_employer(monkeypatch):
     job = {"title": "Video Editor", "location": "Türkiye", "description": "Remote role"}
     t.fit(job)
     assert job["ai_blocked"]
+
+
+def test_person_must_live_elsewhere_blocks_despite_open_wording():
+    base = {"title": "Video Editor", "company": "A", "is_remote": True, "location": "Worldwide"}
+    for text in ("Work from anywhere. Fully remote position based in South Africa.", "Work from anywhere. You must be located in Canada."):
+        assert t.precision_blocked({**base, "description": text}) == "country_restricted", text
+    for text in ("The role is based in Poland, Romania or Turkey.", "You must be based in a quiet place.", "We are based in London."):
+        assert t.precision_blocked({**base, "description": text}) is None, text
+    assert t.gig_marketplace_blocked({"company": "Flex", "description": "Upwork is a global work marketplace"})
+
+
+def test_remote_boards_list_is_force_added():
+    # output/ is git-ignored: without -f the known-roles list is lost every run.
+    assert "git add -f output/remote_boards_jobs.json" in open(".github/workflows/remote_boards_watch.yml").read()
