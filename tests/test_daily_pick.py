@@ -122,7 +122,7 @@ def test_older_cards_can_be_prepared_again(monkeypatch, tmp_path):
 
 def test_again_sends_the_message_only_for_named_companies(monkeypatch):
     sent = []
-    monkeypatch.setattr(dp.freehire_bridge, "collect", lambda: [job(1), job(2)])
+    monkeypatch.setattr(dp.freehire_bridge, "collect", lambda: [job(1, verified_live=True), job(2, verified_live=True)])
     monkeypatch.setattr(dp.application_note, "write", lambda j, p: "NOTE")
     monkeypatch.setattr(dp.outreach, "prepare", lambda j, n, s: "DRAFTS")
     monkeypatch.setattr(tn, "send", lambda text, **k: sent.append(text) or True)
