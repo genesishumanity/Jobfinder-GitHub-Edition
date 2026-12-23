@@ -866,7 +866,7 @@ def main():
             else:
                 counts["queued"] = counts.get("queued", 0) + 1
                 state.setdefault("queue", {}).setdefault(role_key(job), {
-                    **job, "description": str(job.get("description", ""))[:4000],
+                    **job, "description": str(job.get("description", ""))[:12000],
                     "queued_at": datetime.now(timezone.utc).isoformat()})
         else:
             score = float(fit(job))
