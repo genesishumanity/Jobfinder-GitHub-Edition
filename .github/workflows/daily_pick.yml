@@ -60,6 +60,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CANDIDATE_PROFILE: ${{ secrets.CANDIDATE_PROFILE }}
           # Optional: e-mail drafts to the people who hire (outreach.py).
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           HUNTER_API_KEY: ${{ secrets.HUNTER_API_KEY }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
