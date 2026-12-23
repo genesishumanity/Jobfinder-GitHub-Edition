@@ -111,3 +111,20 @@ def test_no_cards_at_night_unless_started_by_hand():
     night, morning = (datetime(2026, 12, 23, hour, tzinfo=timezone.utc) for hour in (1, 6))
     assert dp.quiet(night, "workflow_run") and dp.quiet(night, "schedule")
     assert not dp.quiet(night, "workflow_dispatch") and not dp.quiet(morning, "schedule")
+
+
+def test_older_cards_can_be_prepared_again(monkeypatch, tmp_path):
+    monkeypatch.setenv("AGAIN", "acme 1")
+    monkeypatch.setattr(dp, "again", lambda names, profile, state: state.update(contacted={names: True}))
+    code, cards, state = run(monkeypatch, tmp_path, {"ids": [], "records": {}}, lambda j: GOOD)
+    assert code == 0 and cards == [] and state["contacted"] == {"acme 1": True}
+
+
+def test_again_sends_the_message_only_for_named_companies(monkeypatch):
+    sent = []
+    monkeypatch.setattr(dp.freehire_bridge, "collect", lambda: [job(1, verified_live=True), job(2, verified_live=True)])
+    monkeypatch.setattr(dp.application_note, "write", lambda j, p: "NOTE")
+    monkeypatch.setattr(dp.outreach, "prepare", lambda j, n, s: "DRAFTS")
+    monkeypatch.setattr(tn, "send", lambda text, **k: sent.append(text) or True)
+    dp.again("Acme 1", "p", {})
+    assert len(sent) == 2 and "Acme 1" in sent[0] and "<pre>NOTE" in sent[0] and sent[1] == "DRAFTS"

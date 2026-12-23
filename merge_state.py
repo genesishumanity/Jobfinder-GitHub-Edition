@@ -16,7 +16,8 @@ def merge(a, b):
     judged = {**a.get("judged", {}), **b.get("judged", {})}
     queue = {key: job for key, job in {**older.get("queue", {}), **newer.get("queue", {})}.items()
              if key not in judged and key not in records}
-    extra = {name: value for name, value in (("judged", judged), ("queue", queue)) if name in a or name in b}
+    contacted = {**a.get("contacted", {}), **b.get("contacted", {})}
+    extra = {name: value for name, value in (("judged", judged), ("queue", queue), ("contacted", contacted)) if name in a or name in b}
     return {**older, **newer, **extra, "ids": sorted(set(a.get("ids", [])) | set(b.get("ids", []))), "records": records}
 
 
