@@ -210,6 +210,7 @@
     "daily_cap": 30,
     "daily_pick": true,
     "daily_max": 5,
+    "max_required_years": 4,
     "weekly_digest": {
       "enabled": false,
       "days": 7

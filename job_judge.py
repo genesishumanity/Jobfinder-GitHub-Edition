@@ -37,7 +37,9 @@ Answer in JSON, in this order:
 - "can_work_from_turkey": "yes" if the text or location field says worldwide/anywhere/EMEA/Turkey; "no" if it is limited to other countries, needs an office, or needs a work permit; else "unclear"
 - "full_time": "yes", "no" or "unclear"
 - "role_match": 0-10, how close the daily work is to the candidate's wanted roles
-- "skill_match": 0-10, does the candidate meet the must-have requirements (years, tools, languages)
+- "missing": the most important must-have the CANDIDATE profile does not show, max 12 words, or "none"
+- "missing_is_key": true if the ad demands proven experience that the profile does not show: a specific industry (mobile games, finance), big brands, years, or leading a team of editors or designers. false if it is only a tool, a nice-to-have or something quickly learned
+- "skill_match": 0-10, does the candidate meet the must-have requirements (years in this exact kind of work, team lead experience, tools, languages); 4 or less when a key must-have is missing
 - "reason": one short, simple Turkish sentence speaking to the candidate as "sen": what this company makes, and which concrete part of the job suits you. Name facts from the job text, no praise. Example: "Şirket kozmetik markalarına reklam videosu yapıyor, senden Premiere Pro ile günlük Meta reklamı kurgulaman isteniyor.\""""
 
 SCHEMA = {
@@ -48,6 +50,8 @@ SCHEMA = {
         "can_work_from_turkey": {"type": "string", "enum": ["yes", "no", "unclear"]},
         "full_time": {"type": "string", "enum": ["yes", "no", "unclear"]},
         "role_match": {"type": "integer"},
+        "missing": {"type": "string"},
+        "missing_is_key": {"type": "boolean"},
         "skill_match": {"type": "integer"},
         "reason": {"type": "string"},
     },
@@ -56,7 +60,21 @@ SCHEMA["required"] = list(SCHEMA["properties"])
 MIN_ROLE, MIN_SKILL = 7, 6
 
 
-def ask(prompt, schema, temperature=0, tokens=260):
+REQUIREMENTS = re.compile(
+    r"must[- ]have|requirements|qualifications|what we(?:'|’)?(?:re| are) looking for|you(?:'|’)ll fit|you might be|who you are|about you|what you bring|your (?:profile|experience)", re.I)
+
+
+def excerpt(description):
+    """The start of the ad and its requirements: long ads hide the must-haves near the end."""
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(description or "")))
+    if len(text) <= 4200:
+        return text
+    found = [m.start() for m in REQUIREMENTS.finditer(text) if m.start() > 1500]
+    start = found[0] if found else len(text) - 2600
+    return f"{text[:1500]} [...] {text[start:start + 2600]}"
+
+
+def ask(prompt, schema, temperature=0, tokens=320):
     """The model's JSON answer, or None when it could not answer."""
     body = {"model": MODEL, "stream": False, "think": False, "format": schema, "keep_alive": "30m",
             "options": {"temperature": temperature, "num_ctx": 4096, "num_predict": tokens},
@@ -75,7 +93,7 @@ def judge(job, profile):
     verdict = ask(PROMPT.format(
         profile=profile.strip()[:3000], goal=GOAL, title=job.get("title", ""), company=job.get("company", ""),
         location=str(job.get("location", ""))[:200], job_type=job.get("job_type") or "not stated",
-        text=re.sub(r"\s+", " ", str(job.get("description") or ""))[:3500]), SCHEMA)
+        text=excerpt(job.get("description"))), SCHEMA)
     try:
         return {**verdict, "role_match": int(verdict["role_match"]), "skill_match": int(verdict["skill_match"])}
     except (KeyError, TypeError, ValueError):
@@ -83,7 +101,7 @@ def judge(job, profile):
 
 
 def suits(verdict):
-    return (verdict["employer"] not in ("creator", "gig_platform") and verdict["can_work_from_turkey"] != "no"
+    return (not verdict.get("missing_is_key") and verdict["employer"] not in ("creator", "gig_platform") and verdict["can_work_from_turkey"] != "no"
             and verdict["full_time"] != "no" and verdict["role_match"] >= MIN_ROLE and verdict["skill_match"] >= MIN_SKILL)
 
 
