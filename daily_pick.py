@@ -23,11 +23,18 @@ def sent_today(records, now):
     day = (now + timedelta(hours=3)).date()  # Istanbul
     count = 0
     for record in records.values():
+        if record.get("restored"):  # an old card whose record was rebuilt, not a new one
+            continue
         try:
             count += (datetime.fromisoformat(record["last_sent"]) + timedelta(hours=3)).date() == day
         except (KeyError, TypeError, ValueError):
             continue
     return count
+
+
+def quiet(now, event):
+    """No cards at night in Istanbul, unless the run was started by hand."""
+    return event in ("schedule", "workflow_run") and (now + timedelta(hours=3)).hour < 8
 
 
 def fresh_queue(state, now):
@@ -68,6 +75,9 @@ def pick(jobs, profile, judge=job_judge.judge, clock=time.monotonic):
 
 def main():
     now = datetime.now(timezone.utc)
+    if quiet(now, os.environ.get("GITHUB_EVENT_NAME", "")):
+        print("Night in Istanbul: the queue waits for the next run")
+        return 0
     state = tn.load_json(tn.STATE_PATH, {"ids": [], "records": {}})
     records = state.setdefault("records", {})
     judged = state.setdefault("judged", {})

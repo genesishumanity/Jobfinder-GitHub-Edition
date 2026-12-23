@@ -861,7 +861,8 @@ def main():
             if already_sent(job, state) or role_key(job) in state.get("judged", {}):
                 counts["duplicate"] += 1
                 if identity(job) in sent_ids and role_key(job) not in records:  # /takip needs the name
-                    records[role_key(job)] = {"material": material(job), "last_sent": datetime.now(timezone.utc).isoformat()}
+                    records[role_key(job)] = {"material": material(job), "restored": True,
+                                              "last_sent": datetime.now(timezone.utc).isoformat()}
             else:
                 counts["queued"] = counts.get("queued", 0) + 1
                 state.setdefault("queue", {}).setdefault(role_key(job), {

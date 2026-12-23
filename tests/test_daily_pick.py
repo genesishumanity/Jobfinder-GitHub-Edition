@@ -100,3 +100,14 @@ def test_hiring_globally_from_an_office_is_not_remote():
     office = {"title": "Video Editor", "location": "London, England, United Kingdom", "description": "As we hire globally, benefits vary by location."}
     assert not open_to_turkey(office)
     assert open_to_turkey({**office, "description": "Fully remote role. We hire globally."})
+
+
+def test_a_rebuilt_record_does_not_use_up_the_day():
+    stamp = NOW.isoformat()
+    assert dp.sent_today({"a": {"last_sent": stamp}, "b": {"last_sent": stamp, "restored": True}}, NOW) == 1
+
+
+def test_no_cards_at_night_unless_started_by_hand():
+    night, morning = (datetime(2026, 12, 23, hour, tzinfo=timezone.utc) for hour in (1, 6))
+    assert dp.quiet(night, "workflow_run") and dp.quiet(night, "schedule")
+    assert not dp.quiet(night, "workflow_dispatch") and not dp.quiet(morning, "schedule")
