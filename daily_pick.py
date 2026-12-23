@@ -4,6 +4,7 @@ The watchers queue every listing that passes the hard rules (telegram_notify.py)
 adds the company-board roles from freehire, has the model judge each one against the
 candidate, and sends at most `notify.daily_max` a day. No good job means no message.
 """
+import html
 import json
 import os
 import sys
@@ -13,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 import application_note
 import freehire_bridge
 import job_judge
+import outreach
 import telegram_notify as tn
 
 BUDGET_SECONDS = 35 * 60
@@ -73,6 +75,20 @@ def pick(jobs, profile, judge=job_judge.judge, clock=time.monotonic):
     return good, rejected, judged
 
 
+def again(names, profile, state):
+    """Older cards the candidate still wants to answer: send the message and prepare the e-mails."""
+    wanted = [n.strip().lower() for n in names.split(",") if n.strip()]
+    for job in freehire_bridge.collect():
+        if not any(str(job.get("company", "")).lower().startswith(n) for n in wanted) or tn.rejection(job):
+            continue
+        note = application_note.write(job, profile)
+        esc = html.escape
+        tn.send(f"✍️ <b>{esc(job['title'])}</b> — {esc(job['company'])}\n👉 <a href=\"{esc(job['url'])}\">İlanı aç</a>\n<pre>{esc(note)}</pre>", html=True)
+        drafts = outreach.prepare(job, note, state)
+        if drafts:
+            tn.send(drafts, html=True)
+
+
 def main():
     now = datetime.now(timezone.utc)
     if quiet(now, os.environ.get("GITHUB_EVENT_NAME", "")):
@@ -82,13 +98,19 @@ def main():
     records = state.setdefault("records", {})
     judged = state.setdefault("judged", {})
     room = int(tn.config().get("daily_max", 5)) - sent_today(records, now)
-    if room <= 0:
+    if room <= 0 and not os.environ.get("AGAIN", "").strip():
         print("Daily limit already reached")
         return 0
     profile = os.environ.get("CANDIDATE_PROFILE", "")
     if not profile.strip():
         print("::error::CANDIDATE_PROFILE is empty, so jobs cannot be judged")
         return 1
+
+    if os.environ.get("AGAIN", "").strip():
+        again(os.environ["AGAIN"], profile, state)
+        with open(tn.STATE_PATH, "w", encoding="utf-8") as handle:
+            json.dump(state, handle, ensure_ascii=False, indent=2)
+        return 0
 
     jobs = fresh_queue(state, now)
     for job in freehire_bridge.collect():
@@ -109,7 +131,11 @@ def main():
         company = str(job.get("company", "")).lower()
         if company in companies:  # one card per company a day; the other waits
             continue
-        if tn.deliver(score, job, state, write_note=lambda j: application_note.write(j, profile)):
+        note = application_note.write(job, profile)
+        if tn.deliver(score, job, state, write_note=lambda j, note=note: note):
+            drafts = outreach.prepare(job, note, state)
+            if drafts:
+                tn.send(drafts, html=True)
             companies.add(company)
             done.append(key)
             sent += 1

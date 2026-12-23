@@ -4,6 +4,11 @@ name: Daily Job Pick
 # running on this machine (no key, no quota) and sends at most five a day.
 on:
   workflow_dispatch:
+    inputs:
+      again:
+        description: "Companies to prepare again, comma separated (optional)"
+        required: false
+        default: ""
   # GitHub starts scheduled runs hours late, so each finished scan also starts one.
   workflow_run:
     workflows:
@@ -54,6 +59,11 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GH_TOKEN: ${{ github.token }}
           CANDIDATE_PROFILE: ${{ secrets.CANDIDATE_PROFILE }}
+          # Optional: e-mail drafts to the people who hire (outreach.py).
+          HUNTER_API_KEY: ${{ secrets.HUNTER_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          AGAIN: ${{ inputs.again }}
         run: python -u daily_pick.py
       - name: Persist delivery state
         run: |
