@@ -691,6 +691,8 @@ def label(job, score=None, update=False, note=""):
         if job.get("ai_full_time") is False:
             flags.append("part-time/sözleşme olabilir")
         lines.append("🤖 " + esc(job["ai_reason"]) + (f" ({esc(', '.join(flags))})" if flags else ""))
+    if job.get("ai_warning"):
+        lines.append("⚠️ Sende eksik olabilir, ilandan kontrol et: " + esc(job["ai_warning"]))
     if url:
         lines.append(f'👉 <a href="{esc(url)}">İlanı aç</a>')
     details = [

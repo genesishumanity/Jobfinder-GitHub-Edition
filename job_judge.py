@@ -100,8 +100,15 @@ def judge(job, profile):
         return None
 
 
+def warning(verdict):
+    """What the candidate should check before applying. Not a reason to drop the job: on real
+    ads the small model called almost every gap a key one (2026-12-23)."""
+    missing = str(verdict.get("missing") or "").strip()
+    return missing if verdict.get("missing_is_key") and missing.lower() not in ("", "none", "yok") else ""
+
+
 def suits(verdict):
-    return (not verdict.get("missing_is_key") and verdict["employer"] not in ("creator", "gig_platform") and verdict["can_work_from_turkey"] != "no"
+    return (verdict["employer"] not in ("creator", "gig_platform") and verdict["can_work_from_turkey"] != "no"
             and verdict["full_time"] != "no" and verdict["role_match"] >= MIN_ROLE and verdict["skill_match"] >= MIN_SKILL)
 
 

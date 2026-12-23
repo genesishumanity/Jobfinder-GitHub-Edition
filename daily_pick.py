@@ -68,7 +68,7 @@ def pick(jobs, profile, judge=job_judge.judge, clock=time.monotonic):
         print(f"  {'+' if ok else '-'} {job.get('title', '')[:50]} | {job.get('company', '')[:25]} | {verdict['employer']} "
               f"{verdict['can_work_from_turkey']} {verdict['full_time']} {verdict['role_match']}/{verdict['skill_match']}")
         if ok:
-            good.append((job_judge.points(verdict), str(job.get("date_posted") or ""), key, {**job, "ai_reason": verdict["reason"]}))
+            good.append((job_judge.points(verdict), str(job.get("date_posted") or ""), key, {**job, "ai_reason": verdict["reason"], "ai_warning": job_judge.warning(verdict)}))
         else:
             rejected.append(key)
     good.sort(key=lambda row: row[:3], reverse=True)

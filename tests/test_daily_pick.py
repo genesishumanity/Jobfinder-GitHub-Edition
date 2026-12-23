@@ -151,3 +151,10 @@ def test_too_many_required_years():
 def test_the_model_sees_requirements_at_the_end_of_a_long_ad():
     text = job_judge.excerpt("Intro. " + "About our brand. " * 400 + "Must have: 8-figure DTC brands. " + "Perks. " * 300)
     assert text.startswith("Intro.") and "8-figure DTC brands" in text and len(text) < 4200
+
+
+def test_a_missing_must_have_is_a_warning_on_the_card(monkeypatch, tmp_path):
+    gap = {**GOOD, "missing": "Moda markası deneyimi", "missing_is_key": True}
+    assert job_judge.suits(gap) and job_judge.warning({**gap, "missing": "none"}) == ""
+    _, cards, _ = run(monkeypatch, tmp_path, {"ids": [], "records": {}, "queue": {tn.role_key(job()): job()}}, lambda j: gap)
+    assert "⚠️" in cards[0] and "Moda markası deneyimi" in cards[0]
