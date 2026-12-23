@@ -4,8 +4,17 @@ name: Daily Job Pick
 # running on this machine (no key, no quota) and sends at most five a day.
 on:
   workflow_dispatch:
+  # GitHub starts scheduled runs hours late, so each finished scan also starts one.
+  workflow_run:
+    workflows:
+      - LinkedIn Watcher
+      - Indeed Watcher
+      - Remote Boards Watcher (Remote OK / Remotive)
+      - Company Career Pages Watcher
+    types: [completed]
+    branches: [main]
   schedule:
-    - cron: "38 6,14 * * *"   # 09:38 and 17:38 in Istanbul
+    - cron: "38 0,6,14 * * *"
 
 permissions:
   contents: write
@@ -53,5 +62,9 @@ jobs:
           git add -f output/telegram_notified.json
           git diff --cached --quiet || git commit -m "chore: update daily pick [$(date -u +'%Y-%m-%d %H:%MZ')]"
           git config merge.tgstate.driver "python3 merge_state.py %O %A %B"
-          git pull --rebase -X ours origin "${GITHUB_REF_NAME}"
-          git push origin HEAD:"${GITHUB_REF_NAME}"
+          # A lost push would send the same cards again, so retry when a scan pushes first.
+          for _ in 1 2 3 4 5; do
+            git pull --rebase -X ours origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
