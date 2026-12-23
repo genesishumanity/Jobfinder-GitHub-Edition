@@ -1,70 +1,94 @@
 # 🔎 Google Jobs — Video & AI Producer Roles
-*Last updated: 2026-12-22 14:33 UTC*
+*Last updated: 2026-12-23 14:15 UTC*
 
-**11 new role(s)** since last run · 28 total in last 168h
+**16 new role(s)** since last run · 23 total in last 168h
 
-### [Remote Video Editor](https://www.monster.com/job-openings/remote-video-editor-seattle-wa--0c312a0f-2fc0-450f-9cbd-9c7839b2b31e?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Turing Enterprise Inc.
-- 📍 **Location:** Anywhere
-- **Work mode:** Remote in-state eligible
-- **Job type:** Contractor
-- 🕒 **Posted:** 2026-12-17
-
-### [Video Editor (Remote)](https://www.ziprecruiter.com/c/Top-Position/Job/Video-Editor-(Remote)/-in-Fort-Lauderdale,FL?jid=0b08d51ba8a98ce1&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Top Position
-- 📍 **Location:** Anywhere
-- **Work mode:** Remote in-state eligible
+### [Gen AI Video Editor](https://apply.workable.com/weekday-1/j/630DD1C392/?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Weekday AI
+- 📍 **Location:** New Delhi, Delhi, India
 - **Job type:** Full-time
+- 🕒 **Posted:** 2026-12-20
 
-### [Video Editor - Fully Remote](https://www.monster.com/job-openings/video-editor-fully-remote-new-york-ny--cf97168a-73d2-4491-8847-b8736d13c6bb?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Mercor
-- 📍 **Location:** Anywhere
-- 💰 **Salary:** 50–60 an hour
-- **Work mode:** Remote in-state eligible
-- **Job type:** Contractor
-- 🕒 **Posted:** 2026-12-22
-
-### [Video Editor – Storytelling Focused](https://www.remoterocketship.com/us/company/slsvideo/jobs/video-editor-storytelling-focused-united-states-remote/?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Shadow Light Studios
-- 📍 **Location:** Anywhere
-- 💰 **Salary:** 2K a month
-- **Work mode:** Remote in-state eligible
-- **Job type:** Part-time
-- 🕒 **Posted:** 2K a month
-
-### [Video Producer & Editor for AI Brand Stories (Full-Time)](https://www.jobleads.com/us/job/video-producer-editor-for-ai-brand-stories-full-time--richmond--e0895bb4aeb9680a94d563c179839bba4?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Mission Realty Brokered by REAL
-- 📍 **Location:** Richmond, VA
-- 💰 **Salary:** 54K–66K a year
+### [AI Video Editor & Documentary Creator](https://www.simplyhired.co.in/job/8gQ1alkCNWFUsdEDc52lOMs7agNfoxGqKTBy1pUBZ-S1aqovRPnWwA?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — abhimanyu global services
+- 📍 **Location:** Greater Noida, Uttar Pradesh, India
+- 💰 **Salary:** ₹15K–₹18K a month
 - **Job type:** Full-time
-- 🕒 **Posted:** 2026-11-30
+- 🕒 **Posted:** 2026-12-19
 
-### [We’re hiring: Video Editor who uses AI Agents and Automation](https://www.indeed.com/viewjob?jk=98998cddad75ed50&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — SuperWipes
-- 📍 **Location:** Anywhere
-- 💰 **Salary:** 10–20 an hour
-- **Work mode:** Remote in-state eligible
-- **Job type:** Full-time
-- 🕒 **Posted:** 2026-12-12
-
-### [AI Video Editor/Creator for a US DTC Brand (Remote)](https://jobgether.com/offer/6ac7fdb9480485773197fa50-ai-video-editor-creator-for-a-us-dtc-brand-remote?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Paired
-- 📍 **Location:** Anywhere
-- **Work mode:** Remote in-state eligible
-- **Job type:** Full-time
-
-### [Remote AI Storytelling Video Editor | Flexible Hours](https://www.mediabistro.com/jobs/3544194375-remote-ai-storytelling-video-editor-flexible-hours?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Samlino.dk
-- 📍 **Location:** New York, NY
-- **Job type:** Full-time
-- 🕒 **Posted:** 2026-12-18
-
-### [Commercial Video Editor & Post-Production Lead (AI Evaluation)](https://work.mercor.com/jobs/list_AAABoa1gUkpcGLZXlqdBXK5J/commercial-video-editor-post-production-lead-ai-evaluation?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Mercor
-- 📍 **Location:** United States
-- 💰 **Salary:** 70–120 an hour
+### [🚀 We're Hiring: VIDEO EDITOR & AI CONTENT CREATOR](https://in.linkedin.com/jobs/view/%F0%9F%9A%80-we-re-hiring-video-editor-ai-content-creator-at-agricul%C2%AE-4504439625?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Agricul®
+- 📍 **Location:** Safidon, Haryana, India
 - **Job type:** Full-time
 - 🕒 **Posted:** 2026-12-22
 
-### [Remote Video Editor - AI Training & Visual Storytelling](https://bebee.com/us/jobs/remote-video-editor-ai-training-visual-storytelling-yo-ai-labs-new-york--lensa-7428_9a8f54ba06260a3cf6e8d2a5cc79cd85d523acb08598a9a983120d2dc37537bc?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — YO AI Labs
-- 📍 **Location:** New York, NY
+### [Social Media Content Creator + VIDEO EDITOR + AI VIDEO](https://www.indeed.com/viewjob?jk=de63807fbc38d7b1&from=explorer-jobcards-IN&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Goldstone Hospitality
+- 📍 **Location:** Uttar Pradesh, India
+- **Job type:** Full-time
+
+### [Video Editor & Hyper-Realistic Ads Creator](https://www.runaiintelligence.io/hiring?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Run AI Intelligence
+- 📍 **Location:** New Delhi, Delhi, India
+- **Job type:** Full-time
+
+### [AI Video Editor (Claude Code / Generative AI)](https://in.linkedin.com/jobs/view/ai-video-editor-claude-code-generative-ai-at-kittyspout-4500455306?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — KittySpout
+- 📍 **Location:** Anywhere
+- 💰 **Salary:** 18K–36K a year
+- **Work mode:** Remote in-state eligible
 - **Job type:** Contractor
+- 🕒 **Posted:** 2026-12-09
+
+### [Video Editor | AI Video Creator | Reels & Ad Films](https://www.jobleads.com/in/job/video-editor-ai-video-creator-reels-ad-films--greater-noida--e20ec4b85db5665cdf6a6c6e22f491bc3?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Bluwininfotech
+- 📍 **Location:** Greater Noida, Uttar Pradesh, India
+- 💰 **Salary:** ₹300K–₹600K a year
+- **Job type:** Full-time
+- 🕒 **Posted:** 2026-12-13
+
+### [AI Video Editor Job in Noida at Astrotalk](https://www.jobleads.com/in/job/ai-video-editor-job-in-noida-at-astrotalk--noida--e478324a694ff7c3e48808b35d079df3c?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Astrotalk
+- 📍 **Location:** Noida, Uttar Pradesh, India
+- 💰 **Salary:** ₹300K–₹600K a year
+- **Job type:** Full-time
 - 🕒 **Posted:** 2026-12-16
 
-### [[Remote] Sr. Creative Producer, Brand](https://jobright.ai/jobs/info/6b2981436b78cb63837122fe?visit=branded-content-creative-producer,-branded-content-studio-jobs-in-united-states&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Chainguard
+### [Senior Video Editor – Remote (Worldwide)](https://in.linkedin.com/jobs/view/senior-video-editor-%E2%80%93-remote-worldwide-at-remotejobsone-4504422216?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — RemoteJobsOne
 - 📍 **Location:** Anywhere
-- 💰 **Salary:** 140K–165K a year
+- 💰 **Salary:** 51 an hour
+- **Work mode:** Remote in-state eligible
+- **Job type:** Contractor
+- 🕒 **Posted:** 2026-12-22
+
+### [Senior Creative Producer - AI-Driven Production (Remote)](https://www.jobleads.com/us/job/senior-creative-producer-ai-driven-production-remote--san-francisco--e11e66a82b0d18bcffdc1a1219995065f?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Circle
+- 📍 **Location:** Anywhere
+- 💰 **Salary:** 173K–223K a year
 - **Work mode:** Remote in-state eligible
 - **Job type:** Full-time
-- 🕒 **Posted:** 2026-12-22
+
+### [Senior AI-Driven Creative Producer (Remote)](https://www.jobleads.com/us/job/senior-ai-driven-creative-producer-remote--united-states--e87fbe4958ef04689a4edfb602d938b60?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Circle
+- 📍 **Location:** Anywhere
+- 💰 **Salary:** 173K–223K a year
+- **Work mode:** Remote in-state eligible
+- **Job type:** Full-time
+
+### [Freelance Creative Producer](https://www.tealhq.com/job/creative-producer_7ea1a3eaccb3411344a96360d34c4cf696b29?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Newlab
+- 📍 **Location:** Anywhere
+- **Work mode:** Remote in-state eligible
+- **Job type:** Part-time
+- 🕒 **Posted:** 2026-12-12
+
+### [Remote AI Ad Creative Producer for DTC Brands](https://www.jobleads.com/us/job/remote-ai-ad-creative-producer-for-dtc-brands--united-states--ec88a080b2d93305c3bac2dd87718a12b?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Storetasker
+- 📍 **Location:** Anywhere
+- 💰 **Salary:** 103K–207K a year
+- **Work mode:** Remote in-state eligible
+- **Job type:** Full-time
+- 🕒 **Posted:** 2026-12-03
+
+### [AI Creative Producer](https://talents.vaia.com/companies/peta/remote/ai-creative-producer-284281805/?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — PETA
+- 📍 **Location:** Anywhere
+- 💰 **Salary:** 19.45–24.93 an hour
+- **Work mode:** Remote in-state eligible
+- **Job type:** Full-time
+- 🕒 **Posted:** 2026-12-17
+
+### [AI Video Production Specialist](https://www.accenture.com/us-en/careers/jobdetails?id=R00360158_en&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Accenture
+- 📍 **Location:** Philadelphia, PA (+33 others)
+- **Job type:** Full-time
+
+### [AI Video Producer (Contract)](https://www.monster.com/job-openings/ai-video-producer-contract-culver-city-ca--5aa34d08-1872-4f81-bcd7-e25f44cc9032?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Stealth Startup
+- 📍 **Location:** Culver City, CA
+- **Job type:** Contractor
