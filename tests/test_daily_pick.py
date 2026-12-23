@@ -128,3 +128,11 @@ def test_again_sends_the_message_only_for_named_companies(monkeypatch):
     monkeypatch.setattr(tn, "send", lambda text, **k: sent.append(text) or True)
     dp.again("Acme 1", "p", {})
     assert len(sent) == 2 and "Acme 1" in sent[0] and "<pre>NOTE" in sent[0] and sent[1] == "DRAFTS"
+
+
+def test_office_job_with_a_few_remote_days_is_not_open():
+    text = ("Edit video ads with AI tools. Enjoy one work-from-home day each week - plus 20 extra remote days "
+            "from anywhere in the world.")
+    office = job(location="Kaunas, Lithuania", is_remote=None, verified_live=True, description=text)
+    assert tn.rejection(office) is not None
+    assert tn.rejection({**office, "description": "Edit video ads. Fully remote, work from anywhere."}) is None

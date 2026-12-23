@@ -118,6 +118,10 @@ def main():
         if key not in judged and tn.rejection(job) is None:
             jobs.setdefault(key, job)
     jobs = {key: job for key, job in jobs.items() if not tn.already_sent(job, state)}
+    # Rules may have become stricter since a job was queued.
+    stale = [key for key, job in jobs.items() if tn.precision_blocked(job)]
+    judged.update({key: now.isoformat() for key in stale})
+    jobs = {key: job for key, job in jobs.items() if key not in stale}
     print(f"{len(jobs)} job(s) to judge, room for {room} today")
 
     best, rejected, count = pick(jobs, profile)

@@ -75,7 +75,11 @@ _REGION_RE = {name: re.compile(rf"\b(?:{words})\b", re.I) for name, words in _RE
 # perk that only covers a few weeks a year (Surfshark, 2026-12-22).
 HYBRID_TEXT = re.compile(
     r"\bremote days? (?:per|a|each) week\b|\bdays? (?:per|a|each|/) ?week (?:in|at|from) (?:the|our) (?:\w+ )?office\b|"
-    r"\b(?:in|at|from) (?:the|our) (?:\w+ )?office (?:\w+ ){0,3}days?\b|\bhybrid (?:work|role|position|model|schedule|setup)\w*\b",
+    r"\b(?:in|at|from) (?:the|our) (?:\w+ )?office (?:\w+ ){0,3}days?\b|\bhybrid (?:work|role|position|model|schedule|setup)\w*\b|"
+    # "one work-from-home day each week plus 20 extra remote days" (Orbio World, 2026-12-23)
+    r"\b(?:work[- ]from[- ]home|wfh|home[- ]office) days? (?:per|a|each|every|/) ?(?:week|month)\b|"
+    r"\b\d+ (?:\w+ )?(?:remote|wfh|work[- ]from[- ](?:home|anywhere)) (?:days|weeks)\b|"
+    r"\b\d+ (?:days|weeks) (?:(?:a|per|each) year )?(?:of )?(?:remote work|work(?:ing)?[- ]from[- ]anywhere)\b",
     re.I,
 )
 
