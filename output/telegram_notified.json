@@ -1858,17 +1858,17 @@
     }
   },
   "last_run": {
-    "source_file": "google_jobs.json",
+    "source_file": "linkedin_jobs.json",
     "min_fit": 0.0,
-    "discovered": 16,
+    "discovered": 0,
     "duplicate": 0,
-    "geography": 9,
+    "geography": 0,
     "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
     "gig_marketplace": 0,
-    "untrusted_source": 5,
+    "untrusted_source": 0,
     "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
@@ -1877,8 +1877,7 @@
     "delivered": 0,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0,
-    "not_full_time": 2
+    "ledger_errors": 0
   },
   "judged": {
     "shadow light studios|short form video editor - shadow light studios (latam)|ats": "2026-12-22T21:03:18.301529+00:00",
