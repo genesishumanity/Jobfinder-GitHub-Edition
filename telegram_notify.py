@@ -691,6 +691,8 @@ def label(job, score=None, update=False, note=""):
         if job.get("ai_full_time") is False:
             flags.append("part-time/sözleşme olabilir")
         lines.append("🤖 " + esc(job["ai_reason"]) + (f" ({esc(', '.join(flags))})" if flags else ""))
+    if job.get("ai_warning"):
+        lines.append("⚠️ Sende eksik olabilir, ilandan kontrol et: " + esc(job["ai_warning"]))
     if url:
         lines.append(f'👉 <a href="{esc(url)}">İlanı aç</a>')
     details = [
@@ -760,6 +762,12 @@ def send(text, html=False, reply_markup=None, retries=2):
         return False
 
 
+def required_years_blocked(job):
+    """Asks for more years of experience than the candidate has (notify.max_required_years)."""
+    from final_filter import required_years
+    return required_years(job) > float(config().get("max_required_years", 99))
+
+
 def rejection(job):
     """The hard rule a listing breaks, or None when it may be judged and sent."""
     from final_filter import language_blocked, dead_link
@@ -782,6 +790,8 @@ def rejection(job):
     reason = precision_blocked(job)
     if reason:
         return reason
+    if required_years_blocked(job):
+        return "too_senior"
     if language_blocked(job):
         return "language"
     if not job.get("verified_live") and dead_link(job):

@@ -136,3 +136,25 @@ def test_office_job_with_a_few_remote_days_is_not_open():
     office = job(location="Kaunas, Lithuania", is_remote=None, verified_live=True, description=text)
     assert tn.rejection(office) is not None
     assert tn.rejection({**office, "description": "Edit video ads. Fully remote, work from anywhere."}) is None
+
+
+def test_too_many_required_years():
+    from final_filter import required_years as years
+    ask = lambda text: years({"description": text})
+    assert ask("5+ years of professional video editing, mostly for DTC") == 5
+    assert ask("* 5+ years of Leadership Experience: you have managed") == 5
+    assert ask("2-5 years of professional experience editing content") == 2
+    assert ask("At least 3 years of experience in video editing") == 3
+    assert ask("We have over 10 years of experience in marketing. Travel vouchers after 5 years.") == 0
+
+
+def test_the_model_sees_requirements_at_the_end_of_a_long_ad():
+    text = job_judge.excerpt("Intro. " + "About our brand. " * 400 + "Must have: 8-figure DTC brands. " + "Perks. " * 300)
+    assert text.startswith("Intro.") and "8-figure DTC brands" in text and len(text) < 4200
+
+
+def test_a_missing_must_have_is_a_warning_on_the_card(monkeypatch, tmp_path):
+    gap = {**GOOD, "missing": "Moda markası deneyimi", "missing_is_key": True}
+    assert job_judge.suits(gap) and job_judge.warning({**gap, "missing": "none"}) == ""
+    _, cards, _ = run(monkeypatch, tmp_path, {"ids": [], "records": {}, "queue": {tn.role_key(job()): job()}}, lambda j: gap)
+    assert "⚠️" in cards[0] and "Moda markası deneyimi" in cards[0]

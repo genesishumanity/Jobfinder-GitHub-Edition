@@ -84,6 +84,20 @@ HYBRID_TEXT = re.compile(
 )
 
 
+# "5+ years of professional video editing", "at least 5 years' experience"; "2-5 years" asks for 2.
+REQUIRED_YEARS = re.compile(
+    r"\b(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2}\+?)?\s*(?:years?|yrs?)\b['’]?\s*(?:\+\s*)?(?:of\s+)?(?:[\w/&,-]+\s+){0,5}?"
+    r"(?:experience|editing|leadership|producing|production|working|managing|leading)\b", re.I)
+OWN_HISTORY = re.compile(r"\b(?:we|our|we've|company|founded|agency|over the (?:last|past))\b[^.\n]{0,40}$|\b(?:nice to have|bonus|preferred|a plus)\b[^.\n]{0,40}$", re.I)
+
+
+def required_years(job):
+    """The most years of experience the listing asks for, 0 when it names none."""
+    text = re.sub(r"<[^>]+>", " ", str(job.get("description", "")))
+    return max((int(m.group(1)) for m in REQUIRED_YEARS.finditer(text)
+                if int(m.group(1)) <= 20 and not OWN_HISTORY.search(text[max(0, m.start() - 60):m.start()])), default=0)
+
+
 def countries_in(text):
     return {m.lower() for rx in _REGION_RE.values() for m in rx.findall(str(text or ""))}
 

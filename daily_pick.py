@@ -68,7 +68,7 @@ def pick(jobs, profile, judge=job_judge.judge, clock=time.monotonic):
         print(f"  {'+' if ok else '-'} {job.get('title', '')[:50]} | {job.get('company', '')[:25]} | {verdict['employer']} "
               f"{verdict['can_work_from_turkey']} {verdict['full_time']} {verdict['role_match']}/{verdict['skill_match']}")
         if ok:
-            good.append((job_judge.points(verdict), str(job.get("date_posted") or ""), key, {**job, "ai_reason": verdict["reason"]}))
+            good.append((job_judge.points(verdict), str(job.get("date_posted") or ""), key, {**job, "ai_reason": verdict["reason"], "ai_warning": job_judge.warning(verdict)}))
         else:
             rejected.append(key)
     good.sort(key=lambda row: row[:3], reverse=True)
@@ -119,7 +119,7 @@ def main():
             jobs.setdefault(key, job)
     jobs = {key: job for key, job in jobs.items() if not tn.already_sent(job, state)}
     # Rules may have become stricter since a job was queued.
-    stale = [key for key, job in jobs.items() if tn.precision_blocked(job)]
+    stale = [key for key, job in jobs.items() if tn.precision_blocked(job) or tn.required_years_blocked(job)]
     judged.update({key: now.isoformat() for key in stale})
     jobs = {key: job for key, job in jobs.items() if key not in stale}
     print(f"{len(jobs)} job(s) to judge, room for {room} today")
