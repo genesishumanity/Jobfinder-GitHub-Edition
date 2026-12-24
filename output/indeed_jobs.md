@@ -1,5 +1,5 @@
 # 🟦 Indeed — Video & AI Producer Roles
-*Last updated: 2026-12-23 21:37 UTC*
+*Last updated: 2026-12-24 11:58 UTC*
 
 **0 new role(s)** since last run · 3 total in last 168h
 
