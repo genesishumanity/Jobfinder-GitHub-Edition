@@ -1868,9 +1868,9 @@
     }
   },
   "last_run": {
-    "source_file": "remote_boards_jobs.json",
+    "source_file": "careerops_ats_jobs.json",
     "min_fit": 0.0,
-    "discovered": 1,
+    "discovered": 0,
     "duplicate": 0,
     "geography": 0,
     "remote": 0,
@@ -1887,8 +1887,7 @@
     "delivered": 0,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0,
-    "queued": 1
+    "ledger_errors": 0
   },
   "judged": {
     "shadow light studios|short form video editor - shadow light studios (latam)|ats": "2026-12-22T21:03:18.301529+00:00",
