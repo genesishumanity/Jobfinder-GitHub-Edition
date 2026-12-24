@@ -1863,9 +1863,9 @@
     }
   },
   "last_run": {
-    "source_file": "indeed_jobs.json",
+    "source_file": "remote_boards_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
+    "discovered": 1,
     "duplicate": 0,
     "geography": 0,
     "remote": 0,
@@ -1882,7 +1882,8 @@
     "delivered": 0,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "queued": 1
   },
   "judged": {
     "shadow light studios|short form video editor - shadow light studios (latam)|ats": "2026-12-22T21:03:18.301529+00:00",
@@ -1894,6 +1895,20 @@
     "orbio world|creative ai video editor (vilnius)|vilnius, vilniaus, lithuania": "2026-12-24T06:40:19.705860+00:00",
     "echelonn|ai video creator|european union": "2026-12-24T11:56:19.316057+00:00"
   },
-  "queue": {},
+  "queue": {
+    "awe inspired|video editor|worldwide": {
+      "company": "Awe Inspired",
+      "title": "Video Editor",
+      "location": "Worldwide",
+      "url": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
+      "direct_url": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
+      "date_posted": "2026-12-22",
+      "salary": "$30,000-$50,000",
+      "ats": "RemoteOK",
+      "description": "<h2>About the Role</h2><p>Awe Inspired is looking for a full-time, remote video editor based outside the US to help scale our video program as we create more content than ever across the brand. You'll edit everything from organic and paid social to long- and short-form video, PDP content, and Videowise carousels for our site, working closely with our LA-based social and content team.</p><h2>What You'll Work On</h2><ul><li><strong>PDP / site video edits</strong> and Videowise carousels, turning existing product and campaign footage into short-form clips optimized for product pages, collection pages, and homepage</li><li><strong>Founder footage</strong> edited for social and paid ads, adapting a single shoot into multiple cuts and aspect ratios</li><li><strong>Campaign content</strong> tied to seasonal and brand campaigns, matching narrative and visual direction set by the creative team</li><li><strong>Organic Social First videos</strong> optimized for TikTok and Reels featuring trends and translating our brand into culturally relevant and digestible video content</li><li><strong>Paid social creative</strong> for Meta and TikTok, including ad variations, new hooks, and fast iterations for testing, plus pulling from our video archive each week to reskin past footage into fresh creative</li><li><strong>Long-form video</strong> such as founder interviews, brand stories, and YouTube content, plus short-form cutdowns</li></ul><h2>What We're Looking For</h2><ul><li>Proven experience editing for ecommerce, DTC, or fashion/jewelry brands</li><li>Comfortable working across formats: vertical social, square, 16:9 CTV/ads, and platform-specific specs (Meta, TikTok, YouTube, Videowise)</li><li>Strong sense of pacing for short-form and product-focused content</li><li>Able to take raw or B-roll-heavy footage and build a compelling edit without a shot-by-shot script, though our team can provide for more complicated edits</li><li>Experience adapting one asset into multiple cuts/aspect ratios efficiently</li><li>Comfortable with fast turnaround and high volume: multiple videos per day across a full-time workload</li><li>Strong written and spoken English for async feedback and briefs</li></ul><h2>Tools</h2><ul><li>Premiere Pro, Final Cut Pro, CapCut Pro or equivalent (required)</li><li>Familiarity with Videowise or similar video commerce platforms (preferred, not required)</li><li>Comfortable receiving footage/briefs via Google Drive and delivering via Frame.io</li></ul><h2>Working Style</h2><ul><li>Reports into the Director of Social and Content</li><li>Rolling workflow: briefs delivered weekly, edits reviewed and revised in rounds</li><li>Clear documentation and file naming expected for handoff and archiving</li><li>Minimum 4 hours of daily overlap with Pacific Time (PT), Monday to Friday, for briefs, reviews, and feedback calls</li><li>Day-to-day communication over Slack, with work tracked in Asana</li></ul><h2>Scope &amp; Structure</h2><ul><li>Full-time, 40 hours per week, fully remote (outside the US)</li><li>Engaged as a full-time international contractor through Deel, paid monthly in USD</li></ul><h2>To Apply</h2><p>Please share:</p><ul><li>Reel or portfolio link with examples across at least two of: PDP/product video, founder/talking-head content, campaign edits, UGC-style edits</li><li>How many short-form videos you typically edit in a full workday</li><li>Your location, time zone, and the hours you can overlap with Pacific Time</li></ul><br/><br/>Please mention the word **INGENIOUSLY** and tag RNDAuODQuMjE2Ljg4 when applying to show you read the job post completely (#RNDAuODQuMjE2Ljg4). This is a beta feature to avoid spam applicants. Companies can search these words to find applicants that read this and see they're human.",
+      "is_remote": true,
+      "queued_at": "2026-12-24T12:50:49.541385+00:00"
+    }
+  },
   "contacted": {}
 }
