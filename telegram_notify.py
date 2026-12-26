@@ -778,6 +778,25 @@ def required_years_blocked(job):
     return required_years(job) > float(config().get("max_required_years", 99))
 
 
+PAY_AMOUNT = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(k)?", re.I)
+PAY_MONTH = re.compile(r"/\s*(?:ay|mo|month)\b|\b(?:a|per) month\b|\bmonthly\b", re.I)
+PAY_YEAR = re.compile(r"/\s*(?:yıl|yr|year)\b|\b(?:a|per) year\b|\bannual", re.I)
+
+
+def pay_too_low(job):
+    """True when the listing states monthly or yearly USD/EUR/GBP pay whose top is under the floor.
+
+    Pay with no stated period or in another currency is not guessed at.
+    """
+    floor = config().get("min_monthly_usd", 0)
+    text = str(job.get("salary") or "")
+    if not floor or not re.search(r"[$€£]|\b(?:USD|EUR|GBP)\b", text):
+        return False
+    months = 1 if PAY_MONTH.search(text) else 12 if PAY_YEAR.search(text) else 0
+    top = max((float(n.replace(",", "")) * (1000 if k else 1) for n, k in PAY_AMOUNT.findall(text)), default=0)
+    return bool(months and top and top / months < floor)
+
+
 def rejection(job):
     """The hard rule a listing breaks, or None when it may be judged and sent."""
     from final_filter import language_blocked, dead_link
@@ -797,6 +816,8 @@ def rejection(job):
         return "off_mission_role"
     if on_camera_gig_blocked(job):
         return "on_camera_gig"
+    if pay_too_low(job):
+        return "low_pay"
     reason = precision_blocked(job)
     if reason:
         return reason

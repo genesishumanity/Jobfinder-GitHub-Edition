@@ -20,7 +20,7 @@ def test_djinni_keeps_only_worldwide_full_time():
     url = "https://djinni.co/jobs/1-x/"
     job = r.djinni_job(url, page())
     assert job["company"] == "Acme" and job["salary"] == "$1500-2000/ay" and job["date_posted"] == "2026-12-20"
-    assert t.rejection({**job, "verified_live": True}) is None
+    assert t.rejection({**job, "salary": "", "verified_live": True}) is None
     for bad in ({"place": "Ukraine"}, {"kind": "Part-time"}, {"until": "2020-01-01"},
                 {"text": "Freelance Consulting"}, {"text": "Our channel has 300,000+ subscribers"}):
         assert r.djinni_job(url, page(**bad)) is None, bad
