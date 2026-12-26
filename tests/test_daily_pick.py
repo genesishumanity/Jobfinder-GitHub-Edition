@@ -158,3 +158,18 @@ def test_a_missing_must_have_is_a_warning_on_the_card(monkeypatch, tmp_path):
     assert job_judge.suits(gap) and job_judge.warning({**gap, "missing": "none"}) == ""
     _, cards, _ = run(monkeypatch, tmp_path, {"ids": [], "records": {}, "queue": {tn.role_key(job()): job()}}, lambda j: gap)
     assert "⚠️" in cards[0] and "Moda markası deneyimi" in cards[0]
+
+
+def test_stated_pay_under_the_floor_is_dropped(monkeypatch):
+    monkeypatch.setattr(tn, "config", lambda: {"min_monthly_usd": 2200})
+    for low in ("$1000-1500/ay", "$1500-2000/ay", "$9,600-15,000/yıl", "18,000-24,000 EUR/year", "$1.5K a month"):
+        assert tn.pay_too_low(job(salary=low)), low
+        assert tn.rejection(job(salary=low, verified_live=True)) == "low_pay"
+    for fine in ("$1500-3500/ay", "$4000-6000/ay", "$2200/ay", "$30,000-$50,000", "$9000–$25k/mo", "₹300K–₹600K a year",
+                 "50 an hour", "12-15 USD", "Not listed", "", None):
+        assert not tn.pay_too_low(job(salary=fine)), fine
+
+
+def test_no_floor_set_keeps_every_pay(monkeypatch):
+    monkeypatch.setattr(tn, "config", lambda: {})
+    assert not tn.pay_too_low(job(salary="$500/ay"))
