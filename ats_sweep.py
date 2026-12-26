@@ -32,6 +32,8 @@ BOARDS = {
 WORKERS = {"greenhouse": 10, "lever": 8, "ashby": 12}
 WORKABLE = "https://jobs.workable.com/api/v1/jobs?"
 WORKABLE_TERMS = ("creative producer", "video editor", "AI video", "video producer", "AI producer")
+# Companies that make many video ads but are missing from the directory (each checked 2026-12-26).
+EXTRA_SLUGS = {"ashby": ("aios", "uplane", "universe", "115ventures", "sintra", "headway", "Rosabella", "whiskeylibrary")}
 UA = {"User-Agent": "Mozilla/5.0 (compatible; job-board-reader)", "Accept": "application/json"}
 DEAD_PATH = os.path.join("output", "ats_dead_boards.json")
 DEST = os.path.join("output", "ats_sweep_jobs.json")
@@ -124,7 +126,8 @@ def parse_board(ats, slug, data):
 
 
 def sweep(ats, dead, limit=0):
-    slugs = [s for s in get_json(DIRECTORY.format(ats)) if isinstance(s, str) and s not in dead]
+    known = [s for s in get_json(DIRECTORY.format(ats)) if isinstance(s, str)]
+    slugs = [s for s in dict.fromkeys([*EXTRA_SLUGS.get(ats, ()), *known]) if s not in dead]
     random.shuffle(slugs)  # if time runs out, a different part is skipped next run
     slugs = slugs[:limit] if limit else slugs
     deadline = time.monotonic() + BUDGET_SECONDS
