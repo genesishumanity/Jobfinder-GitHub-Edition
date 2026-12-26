@@ -185,7 +185,12 @@ def djinni_job(url, page):
         return None
     if DJINNI_SKIP.search(str(data.get("description"))):
         return None
-    pay = re.search(r">\s*(\$\d[\d-]*)\s*<", page)
+    # Only the pay this job states: the page also shows the average of similar jobs.
+    pay = ((data.get("baseSalary") or {}).get("value") or {}) if isinstance(data.get("baseSalary"), dict) else {}
+    low, high = pay.get("minValue"), pay.get("maxValue")
+    stretch = re.search(r"Considering up to \$(\d+)", page)
+    if high and stretch:
+        high = max(high, int(stretch.group(1)))
     years = re.search(r"(\d+)\s+years?\s+of\s+experience", plain(page))
     text = plain(data.get("description"))
     if years:
@@ -195,7 +200,7 @@ def djinni_job(url, page):
         "title": str(data.get("title") or "").strip(),
         "location": "Worldwide", "url": url, "direct_url": url,
         "date_posted": str(data.get("datePosted") or "")[:10],
-        "salary": pay.group(1) + "/ay" if pay else "",
+        "salary": f"${low or high}-{high or low}/ay" if low or high else "",
         "job_type": "Full-time", "ats": "Djinni", "description": text[:12000], "is_remote": True,
     }
 
