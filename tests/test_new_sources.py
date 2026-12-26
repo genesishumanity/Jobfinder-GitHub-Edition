@@ -9,10 +9,12 @@ import telegram_notify as t
 AD = "We make AI video ads for Meta with Kling and Runway."
 
 
-def page(place="Worldwide", kind="Fulltime", text=AD, title="AI Video Editor", until="2999-01-01"):
+def page(place="Worldwide", kind="Fulltime", text=AD, title="AI Video Editor", until="2999-01-01", pay=(1500, 2000), extra=""):
     data = {"@type": "JobPosting", "title": title, "description": text, "datePosted": "2026-12-20T10:00:00",
             "validThrough": until, "hiringOrganization": {"name": "Acme"}}
-    return (f'<script type="application/ld+json">{json.dumps(data)}</script><span> $1500-2000 </span>'
+    if pay:
+        data["baseSalary"] = {"@type": "MonetaryAmount", "currency": "USD", "value": {"minValue": pay[0], "maxValue": pay[1], "unitText": "MONTH"}}
+    return (f'<script type="application/ld+json">{json.dumps(data)}</script><strong id="salary-suggestion">$900-1100</strong>{extra}'
             f'<span class="location-text">{place}</span><div>Employment: {kind}</div><b>2 years of experience</b>')
 
 
@@ -25,6 +27,12 @@ def test_djinni_keeps_only_worldwide_full_time():
                 {"text": "Freelance Consulting"}, {"text": "Our channel has 300,000+ subscribers"}):
         assert r.djinni_job(url, page(**bad)) is None, bad
     assert r.djinni_job(url, "") is None
+
+
+def test_djinni_pay_is_the_jobs_own():
+    url = "https://djinni.co/jobs/1-x/"
+    assert r.djinni_job(url, page(pay=None))["salary"] == ""  # the average of similar jobs is not this job's pay
+    assert r.djinni_job(url, page(extra="<small> Considering up to $2500 </small>"))["salary"] == "$1500-2500/ay"
 
 
 @pytest.mark.parametrize("title", [
