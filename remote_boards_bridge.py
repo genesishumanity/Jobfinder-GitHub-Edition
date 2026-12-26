@@ -32,7 +32,15 @@ from final_filter import eligible_location
 
 REMOTE_OK_API = "https://remoteok.com/api"
 REMOTIVE_API = "https://remotive.com/api/remote-jobs"
-WWR_RSS = "https://weworkremotely.com/remote-jobs.rss"
+WWR_FEEDS = tuple("https://weworkremotely.com/" + path for path in (
+    "remote-jobs.rss",  # newest 100 only; the category feeds go further back
+    "categories/remote-sales-and-marketing-jobs.rss", "categories/remote-design-jobs.rss",
+    "categories/all-other-remote-jobs.rss"))
+DJINNI = "https://djinni.co/jobs/rss/?"
+DJINNI_SEARCHES = ("primary_keyword=Video+Editor", "all_keywords=Higgsfield", "all_keywords=Creative+Producer", "all_keywords=AI+video")
+DJINNI_MAX_PAGES = 40
+# The form says full-time, the text says a gig or a YouTube channel's own editor.
+DJINNI_SKIP = re.compile(r"freelance consult|potential full[- ]time|\b\d[\d,.]*\s?[km]?\+?\s+subscribers\b", re.I)
 HIMALAYAS_SEARCH = "https://himalayas.app/jobs/api/search?country=TR&q="
 HIMALAYAS_TERMS = ("video editor", "video producer", "creative producer", "AI video", "AI producer", "short form video", "filmmaker", "youtube editor", "video content", "creative lead", "AI creative")
 JOBICY_API = "https://jobicy.com/api/v2/remote-jobs?count=100&tag="
@@ -150,7 +158,72 @@ def fetch_remotive():
 
 
 def fetch_wwr():
-    xml_text = _fetch_text(WWR_RSS)
+    jobs = {}
+    for feed in WWR_FEEDS:
+        for job in _wwr_feed(feed):
+            jobs.setdefault(job["url"], job)
+    return list(jobs.values())
+
+
+def djinni_job(url, page):
+    """Job from a Djinni page; None unless full-time and open to every country."""
+    from ats_sweep import plain
+    places = [plain(p) for p in re.findall(r'class="location-text">(.*?)</span>', page, re.S)]
+    if "Worldwide" not in places or not re.search(r"Employment:\s*Full-?time", page, re.I):
+        return None
+    data = None
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            found = json.loads(block, strict=False)
+        except ValueError:
+            continue
+        if isinstance(found, dict) and found.get("@type") == "JobPosting":
+            data = found
+    if not data:
+        return None
+    if str(data.get("validThrough") or "9999")[:10] < datetime.now(timezone.utc).strftime("%Y-%m-%d"):
+        return None
+    if DJINNI_SKIP.search(str(data.get("description"))):
+        return None
+    pay = re.search(r">\s*(\$\d[\d-]*)\s*<", page)
+    years = re.search(r"(\d+)\s+years?\s+of\s+experience", plain(page))
+    text = plain(data.get("description"))
+    if years:
+        text += f"\n\nRequired: {years.group(1)}+ years of experience"
+    return {
+        "company": str((data.get("hiringOrganization") or {}).get("name") or "").strip(),
+        "title": str(data.get("title") or "").strip(),
+        "location": "Worldwide", "url": url, "direct_url": url,
+        "date_posted": str(data.get("datePosted") or "")[:10],
+        "salary": pay.group(1) + "/ay" if pay else "",
+        "job_type": "Full-time", "ats": "Djinni", "description": text[:12000], "is_remote": True,
+    }
+
+
+def fetch_djinni():
+    import time
+    links = {}
+    for search in DJINNI_SEARCHES:
+        try:
+            root = ET.fromstring(_fetch_text(DJINNI + search) or "")
+        except ET.ParseError:
+            print(f"  WARNING: Djinni feed unreadable: {search}")
+            continue
+        for item in root.findall(".//item"):
+            if role_matches(item.findtext("title")):
+                links[str(item.findtext("link") or "").strip()] = True
+    jobs = []
+    for url in list(links)[:DJINNI_MAX_PAGES]:
+        time.sleep(1)
+        job = djinni_job(url, _fetch_text(url) or "") if url.startswith("https://djinni.co/jobs/") else None
+        if job:
+            jobs.append(job)
+    print(f"  Djinni: {len(links)} role matches, {len(jobs)} worldwide full-time")
+    return jobs
+
+
+def _wwr_feed(feed):
+    xml_text = _fetch_text(feed)
     if not xml_text or len(xml_text) < 1000:
         print(f"  WARNING: WWR RSS came back {'empty' if not xml_text else f'only {len(xml_text)} bytes'} — likely IP-blocked from this runner, not a real empty feed.")
         return []
@@ -361,6 +434,7 @@ def main():
     wwr_jobs = fetch_wwr()
     himalayas_jobs = fetch_himalayas()
     jobicy_jobs = fetch_jobicy()
+    djinni_jobs = fetch_djinni()
     previous = {}
     try:
         with open(args.dest_json, encoding="utf-8") as handle:
@@ -370,7 +444,7 @@ def main():
     # Personal YouTube channels: off unless config.json asks for them.
     yt_jobs = fetch_ytjobs([j for j in previous.get("jobs", []) if isinstance(j, dict)]) if use_ytjobs() else []
     jobs_by_url = {}
-    for job in remoteok_jobs + remotive_jobs + wwr_jobs + himalayas_jobs + jobicy_jobs + yt_jobs:
+    for job in remoteok_jobs + remotive_jobs + wwr_jobs + himalayas_jobs + jobicy_jobs + djinni_jobs + yt_jobs:
         if job["url"]:
             jobs_by_url[job["url"]] = job
     jobs = list(jobs_by_url.values())
@@ -388,6 +462,7 @@ def main():
             "wwr_matched": len(wwr_jobs),
             "himalayas_matched": len(himalayas_jobs),
             "jobicy_matched": len(jobicy_jobs),
+            "djinni_matched": len(djinni_jobs),
             "ytjobs_matched": len(yt_jobs),
         },
         "jobs": jobs,
@@ -409,6 +484,7 @@ def main():
         "wwr_matched": len(wwr_jobs),
         "himalayas_matched": len(himalayas_jobs),
         "jobicy_matched": len(jobicy_jobs),
+        "djinni_matched": len(djinni_jobs),
         "matched": len(jobs),
         "new": len(new_jobs),
     }, ensure_ascii=False))

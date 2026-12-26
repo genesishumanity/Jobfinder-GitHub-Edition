@@ -178,6 +178,7 @@ ALLOWED_SOURCE_DOMAINS = re.compile(
     r"(?:^|\.)weworkremotely\.com$|"
     r"(?:^|\.)himalayas\.app$|"
     r"(?:^|\.)jobicy\.com$|"
+    r"(?:^|\.)djinni\.co$|"
     r"(?:^|\.)ytjobs\.co$|"
     r"(?:^|\.)ziprecruiter\.com$|"
     r"(?:^|\.)glassdoor\.com$",
@@ -398,7 +399,7 @@ WRONG_ROLE_TITLE = re.compile(
 # UGC titles are creator/influencer gigs unless they carry a senior craft word
 # ("Creative Lead (Social & UGC)" stays).
 UGC_TITLE = re.compile(r"\bugc\b|user[- ]generated", re.I)
-UGC_SENIOR = re.compile(r"\b(?:lead|director|strateg\w*|producer|head)\b", re.I)
+UGC_SENIOR = re.compile(r"\b(?:editor|lead|director|strateg\w*|producer|head)\b", re.I)
 US_EMPLOYMENT = re.compile(
     r"401\(k\)|\bW-?2\b|"
     r"authori[sz]ed to work (?:for any employer )?in the (?:US|U\.S\.?|United States)|"
@@ -414,7 +415,7 @@ WORKABLE_PLACE = re.compile(
     r"istanbul|i̇stanbul|türkiye|turkiye|turkey",
     re.I,
 )
-GENERIC_LOCATION = re.compile(r"\b(?:remote|telecommute|hybrid|work from home|wfh|flexible|multiple locations)\b", re.I)
+GENERIC_LOCATION = re.compile(r"\b(?:remote|telecommute|hybrid|work from home|wfh|flexible|multiple locations|(?:uk|cet|gmt|european) (?:business )?hours)\b", re.I)
 
 
 # Required relocation anywhere but Istanbul, and required languages the
@@ -422,8 +423,8 @@ GENERIC_LOCATION = re.compile(r"\b(?:remote|telecommute|hybrid|work from home|wf
 RELOCATION_TITLE = re.compile(r"relocat\w*\s+to\s+(?!istanbul|türkiye|turkiye|turkey)\w+", re.I)
 REQUIRED_LANGUAGE = re.compile(
     r"(?:fluent|fluency|native|proficien\w*|business[- ]level)\s+(?:in\s+)?(?:\w+\s+and\s+)?"
-    r"(?:italian|german|french|spanish|dutch|arabic|portuguese|polish|russian)\b"
-    r"|\b(?:italian|german|french|spanish|dutch|arabic|portuguese|polish|russian)\s+(?:is\s+)?(?:required|mandatory|essential|native)",
+    r"(?:italian|german|french|spanish|dutch|arabic|portuguese|polish|russian|ukrainian)\b"
+    r"|\b(?:italian|german|french|spanish|dutch|arabic|portuguese|polish|russian|ukrainian)\s+(?:is\s+)?(?:required|mandatory|essential|native)",
     re.I,
 )
 
@@ -454,10 +455,10 @@ NOT_FULL_TIME_TEXT = re.compile(
     r"\b(?:this|the)\s+(?:is\s+(?:a|an)\s+|role\s+is\s+(?:a|an)\s+)?(?:freelance|contract|part[- ]time|temporary|project[- ]based)\s+"
     r"(?:role|position|opportunity|job|basis|engagement|gig)\b|"
     r"\b(?:independent|1099)\s+contractor\b|\bon a (?:freelance|contract|part[- ]time|project) basis\b|"
-    r"\bpaid per (?:video|project|edit|piece)\b|\bper[- ]video (?:rate|pay)\b|"
+    r"\bon[- ]demand basis\b|\bpaid per (?:video|project|edit|piece)\b|\bper[- ]video (?:rate|pay)\b|"
     r"\$\s?\d+(?:\.\d+)?\s*(?:/|per|an)\s*(?:hr|hour)\b", re.I)
 FULL_TIME = re.compile(
-    r"(?<!not )(?<!not a )(?<!part-time or )(?<!become )(?<!into )(?<!to )\bfull[- ]?time\b(?! (?:opportunit|potential|conversion))|\b40\+? ?(?:hours|hrs)\b", re.I)
+    r"(?<!not )(?<!not a )(?<!part-time or )(?<!become )(?<!into )(?<!to )\bfull[-_ ]?time\b(?! (?:opportunit|potential|conversion))|\b40\+? ?(?:hours|hrs)\b", re.I)
 # "US-based company" or "US clients" is normal for employers that hire abroad;
 # only wording about the PERSON's location or work permit counts.
 _US = r"(?:the\s+)?(?:us|usa|u\.s\.(?:a\.)?|united states)(?![\w-])"
@@ -477,7 +478,10 @@ PERSON_ELSEWHERE = re.compile(
 def not_full_time(job):
     description = str(job.get("description", ""))
     kind = f"{job.get('job_type', '')} {job.get('work_arrangement', '')}"
-    if GIG_TITLE.search(str(job.get("title", ""))) or GIG_TYPE.search(kind):
+    title = str(job.get("title", ""))
+    if FULL_TIME.search(description):  # "(contract)" in the title of a role whose text says full-time
+        title = re.sub(r"\bcontract\b", " ", title, flags=re.I)
+    if GIG_TITLE.search(title) or GIG_TYPE.search(kind):
         return True
     return bool(CONTRACT_TYPE.search(kind) or NOT_FULL_TIME_TEXT.search(description)) and not (
         FULL_TIME.search(description) or FULL_TIME.search(kind))
@@ -487,8 +491,12 @@ def not_full_time(job):
 REGION_TITLE = re.compile(r"\b(?:latam|latin america|south america|north america|apac|south asia)\b", re.I)
 
 
+AI_MOTION_TITLE = re.compile(r"\bmotion\s+(?:graphics?\s+)?designer\b", re.I)
+
+
 def precision_blocked(job):
     """Return a reason string when a listing can't be a fit, else None."""
+    from discovery_lanes import ROLE_TERMS
     title = str(job.get("title", ""))
     if RELOCATION_TITLE.search(title):
         return "country_restricted"
@@ -497,7 +505,9 @@ def precision_blocked(job):
         return "language_required"
     if CRAFT_TITLE.search(title) and not re.search(r"conceptual|creative technolog|creative design team lead", title, re.I):
         return "wrong_role"
-    if WRONG_ROLE_TITLE.search(title) or (UGC_TITLE.search(title) and not UGC_SENIOR.search(title)):
+    # "Motion Designer (AI-first)" passed ROLE_TERMS as video work; its "designer" is not graphic design.
+    craft = AI_MOTION_TITLE.sub(" ", title) if ROLE_TERMS.search(title) else title
+    if WRONG_ROLE_TITLE.search(craft) or (UGC_TITLE.search(title) and not UGC_SENIOR.search(title)):
         return "wrong_role"
     from final_filter import HYBRID_TEXT, TURKEY, countries_in, non_latin, open_to_turkey, turkey_evidence, turkish_local
     if non_latin(job):

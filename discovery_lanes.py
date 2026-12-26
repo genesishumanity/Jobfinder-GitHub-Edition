@@ -53,13 +53,17 @@ _ROLE_TERM_PATTERNS = {
 DELIVERY_ONLY_TERMS = [
     "generative ai creative", "motion graphics editor", "video editörü", "video kurgu",
     "kreatif prodüktör", "yaratıcı yapımcı", "editor, video", "video content producer", "youtube producer", "creative lead",
+    "ad video editor", "ai motion designer",
 ]
 _EXTRA_PATTERNS = {
     "motion graphics editor": r"\bmotion\s+graphics?\s+(?:editor|artist)\b",
     "editor, video": r"\beditor\b[\s,/-]+\bvideo\b",
     "creative lead": r"\bcreative\s+(?:design\s+)?(?:team\s+)?lead\b|\blead\s+creative\b",
     "youtube producer": r"\byoutube\s+(?:video\s+)?(?:producer|editor|production\s+manager)\b|\bproduction\s+manager\b.{0,5}\byoutube\b",
-    "video content producer": r"\bvideo\s+content\s+(?:producer|lead)\b",
+    "video content producer": r"\bvideo\s+content\s+(?:producer|lead|editor|creator)\b",
+    "ad video editor": r"\b(?:ads?|ugc|creative|performance|social|content)\s+(?:ads?\s+|video\s+|content\s+)?editor\b(?=.*\b(?:ads?|ugc|video|ai|creative)\b)|\b(?:ads?|ugc)\s+editor\b",
+    # A plain motion designer is another craft; one who makes AI or ad videos is not.
+    "ai motion designer": r"\bmotion\s+(?:graphics?\s+)?designer\b(?=.*\b(?:ai|video|ads?)\b)|\b(?:ai|video)\b[^|]*\bmotion\s+(?:graphics?\s+)?designer\b",
 }
 _ROLE_TERM_PATTERNS.update(_EXTRA_PATTERNS)
 ROLE_TERMS = re.compile(
