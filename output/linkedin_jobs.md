@@ -1,12 +1,16 @@
 # 🔥 LinkedIn — Video & AI Producer Roles
-*Last updated: 2026-12-25 19:05 UTC*
+*Last updated: 2026-12-26 11:15 UTC*
 
-**2 new role(s)** since last run · 14 total in last 168h
+**3 new role(s)** since last run · 14 total in last 168h
 
-### [Creative AI Video Editor](https://www.linkedin.com/jobs/view/4504621030/) — Orbio World
-- 📍 **Location:** Kaunas, Kaunas, Lithuania
-- 🕒 **Posted:** 2026-12-22
+### [Freelance Video Editor](https://www.linkedin.com/jobs/view/4506386638/) — TAY DİJİTAL
+- 📍 **Location:** Kartal, Istanbul, Türkiye
+- 🕒 **Posted:** 2026-12-26
 
-### [Video Editor Performance Marketing (m/f/d) remote](https://www.linkedin.com/jobs/view/4503313434/) — Beilmann Marketing
-- 📍 **Location:** Mannheim, Baden-Württemberg, Germany
-- 🕒 **Posted:** 2026-12-19
+### [Video Editörü](https://www.linkedin.com/jobs/view/4504701124/) — Hair Center of Turkey
+- 📍 **Location:** Bakırköy, Istanbul, Türkiye
+- 🕒 **Posted:** 2026-12-26
+
+### [Video Editor (Ads)](https://www.linkedin.com/jobs/view/4502831362/) — Hello Klean
+- 📍 **Location:** Greater London, England, United Kingdom
+- 🕒 **Posted:** 2026-12-21
