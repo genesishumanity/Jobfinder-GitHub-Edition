@@ -1933,17 +1933,17 @@
     }
   },
   "last_run": {
-    "source_file": "careerops_ats_jobs.json",
+    "source_file": "google_jobs.json",
     "min_fit": 0.0,
-    "discovered": 4,
+    "discovered": 22,
     "duplicate": 0,
-    "geography": 0,
+    "geography": 5,
     "remote": 0,
     "restricted": 0,
     "language": 0,
     "domain": 0,
-    "gig_marketplace": 2,
-    "untrusted_source": 0,
+    "gig_marketplace": 0,
+    "untrusted_source": 15,
     "off_mission_role": 0,
     "on_camera_gig": 0,
     "dead_link": 0,
@@ -1953,7 +1953,7 @@
     "failed": 0,
     "pending_reconciliation": 0,
     "ledger_errors": 0,
-    "no_turkey_evidence": 1,
+    "wrong_role": 1,
     "country_restricted": 1
   },
   "judged": {
