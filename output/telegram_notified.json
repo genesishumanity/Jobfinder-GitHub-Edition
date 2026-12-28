@@ -1933,12 +1933,12 @@
     }
   },
   "last_run": {
-    "source_file": "remote_boards_jobs.json",
+    "source_file": "linkedin_jobs.json",
     "min_fit": 0.0,
-    "discovered": 0,
+    "discovered": 4,
     "duplicate": 0,
     "geography": 0,
-    "remote": 0,
+    "remote": 1,
     "restricted": 0,
     "language": 0,
     "domain": 0,
@@ -1952,7 +1952,9 @@
     "delivered": 0,
     "failed": 0,
     "pending_reconciliation": 0,
-    "ledger_errors": 0
+    "ledger_errors": 0,
+    "queued": 2,
+    "country_restricted": 1
   },
   "judged": {
     "shadow light studios|short form video editor - shadow light studios (latam)|ats": "2026-12-22T21:03:18.301529+00:00",
@@ -1978,6 +1980,29 @@
     "wonderbrains agency|creative producer|worldwide": "2026-12-27T06:26:09.149015+00:00",
     "plax ent llc|video editor for dtc e-commerce brand meta ads (ai-driven)|worldwide": "2026-12-27T06:26:09.149015+00:00"
   },
-  "queue": {},
+  "queue": {
+    "superworq|video editor (long form)|united states": {
+      "company": "Superworq",
+      "title": "Video Editor (Long Form)",
+      "location": "United States",
+      "url": "https://www.linkedin.com/jobs/view/4505574360/",
+      "date_posted": "2026-12-28",
+      "salary": "",
+      "ats": "LinkedIn",
+      "description": "About The Company\n\nElectrify is a dynamic and fast-growing digital media company operating within the creator economy. We specialize in investing in and scaling creators who have an established presence on YouTube. Our portfolio includes a variety of leading channels, among which The Rundown stands out as a flagship brand. The Rundown is recognized as the world’s largest AI community, dedicated to informing millions globally about artificial intelligence—its developments, significance, and practical applications. Through our daily newsletter, social media channels, and AI University, we engage and educate thousands of members, providing hands-on learning experiences with AI tools. At Electrify, we are passionate about building the future of media by empowering creators and delivering impactful content.\n\nAbout The Role\n\nWe are seeking a skilled Video Editor (Long Form) to join The Rundown’s video production team. This role involves collaborating closely with other team members to produce engaging video content primarily for The Rundown’s YouTube channel. The Video Editor will be responsible for managing the entire editing process of 8 to 15 minute videos, including motion graphics, sound mixing, and visual enhancement. The ideal candidate will have a strong understanding of video production workflows, a keen eye for detail, and the ability to maintain the channel’s visual style while optimizing content for platform performance. This role requires a self-motivated individual who can manage multiple projects efficiently and consistently deliver high-quality videos that captivate and retain audience attention.\n\nQualifications\n\n2-5 years of professional experience editing content for YouTube and/or other social media platforms.\nMastery of Adobe After Effects and Adobe Premiere Pro.\nSolid understanding of motion graphics workflows; animation experience is a plus.\nExpert-level skills in full stack editing including color grading, audio mixing, sound effects, music selection, and final packaging.\nStrong understanding of good design principles.\nExcellent communication and collaboration skills.\nAbility to work independently with close attention to detail and ownership of deliverables.\nDesirable: Interest in AI, technology, and digital media.\n\nResponsibilities\n\nEdit raw interview recordings into polished, engaging videos suitable for YouTube.\nCreate and incorporate motion graphics such as lower-third text animations to display guest and host information.\nEnsure high video quality by applying appropriate color correction, audio mixing, sound effects, and music selection before final export.\nMaintain the established visual style of The Rundown channel while staying up-to-date with current platform trends.\nOptimize video edits to maximize viewer retention through engaging intros, tight pacing, and strategic text and visual placement.\nManage multiple projects simultaneously, maintaining consistent quality across all outputs.\n\nBenefits\n\nWork remotely from anywhere with a reliable internet connection, supported by a technology allowance.\nFlexible working hours to promote work-life balance.\nEmployee referral program to reward your network connections.\nOpportunity to work in a fast-paced, vibrant, and innovative environment that encourages rapid learning and professional growth.\nSupportive, inclusive, and collaborative team culture.\n\nEqual Opportunity\n\nElectrify is an equal opportunity employer committed to fostering an inclusive and innovative environment. We provide employment opportunities without regard to age, race, color, ancestry, national origin, religion, disability, sex, gender identity or expression, sexual orientation, or any other protected status in accordance with applicable law. We believe that diversity and inclusion are fundamental to our success and actively promote a culture that embraces diverse perspectives and drives positive change.\n\nShow more\n\nShow less\n\nSeniority level\n\nAssociate\n\nEmployment type\n\nFull-time\n\nIndustries\n\nSoftware Development",
+      "queued_at": "2026-12-28T13:29:24.214352+00:00"
+    },
+    "crafthub|e-commerce content creator & ai video editor (thai speaking)|thailand": {
+      "company": "Crafthub",
+      "title": "E-commerce Content Creator & AI Video Editor (Thai Speaking)",
+      "location": "Thailand",
+      "url": "https://www.linkedin.com/jobs/view/4505526964/",
+      "date_posted": "2026-12-28",
+      "salary": "",
+      "ats": "LinkedIn",
+      "description": "ABOUT CRAFTHUB (\nTen Digital’s products)\nCraftHub sells officially licensed craft kits from Disney, Marvel and Star Wars in Thailand: pre-painted wooden 3D build kits (Spider-Man, Iron Man, Darth Vader, Stormtrooper, Black Panther), wooden puzzles including the Avengers: Doomsday collection, book nooks, diamond painting and paint-by-numbers. We sell on TikTok Shop, Shopee, Lazada and craft-hub.co.\nTHE ROLE\n\nYou own our daily short-video output and product images. The goal is sales: every video carries a product link (yellow basket) on TikTok Shop or Shopee Video. You use AI image and video tools yourself, and one assistant also generates AI clips to help you keep up the volume.\nWHAT YOU'LL DO\n\n5 short videos per day\n(vertical 9:16, about 15–45 seconds), each with the product basket attached, on TikTok Shop and Shopee Video, reused on Reels and Facebook.\nPlan each day's videos: hook, angle and product, such as unboxing, build timelapse, 360° turn, desk setup, gift ideas and sale days.\nGenerate AI clips and images yourself, brief the assistant on the rest, and check every AI output against the real product before using it.\nShoot real product footage on a phone when a video needs it.\nEdit, add Thai subtitles and on-screen text, choose commercially licensed sound, write the caption and link the right product.\nProduct images:\nlisting images, ad images (1:1, 4:5, 9:16), video covers and sale banners, with Thai text set in real fonts.\nReview views, basket clicks and orders per video every week, and make more of what sells.\n\nWHAT YOU BRING\n\nA portfolio of short selling videos you edited yourself, ideally with the basket attached, and you can say which ones sold and why.\nFast, clean editing in CapCut or Premiere: you can finish 5 short videos in a working day.\nImage skills in Photoshop or Canva.\nHands-on AI skills:\nyou can generate usable clips and images yourself with tools such as Kling, Veo / Google Flow or Nano Banana, and fix AI errors (warped logos, colour drift, extra parts).\nThai copywriting that reads like a native speaker wrote it; good file discipline and on-time delivery.\nNice to have:\nTikTok Shop or Shopee store experience, a love of Marvel, Star Wars or collectibles, comfortable on camera or voice-over, able to read English briefs.\n\nWE OFFER\n\nFully work from home:\nwork from anywhere in Thailand; product samples are sent to you.\nCompetitive salary\nOne assistant who generates AI clips alongside you.\nAll AI tool and software subscriptions paid by the company.\n\nNOTE FROM HR:\nPlease include your portfolio link and WhatsApp number in your resume. This will help our HR team better assess your experience and easily contact you if you pass the initial screening\n\nShow more\n\nShow less\n\nSeniority level\n\nMid-Senior level\n\nEmployment type\n\nFull-time\n\nIndustries\n\nRetail",
+      "queued_at": "2026-12-28T13:29:24.779331+00:00"
+    }
+  },
   "contacted": {}
 }
