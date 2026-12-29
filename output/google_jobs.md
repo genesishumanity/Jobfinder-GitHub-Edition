@@ -1,106 +1,117 @@
 # 🔎 Google Jobs — Video & AI Producer Roles
-*Last updated: 2026-12-28 17:11 UTC*
+*Last updated: 2026-12-29 15:24 UTC*
 
-**19 new role(s)** since last run · 33 total in last 168h
+**21 new role(s)** since last run · 36 total in last 168h
 
-### [Video Editor: $100-$150 per video ( 15 - 20min videos )](https://ytjobs.co/job/46579?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Chris and Ivy
+### [Video Editor - Fully Remote](https://www.monster.com/job-openings/video-editor-fully-remote-new-york-ny--cf97168a-73d2-4491-8847-b8736d13c6bb?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Mercor
 - 📍 **Location:** Anywhere
-- 💰 **Salary:** 20–30 an hour
+- 💰 **Salary:** 50–60 an hour
 - **Work mode:** Remote in-state eligible
-- **Job type:** Part-time
-- 🕒 **Posted:** 2026-12-28
-
-### [Awe Inspired: Full-Time Video Editor (Remote, Overseas)](https://www.mediabistro.com/jobs/3544370870-awe-inspired-full-time-video-editor-remote-overseas?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Awe Inspired
-- 📍 **Location:** Anywhere
-- **Work mode:** Remote in-state eligible
-- 🕒 **Posted:** 2026-12-26
-
-### [YouTube Video Editor — Remote, Education Channel](https://www.jobleads.com/us/job/youtube-video-editor-remote-education-channel--united-states--e522a61488850baf3cbd3ef948d3cb629?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Snowball
-- 📍 **Location:** Anywhere
-- 💰 **Salary:** 70K–110K a year
-- **Work mode:** Remote in-state eligible
-- **Job type:** Full-time
-
-### [IT Specialist for AI & Video Editing](https://www.indeed.com/viewjob?jk=fc4dd8d8a586db30&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Teddy Bear Babies LLC (DBA Star Poodlez)
-- 📍 **Location:** Glendale, CA
 - **Job type:** Contractor
-- 🕒 **Posted:** 2026-12-18
+- 🕒 **Posted:** 2026-12-29
 
-### [AI Video Creator & Generative Storytelling Editor](https://www.jobleads.com/us/job/ai-video-creator-generative-storytelling-editor--los-angeles--e8e88170d1d9cde4546febd39bbbf1436?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Fooh
-- 📍 **Location:** Los Angeles, CA
-- 💰 **Salary:** 165K–206K a year
-- **Job type:** Full-time
-- 🕒 **Posted:** 2026-11-30
-
-### [Senior Video Editor & AI Motion Designer](https://www.monster.com/job-openings/senior-video-editor-ai-motion-designer-los-angeles-ca--53c40751-35c7-465d-86d6-30e22885d91a?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Wolf Games
-- 📍 **Location:** Los Angeles, CA
-- 💰 **Salary:** 40–55 an hour
-- **Job type:** Full-time
-- 🕒 **Posted:** 2026-12-28
-
-### [Short-Form Video Editor | AI Video Specialist | Claude Code/Cowork Expert](https://talents.vaia.com/companies/linkedin/los-angeles/short-form-video-editor-ai-video-specialist-claude-code-cowork-expert-260021527/?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Linkedin
-- 📍 **Location:** Los Angeles, CA
-- 💰 **Salary:** 63K–77K a year
+### [Senior Social Video Editor and Producer](https://dailyremote.com/remote-job/senior-social-video-editor-and-producer-5694305?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Field & Stream
+- 📍 **Location:** Anywhere
+- **Work mode:** Remote in-state eligible
 - **Job type:** Full-time
 
-### [AI-Driven Video Editor (Remote, Contract) Job at Gate 39 Media in Riverside](https://www.mediabistro.com/jobs/3543960302-ai-driven-video-editor-remote-contract-job-at-gate-39-media-in-riverside?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Gate 39 Media
-- 📍 **Location:** Riverside, CA
-- **Job type:** Contractor
-- 🕒 **Posted:** 2026-12-09
+### [Video Editor (Ads, Full time, Remote)](https://miracare.na.teamtailor.com/jobs/741600-video-editor-ads-full-time-remote?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Mira
+- 📍 **Location:** Anywhere
+- **Work mode:** Remote in-state eligible
+- **Job type:** Full-time
 
-### [AI Video Editor](https://us.jobrapido.com/jobpreview/6531179763908739072?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — VirtualVocations
-- 📍 **Location:** Ventura, CA
+### [AI Video Editor](https://us.jobrapido.com/jobpreview/3136107759662006272?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — VirtualVocations
+- 📍 **Location:** Palm Beach, FL
 - **Job type:** Full-time
 - 🕒 **Posted:** 2026-12-13
 
-### [Heygen is hiring: AI Video Creator in Los Angeles](https://www.mediabistro.com/jobs/3543469244-heygen-is-hiring-ai-video-creator-in-los-angeles?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Heygen
-- 📍 **Location:** Los Angeles, CA (+2 others)
-- **Job type:** Contractor
-
-### [AI Filmmaker & Cinematic Video Creator](https://www.jobleads.com/us/job/ai-filmmaker-cinematic-video-creator--los-angeles--san-francisco--e39edefd57c845b736978ca8abc5b011f?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Heygen
-- 📍 **Location:** California
-- 💰 **Salary:** 56K–112K a year
+### [Lead Video Editor](https://www.jobtarget.com/jobs/jt-t625cyviy3/lead-video-editor-aventura-florida?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Comp AI
+- 📍 **Location:** Aventura, FL
 - **Job type:** Full-time
-- 🕒 **Posted:** 2026-12-22
 
-### [Creative Producer, Growth - Remote](https://1812.7s.ct.ws/job/creative-producer-growth-remote?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Jobfern
+### [AI-Driven Ad Video Editor | High-Volume Production](https://www.recruit.net/job/ai-driven-ad-video-editor-jobs/7FD6F979745E3793?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Pyre AI
+- 📍 **Location:** Doral, FL
+- **Job type:** Full-time
+- 🕒 **Posted:** 2026-12-27
+
+### [AI-Powered Video Editor for D2C Beauty](https://www.jobleads.com/us/job/ai-powered-video-editor-for-d2c-beauty--florida--e7b7651e5f02e29fde3a2eeefa9c05d63?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Integra Beauty Inc
+- 📍 **Location:** Florida
+- 💰 **Salary:** 60K–90K a year
+- **Job type:** Full-time
+
+### [AI-Driven Creative Director & Senior Video Editor (Remote)](https://talents.vaia.com/companies/advida/ai-driven-creative-director-senior-video-editor-remote-56417559/?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Advida
+- 📍 **Location:** Tampa, FL
+- 💰 **Salary:** 75K–100K a year
+- **Job type:** Full-time
+
+### [Miami-based AI-Driven Luxury Social Media & Video Editor](https://talents.vaia.com/companies/haute-living/fort-lauderdale/miami-based-ai-driven-luxury-social-media-video-editor-226092993/?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Haute Living
+- 📍 **Location:** Fort Lauderdale, FL
+- 💰 **Salary:** 63K–77K a year
+- **Job type:** Full-time
+
+### [Remote AI Video Creator — Get Paid to Film Daily Tasks](https://www.jobleads.com/us/job/remote-ai-video-creator-get-paid-to-film-daily-tasks--jacksonville--e24b6fd2cf47eee11c0e30e22eb178a47?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — RemoteJobsOne
 - 📍 **Location:** Anywhere
 - **Work mode:** Remote in-state eligible
 - **Job type:** Full-time
-- 🕒 **Posted:** 2026-12-26
 
-### [Senior Creative Producer](https://www.indeed.com/viewjob?jk=99fd94a3f37da593&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Hovercraft
-- 📍 **Location:** Anywhere
-- 💰 **Salary:** 100K–140K a year
-- **Work mode:** Remote in-state eligible
-- **Job type:** Full-time
-
-### [Creative Producer (Creative Innovations)](https://hiringcafe.com/job/creative-producer-creative-innovations-stellartech-united-states-3y7pmdpzqiuxm7aj?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — StellarTech
-- 📍 **Location:** Anywhere
-- **Work mode:** Remote in-state eligible
-- **Job type:** Full-time
-
-### [Principal Creative Producer: AI-Driven, Multi-Channel](https://www.jobleads.com/us/job/principal-creative-producer-ai-driven-multi-channel--north-carolina--e7fbe68a099f163f49fddf01378dcef84?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Circle
-- 📍 **Location:** North Carolina
-- 💰 **Salary:** 173K–223K a year
-- **Job type:** Full-time
-
-### [Senior Creative Producer: AI-Driven Experiences](https://www.jobleads.com/us/job/senior-creative-producer-ai-driven-experiences--charlotte--eeb8d9b30b6307536d9312d9be90d45b7?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Circle
-- 📍 **Location:** Charlotte, NC
-- 💰 **Salary:** 173K–223K a year
-- **Job type:** Full-time
-
-### [AI Video Producer (Runway, Midjourney)](https://bebee.com/us/jobs/ai-video-producer-runway-midjourney-bruntwork-atlanta-ga--t7xk-1086106711?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — BruntWork
-- 📍 **Location:** Atlanta, GA
-- **Job type:** Full-time
-- 🕒 **Posted:** 2026-12-23
-
-### [Senior AI Video Podcast Producer & Editorial Lead](https://www.mediabistro.com/jobs/3544350576-senior-ai-video-podcast-producer-editorial-lead?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — 200 The Atlantic Monthly Group LLC
-- 📍 **Location:** New York, NY
+### [AI-Powered Video Editor, Social & D2C Beauty](https://www.learn4good.com/jobs/coral-springs/florida/creative_arts_and_media/5753933523/e/?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — L'ange Hair
+- 📍 **Location:** Coral Springs, FL
+- 💰 **Salary:** 60K–85K a year
 - **Job type:** Full-time
 - 🕒 **Posted:** 2026-12-25
 
-### [AI Video Producer: Scale Bold AI Narratives](https://talents.vaia.com/companies/rate/ai-video-producer-scale-bold-ai-narratives-113387731/?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Rate
+### [Lead Video Editor: In‑House, Cinematic Edits + Equity](https://www.jobleads.com/us/job/lead-video-editor-in-house-cinematic-edits-equity--aventura--e0f1b202a19fe32ccd80a25f6b87415f5?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Comp AI
+- 📍 **Location:** Aventura, FL
+- 💰 **Salary:** 70K–100K a year
+- **Job type:** Full-time
+
+### [VIDEO EDITOR - AI NATIVE](https://bebee.com/us/jobs/video-editor-ai-native-jakeymac-foundation-st-petersburg--lensa-2365_3c30fb2aae68b9c2ce5a1aaabaea6ee7a255091f67f5ff3450b3e802ccbabb97?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — JakeyMac Foundation
+- 📍 **Location:** St. Petersburg, FL
+- **Job type:** Full-time
+- 🕒 **Posted:** 2026-12-12
+
+### [Creative Producer, Overheard Happy Hour](https://www.talent.com/view?id=652463997133722641&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Doing Things
+- 📍 **Location:** Anywhere
+- **Work mode:** Remote in-state eligible
+- **Job type:** Contractor
+- 🕒 **Posted:** 2026-12-29
+
+### [Creative Producer, Overheard Happy Hour](https://www.linkedin.com/jobs/view/creative-producer-overheard-happy-hour-at-doing-things-4505049466?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Doing Things
+- 📍 **Location:** Anywhere
+- **Work mode:** Remote in-state eligible
+- **Job type:** Contractor
+- 🕒 **Posted:** 2026-12-29
+
+### [Senior Creative Producer – Remote Freelance Design](https://www.jobleads.com/us/job/senior-creative-producer-remote-freelance-design--providence--e726ebeab2fd591cddbfa19132b9571f2?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Better Studios
+- 📍 **Location:** Anywhere
+- 💰 **Salary:** 41K–96K a year
+- **Work mode:** Remote in-state eligible
+- **Job type:** Full-time
+
+### [Senior AI Creative Producer](https://www.tealhq.com/job/senior-ai-creative-producer_7ea1a7bb7bc843e2d31b2ff49703af945090c?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Ruby Labs
+- 📍 **Location:** Anywhere
+- **Work mode:** Remote in-state eligible
+- **Job type:** Full-time
+- 🕒 **Posted:** 2026-12-25
+
+### [AI Video Editor & Content Producer (Short-Form, High Volume) | Remote | US Timez](https://www.jobleads.com/us/job/ai-video-editor-content-producer-short-form-high-volume-remote-us-timez--united-states--eb15bb98669dadf76bcf6294424002ed6?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Advanced Digital Automotive Group
+- 📍 **Location:** Anywhere
+- 💰 **Salary:** 65K–90K a year
+- **Work mode:** Remote in-state eligible
+- **Job type:** Full-time
+- 🕒 **Posted:** 2026-11-29
+
+### [AI Content Producer: Scale Ad Creatives with AI](https://www.jobleads.com/us/job/ai-content-producer-scale-ad-creatives-with-ai--united-states--ef28db6f8e7eea444a69cfc742386403d?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Voodoo
 - 📍 **Location:** United States
-- 💰 **Salary:** 70K–80K a year
+- 💰 **Salary:** 46K–71K a year
+- **Job type:** Full-time
+
+### [Social Video Producer & AI Editing Innovator](https://www.mediabistro.com/jobs/3544370700-social-video-producer-ai-editing-innovator?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Boreing Media
+- 📍 **Location:** Nashville, TN
+- **Job type:** Full-time
+- 🕒 **Posted:** 2026-12-26
+
+### [Senior Video Producer - Studio Lead for Live & AI Content](https://www.jobleads.com/us/job/senior-video-producer-studio-lead-for-live-ai-content--atlanta--e2eb63ed66724e7a43a667e618788db5b?utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic) — Manhattan Associates, Inc.
+- 📍 **Location:** Atlanta, GA
+- 💰 **Salary:** 90K–130K a year
 - **Job type:** Full-time
