@@ -1,7 +1,45 @@
 {
-  "scraped_at": "2026-12-29 00:48 UTC",
-  "total": 0,
-  "new_count": 0,
-  "jobs": [],
-  "new_jobs": []
+  "scraped_at": "2026-12-29 13:07 UTC",
+  "total": 1,
+  "new_count": 1,
+  "jobs": [
+    {
+      "company": "Dr. Dana LLC",
+      "title": "Remote Social Media Video Editor",
+      "location": "Remote, USA",
+      "url": "https://www.indeed.com/viewjob?jk=7f2000924930ca57",
+      "direct_url": "",
+      "company_url": "",
+      "date_posted": "2026-12-28",
+      "description": "**Job Overview**\n\nAs a Remote Social Media Video Editor, you’ll turn footage and creative briefs into polished, platform-ready content. You’ll shape clear, engaging stories through thoughtful editing, sound, color, and motion graphics, collaborating remotely to keep projects organized and moving through post-production.\n\n**Responsibilities**\n\n* Edit short-form social videos from footage selection through final export, adapting pacing and format to each platform.\n* Apply color correction, audio and video processing, titles, and motion graphics to strengthen visual storytelling.\n* Support filming and video production with an understanding of lighting, composition, and photography.\n* Organize assets, manage revisions, and prepare files for delivery through content management systems or FTP (File Transfer Protocol).\n* Your impact: By delivering clear, compelling edits, you help audiences understand and connect with the content.\n\n**Skills**\n\n* Essential: Demonstrated video editing and post-production ability; strong storytelling, visual storytelling, and content creation skills; technical proficiency with media editing tools.\n* Essential: Experience with Adobe Premiere Pro or Final Cut Pro; familiarity with Adobe Creative Suite, including Photoshop, After Effects, Illustrator, InDesign, Lightroom, and Bridge.\n* Preferred: Experience with Avid, Capture One, photo editing and manipulation, graphic design, and typography.\n* Preferred: Motion graphics, 2D and 3D animation, Cinema 4D, or Maya experience.\n* Knowledge of videography, video production, filming, lighting for video production, color correction editing, and content management systems is valuable.\n\nMust apply with a portfolio of your work.\n\nPay: $15.00 - $20.00 per hour\n\nExpected hours: No more than 30.0 per week\n\nBenefits:\n\n* Flexible schedule\n\nWork Location: Remote",
+      "salary": "$15–$20/hr",
+      "salary_source": "direct_data",
+      "salary_currency": "USD",
+      "job_type": "parttime, internship",
+      "is_remote": true,
+      "work_arrangement": "Remote in-state eligible",
+      "emails": "",
+      "ats": "Indeed"
+    }
+  ],
+  "new_jobs": [
+    {
+      "company": "Dr. Dana LLC",
+      "title": "Remote Social Media Video Editor",
+      "location": "Remote, USA",
+      "url": "https://www.indeed.com/viewjob?jk=7f2000924930ca57",
+      "direct_url": "",
+      "company_url": "",
+      "date_posted": "2026-12-28",
+      "description": "**Job Overview**\n\nAs a Remote Social Media Video Editor, you’ll turn footage and creative briefs into polished, platform-ready content. You’ll shape clear, engaging stories through thoughtful editing, sound, color, and motion graphics, collaborating remotely to keep projects organized and moving through post-production.\n\n**Responsibilities**\n\n* Edit short-form social videos from footage selection through final export, adapting pacing and format to each platform.\n* Apply color correction, audio and video processing, titles, and motion graphics to strengthen visual storytelling.\n* Support filming and video production with an understanding of lighting, composition, and photography.\n* Organize assets, manage revisions, and prepare files for delivery through content management systems or FTP (File Transfer Protocol).\n* Your impact: By delivering clear, compelling edits, you help audiences understand and connect with the content.\n\n**Skills**\n\n* Essential: Demonstrated video editing and post-production ability; strong storytelling, visual storytelling, and content creation skills; technical proficiency with media editing tools.\n* Essential: Experience with Adobe Premiere Pro or Final Cut Pro; familiarity with Adobe Creative Suite, including Photoshop, After Effects, Illustrator, InDesign, Lightroom, and Bridge.\n* Preferred: Experience with Avid, Capture One, photo editing and manipulation, graphic design, and typography.\n* Preferred: Motion graphics, 2D and 3D animation, Cinema 4D, or Maya experience.\n* Knowledge of videography, video production, filming, lighting for video production, color correction editing, and content management systems is valuable.\n\nMust apply with a portfolio of your work.\n\nPay: $15.00 - $20.00 per hour\n\nExpected hours: No more than 30.0 per week\n\nBenefits:\n\n* Flexible schedule\n\nWork Location: Remote",
+      "salary": "$15–$20/hr",
+      "salary_source": "direct_data",
+      "salary_currency": "USD",
+      "job_type": "parttime, internship",
+      "is_remote": true,
+      "work_arrangement": "Remote in-state eligible",
+      "emails": "",
+      "ats": "Indeed"
+    }
+  ]
 }
