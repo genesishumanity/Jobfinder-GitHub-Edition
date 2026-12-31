@@ -1,10 +1,11 @@
 # 🟦 Indeed — Video & AI Producer Roles
-*Last updated: 2026-12-30 22:31 UTC*
+*Last updated: 2026-12-31 12:45 UTC*
 
-**1 new role(s)** since last run · 1 total in last 168h
+**1 new role(s)** since last run · 2 total in last 168h
 
-### [Sports Social Video Producer / Editor](https://www.indeed.com/viewjob?jk=989a755cc903f0db) — Hyperion Productions 
+### [Remote Social Media Video Editor](https://www.indeed.com/viewjob?jk=7f2000924930ca57) — Dr. Dana LLC
 - 📍 **Location:** Remote, USA
-- 💰 **Salary:** $40–$150/hr
+- 💰 **Salary:** $15–$20/hr
 - **Work mode:** Remote in-state eligible
-- 🕒 **Posted:** 2026-12-30
+- **Job type:** parttime, internship
+- 🕒 **Posted:** 2026-12-28
