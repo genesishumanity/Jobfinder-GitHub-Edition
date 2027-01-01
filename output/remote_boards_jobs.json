@@ -1,7 +1,7 @@
 {
-  "scraped_at": "2027-01-01 14:00 UTC",
+  "scraped_at": "2027-01-01 22:56 UTC",
   "total": 26,
-  "new_count": 1,
+  "new_count": 0,
   "source_health": {
     "remoteok_matched": 0,
     "remotive_matched": 0,
@@ -364,20 +364,5 @@
       "is_remote": true
     }
   ],
-  "new_jobs": [
-    {
-      "company": "Kirin",
-      "title": "Freelance AI Artist - Image & Brand",
-      "location": "Argentina, Chile, Turkey",
-      "url": "https://himalayas.app/companies/kirin/jobs/freelance-ai-artist-image-brand-8309043318",
-      "direct_url": "https://himalayas.app/companies/kirin/jobs/freelance-ai-artist-image-brand-8309043318?utm_source=api",
-      "date_posted": "2026-11-15",
-      "salary": "",
-      "job_type": "Contractor",
-      "turkey_ok": true,
-      "ats": "Himalayas",
-      "description": "<p><strong>We’re looking for someone who lives and breathes AI image and video gen</strong></p><p>You should know the current image/video gen landscape cold, understand how to coax specific looks out of different systems, and be able to turn loose ideas into production-quality images and videos fast. You’ll work closely with our marketing and product teams to shape the visual identity of the brand using cutting-edge AI tools.</p><p>If you enjoy rapid experimentation, pushing new models to their limits, and building repeatable pipelines that deliver consistent, high-quality output, you’ll fit perfectly.</p><h3>Requirements</h3><ul>\n<li><p>Deep experience with modern image and video models (Kling, Nano Banana, Seedream, Hailuo, Sora 2, etc)</p></li>\n<li><p>Strong familiarity with inference providers (Fal, Replicate, Krea, Florafauna, Weavy, etc) and their capabilities</p></li>\n<li><p>Ability to design and refine prompts, workflows, and pipelines to achieve specific visual styles through LoRAs and other methods</p></li>\n<li><p>Proven ability to deliver polished, on-brand assets quickly without heavy direction</p></li>\n<li><p>Strong sense of visual identity, composition, and storytelling</p></li>\n</ul><h3>Helpful but not required</h3><ul>\n<li><p>Technical / software engineering background</p></li>\n<li><p>Fluency with ComfyUI (self-hosted or Runpod/etc) </p></li>\n<li><h3>Prompting with json is a plus</h3></li>\n</ul><h3>Responsibilities</h3><ul>\n<li><p>Produce high-quality photos and videos for ads, website, social, and product needs</p></li>\n<li><p>Continuously test new models and workflows and apply improvements to our creative pipelines</p></li>\n<li><p>Maintain consistency and quality across all AI-generated assets</p></li>\n<li><p>Collaborate with marketing to align creative output with performance goals and brand direction</p></li>\n<li><p>Organize and deliver production-ready files in clean, reusable formats</p></li>\n</ul><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
-      "is_remote": true
-    }
-  ]
+  "new_jobs": []
 }
