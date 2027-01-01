@@ -1,14 +1,14 @@
 {
-  "scraped_at": "2026-12-31 22:53 UTC",
-  "total": 28,
-  "new_count": 0,
+  "scraped_at": "2027-01-01 14:00 UTC",
+  "total": 26,
+  "new_count": 1,
   "source_health": {
     "remoteok_matched": 0,
     "remotive_matched": 0,
     "wwr_matched": 2,
-    "himalayas_matched": 54,
+    "himalayas_matched": 49,
     "jobicy_matched": 0,
-    "djinni_matched": 10,
+    "djinni_matched": 9,
     "ytjobs_matched": 0
   },
   "jobs": [
@@ -93,20 +93,6 @@
       "is_remote": true
     },
     {
-      "company": "HighTicket.io",
-      "title": "AI Video Editor (Paid Ads)",
-      "location": "Worldwide",
-      "url": "https://himalayas.app/companies/highticket-io/jobs/ai-video-editor-paid-ads",
-      "direct_url": "https://himalayas.app/companies/highticket-io/jobs/ai-video-editor-paid-ads?utm_source=api",
-      "date_posted": "2026-12-02",
-      "salary": "",
-      "job_type": "Full Time",
-      "turkey_ok": true,
-      "ats": "Himalayas",
-      "description": "<p> is an e-commerce education company. Our editing team makes its paid ads for Meta and YouTube, and we are adding 2 to 3 editors.</p><p>We are looking mostly for AI specialists. But you are an editor first.</p><p>What we look for: clean editing with tight cuts and good transitions. You know After Effects, Photoshop and Illustrator (any other editing or motion graphics software works too). You have made real video with AI tools and you know them in depth, Higgsfield most of all. We want someone who digs deep, not someone who tried them once.</p><p>How to apply: we will not ask you for a list of skills. We want you to prove you can do this. Show us what you have made and how you approach it.</p><p>What happens next: first we look at your work. Then a paid trial: a short editing task (you get access to Higgsfield for it, because that is what we use). Then a paid trial week with the team. Then an offer.</p><p>Pay: base salary is $2,000 a month. It varies with your region, your skill and your level. Both trials are paid, based on that base salary.</p><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
-      "is_remote": true
-    },
-    {
       "company": "Growthub Agency",
       "title": "Video Editor",
       "location": "Worldwide",
@@ -118,20 +104,6 @@
       "turkey_ok": true,
       "ats": "Himalayas",
       "description": "<div class=\"description\">\n<h3><strong>ABOUT THE ROLE</strong></h3>\n<p>You turn raw footage into ads that stop the scroll. You’ll edit short-form video ads for Meta &amp; TikTok alongside Creative Strategists and Creator Coordinators - and you’ll own the quality of every edit you touch, from first cut to final caption check.</p>\n<h3><strong>WHO YOU’LL WORK WITH</strong></h3>\n<h3>THE FOUNDERS</h3>\n<p>Lorenzo Pravata</p>\n<p>Bogdan Zabolotnov</p>\n<h3><strong>WHAT YOU’LL DO</strong></h3>\n<ul class=\"editor-list-ul\">\n<li class=\"editor-listitem\">Edit 5 short-form ads per day (45–60s) for Meta &amp; TikTok.</li>\n<li class=\"editor-listitem\">Own your edit quality - pacing, b-roll match, storytelling flow - and fix what’s off before anyone else has to point it out.</li>\n<li class=\"editor-listitem\">Source missing footage yourself - AI generation, internet scraping, whatever it takes. Don’t stall the project.</li>\n<li class=\"editor-listitem\">QA every deliverable before it leaves your queue. Zero caption errors, every time.</li>\n<li class=\"editor-listitem\">Build hook variations and iterations to support testing and scaling.</li>\n</ul>\n<h3><strong>WHAT YOU’LL NEED</strong></h3>\n<ul class=\"editor-list-ul\">\n<li class=\"editor-listitem\">Experience editing Meta/TikTok ads or performance-driven content.</li>\n<li class=\"editor-listitem\">Proficiency in Premiere Pro, CapCut, or equivalent.</li>\n<li class=\"editor-listitem\">Sharp editorial judgment - you know when an edit isn’t landing (pacing off, b-roll mismatched, hook weak) and you fix it without being told.</li>\n<li class=\"editor-listitem\">Proactive by nature - when footage is missing, you solve it, when something’s wrong, you flag it, when a brief is unclear, you ask upfront.</li>\n<li class=\"editor-listitem\">Strong English and zero tolerance for caption errors. What you submit is clean.</li>\n</ul>\n<h3><strong>HOW WE’LL MEASURE SUCCESS</strong></h3>\n<ul class=\"editor-list-ul\">\n<li class=\"editor-listitem\">\n<b><strong>Output: </strong></b>5 ads/day (45–60s).</li>\n<li class=\"editor-listitem\">\n<b><strong>Turnaround: </strong></b>within 24–36 hours of receiving footage.</li>\n<li class=\"editor-listitem\">\n<b><strong>Revision rate: </strong></b>under 5%.</li>\n<li class=\"editor-listitem\">\n<b><strong>Caption accuracy: </strong></b>zero errors.</li>\n<li class=\"editor-listitem\">\n<b><strong>Collaboration: </strong></b>positive feedback from strategists and coordinators.</li>\n</ul>\n</div><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
-      "is_remote": true
-    },
-    {
-      "company": "EditFlow",
-      "title": "Video Editor (freelance, remote, German speaking)",
-      "location": "Worldwide",
-      "url": "https://himalayas.app/companies/editflow/jobs/video-editor-freelance-remote-german-speaking",
-      "direct_url": "https://himalayas.app/companies/editflow/jobs/video-editor-freelance-remote-german-speaking?utm_source=api",
-      "date_posted": "2026-12-02",
-      "salary": "",
-      "job_type": "Contractor",
-      "turkey_ok": true,
-      "ats": "Himalayas",
-      "description": "<p>EditFlow is a young, growing editing studio for content creators in German-speaking Europe, based in Aesch, Switzerland. We edit YouTube videos, Shorts, Reels, TikToks and Twitch highlights for our clients.</p><p></p><p>What you do: you edit videos for our clients, from short Reels and highlight clips to vlog cuts and gaming montages, depending on your level (Basic, Advanced or Premium).</p><p></p><p>What you bring: solid skills in an editing program, a portfolio with your own edits and good German, because our clients are from Germany, Austria and Switzerland.</p><p></p><p>Apply via our jobs page and include links to your best edits.</p><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
       "is_remote": true
     },
     {
@@ -202,6 +174,20 @@
       "turkey_ok": true,
       "ats": "Himalayas",
       "description": "<p><strong>Role Title:</strong> AI Video Evaluator</p><p><strong>Role Type:</strong> Contractor with flexible hours</p><p><strong>Location:</strong> Remote</p><p><a href=\"https://himalayas.app/companies/micro1\">micro1</a> is engaging AI Video Evaluators to contribute to a customer's innovative robotics project. In this role, you'll watch short AI-generated video clips of hands and robot grippers interacting with everyday objects, and judge whether what happens is physically believable. Your timestamped ratings and side-by-side preferences will help train the next generation of video models used in robotics.</p><h3>Key responsibilities</h3><ol>\n<li>Review short AI-generated video continuations that start from real human and robot demonstrations (doors, drawers, objects being grasped or moved).</li>\n<li>Grade each clip against a task-specific rubric: whether events happen in a plausible order, whether objects move or change state in response to visible contact, and whether the scene ends in a reasonable state.</li>\n<li>Timestamp the first visible physical error in each clip, such as a door opening before the hand touches the handle.</li>\n<li>Flag expected events that can't be seen in the clip instead of guessing.</li>\n<li>Compare two anonymous continuations from the same starting point, pick the more credible one (or mark a tie), and cite the specific event that decided it.</li>\n<li>Accept continuations that differ from the original recording if they are still physically plausible and complete the task.</li>\n<li>Write short, clear justifications that follow the guidelines consistently across large batches.</li>\n</ol><h3>Required skills and qualifications</h3><ol>\n<li>1+ years of data annotation, rubric-based evaluation, or AI rating/grading work (e.g., RLHF, preference ranking, content evaluation).</li>\n<li>Experience applying detailed written guidelines consistently over many tasks.</li>\n<li>Strong attention to visual detail; comfortable scrubbing through video frame by frame.</li>\n<li>Ability to write short, specific written justifications.</li>\n<li>Professional working proficiency in written English.</li>\n<li>Reliable internet and a computer that can play video smoothly.</li>\n</ol><h3>Nice to have</h3><ol>\n<li>Experience annotating or evaluating video data, especially action or temporal labeling.</li>\n<li>Prior pairwise preference or comparison work for AI training.</li>\n<li>Familiarity with robotics, egocentric (first-person) video, or AI video-generation tools.</li>\n<li>Basic intuition for everyday physics (cause and effect, contact, object motion).</li>\n</ol><h3>About <a href=\"https://himalayas.app/companies/micro1\">micro1</a>\n</h3><p><a href=\"https://himalayas.app/companies/micro1\">micro1</a> is a data lab that connects professionals with opportunities to apply their expertise to customer projects. We work with specialists across fields such as engineering, finance, healthcare, and law to support AI labs and enterprises. Through our extended network, contributors bring their knowledge and judgment to projects with their own scope, requirements, and engagement terms.</p><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
+      "is_remote": true
+    },
+    {
+      "company": "Kirin",
+      "title": "Freelance AI Artist - Image & Brand",
+      "location": "Argentina, Chile, Turkey",
+      "url": "https://himalayas.app/companies/kirin/jobs/freelance-ai-artist-image-brand-8309043318",
+      "direct_url": "https://himalayas.app/companies/kirin/jobs/freelance-ai-artist-image-brand-8309043318?utm_source=api",
+      "date_posted": "2026-11-15",
+      "salary": "",
+      "job_type": "Contractor",
+      "turkey_ok": true,
+      "ats": "Himalayas",
+      "description": "<p><strong>We’re looking for someone who lives and breathes AI image and video gen</strong></p><p>You should know the current image/video gen landscape cold, understand how to coax specific looks out of different systems, and be able to turn loose ideas into production-quality images and videos fast. You’ll work closely with our marketing and product teams to shape the visual identity of the brand using cutting-edge AI tools.</p><p>If you enjoy rapid experimentation, pushing new models to their limits, and building repeatable pipelines that deliver consistent, high-quality output, you’ll fit perfectly.</p><h3>Requirements</h3><ul>\n<li><p>Deep experience with modern image and video models (Kling, Nano Banana, Seedream, Hailuo, Sora 2, etc)</p></li>\n<li><p>Strong familiarity with inference providers (Fal, Replicate, Krea, Florafauna, Weavy, etc) and their capabilities</p></li>\n<li><p>Ability to design and refine prompts, workflows, and pipelines to achieve specific visual styles through LoRAs and other methods</p></li>\n<li><p>Proven ability to deliver polished, on-brand assets quickly without heavy direction</p></li>\n<li><p>Strong sense of visual identity, composition, and storytelling</p></li>\n</ul><h3>Helpful but not required</h3><ul>\n<li><p>Technical / software engineering background</p></li>\n<li><p>Fluency with ComfyUI (self-hosted or Runpod/etc) </p></li>\n<li><h3>Prompting with json is a plus</h3></li>\n</ul><h3>Responsibilities</h3><ul>\n<li><p>Produce high-quality photos and videos for ads, website, social, and product needs</p></li>\n<li><p>Continuously test new models and workflows and apply improvements to our creative pipelines</p></li>\n<li><p>Maintain consistency and quality across all AI-generated assets</p></li>\n<li><p>Collaborate with marketing to align creative output with performance goals and brand direction</p></li>\n<li><p>Organize and deliver production-ready files in clean, reusable formats</p></li>\n</ul><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
       "is_remote": true
     },
     {
@@ -313,19 +299,6 @@
       "is_remote": true
     },
     {
-      "company": "HIRESIX SP. Z O.O.",
-      "title": "AI Video Editor for DTC Ads (Meta and AppLovin)",
-      "location": "Worldwide",
-      "url": "https://djinni.co/jobs/860698-ai-video-editor-for-dtc-ads-meta-and-applovin/",
-      "direct_url": "https://djinni.co/jobs/860698-ai-video-editor-for-dtc-ads-meta-and-applovin/",
-      "date_posted": "2026-12-01",
-      "salary": "",
-      "job_type": "Full-time",
-      "ats": "Djinni",
-      "description": "We run several direct-response DTC brands and are launching a skincare brand in the US. AI video is a core part of our advertising. We test many ad styles and need a steady flow of new, high-quality content for Meta and AppLovin.\n \nWe're looking for a full-time AI video editor and ad creator who handles both generation and editing. You'll work under our Creative Strategist, who provides the angles, scripts and briefs.\nWe need 20 finished ads a week. If the test goes well, this becomes a long-term, full-time role, with bonuses for top-performing creatives.\nAd styles we'll run:\nRealistic AI avatar ads\nUGC actor ads\nPixar-style 3D animated ads\nClaymation ads\nPodcast-style and testimonial ads\nWhat you'll do:\nCreate custom AI avatars for the brand and keep them consistent across videos\nCreate custom AI voices for those avatars\nGenerate AI scenes and edit them into finished ads from the Creative Strategist's briefs\nMake platform-specific versions: 9:16, 4:5 and 1:1 for Meta, plus AppLovin-ready cuts with end cards\nCreate multiple variations (hooks, intros, lengths, CTAs) so we can test what works\nTools:\nYou must be highly experienced with Higgsfield. We're open to any other platform that gets the best result (Kling, Veo, HeyGen, ElevenLabs, OpenArt, etc.). Edit in CapCut, Premiere Pro or whatever you prefer. [We'll provide your Higgsfield subscription.]\nWhat you need:\nExperience creating ads for DTC brands that ran on paid traffic\nAdvanced Higgsfield skills, and AI content that looks real, not fake\nThe ability to keep avatars and voices consistent across videos\nThe ability to deliver high weekly volume without dropping quality\nFull-time availability\nAppLovin experience and skincare/beauty experience are a big plus\nHow to apply:\nPlease follow these guidelines. We won't review proposals that skip them.\nInclude direct links to 3–5 ads you've made for DTC brands. Make sure the links open without a login or download.\nFor each ad, tell us the brand or product type, which tools you used and which parts you did yourself.\nTell us which styles you've worked in: realistic AI avatars, UGC actors, Pixar-style 3D or claymation.\nIf you've used the same avatar across several videos, include at least one example.\nTell us whether you've made ads for AppLovin.\nTell us your monthly rate for full-time work. We won't consider applications without a rate.\n\nRequired: 2+ years of experience",
-      "is_remote": true
-    },
-    {
       "company": "WonderBrains agency",
       "title": "Creative Producer",
       "location": "Worldwide",
@@ -391,5 +364,20 @@
       "is_remote": true
     }
   ],
-  "new_jobs": []
+  "new_jobs": [
+    {
+      "company": "Kirin",
+      "title": "Freelance AI Artist - Image & Brand",
+      "location": "Argentina, Chile, Turkey",
+      "url": "https://himalayas.app/companies/kirin/jobs/freelance-ai-artist-image-brand-8309043318",
+      "direct_url": "https://himalayas.app/companies/kirin/jobs/freelance-ai-artist-image-brand-8309043318?utm_source=api",
+      "date_posted": "2026-11-15",
+      "salary": "",
+      "job_type": "Contractor",
+      "turkey_ok": true,
+      "ats": "Himalayas",
+      "description": "<p><strong>We’re looking for someone who lives and breathes AI image and video gen</strong></p><p>You should know the current image/video gen landscape cold, understand how to coax specific looks out of different systems, and be able to turn loose ideas into production-quality images and videos fast. You’ll work closely with our marketing and product teams to shape the visual identity of the brand using cutting-edge AI tools.</p><p>If you enjoy rapid experimentation, pushing new models to their limits, and building repeatable pipelines that deliver consistent, high-quality output, you’ll fit perfectly.</p><h3>Requirements</h3><ul>\n<li><p>Deep experience with modern image and video models (Kling, Nano Banana, Seedream, Hailuo, Sora 2, etc)</p></li>\n<li><p>Strong familiarity with inference providers (Fal, Replicate, Krea, Florafauna, Weavy, etc) and their capabilities</p></li>\n<li><p>Ability to design and refine prompts, workflows, and pipelines to achieve specific visual styles through LoRAs and other methods</p></li>\n<li><p>Proven ability to deliver polished, on-brand assets quickly without heavy direction</p></li>\n<li><p>Strong sense of visual identity, composition, and storytelling</p></li>\n</ul><h3>Helpful but not required</h3><ul>\n<li><p>Technical / software engineering background</p></li>\n<li><p>Fluency with ComfyUI (self-hosted or Runpod/etc) </p></li>\n<li><h3>Prompting with json is a plus</h3></li>\n</ul><h3>Responsibilities</h3><ul>\n<li><p>Produce high-quality photos and videos for ads, website, social, and product needs</p></li>\n<li><p>Continuously test new models and workflows and apply improvements to our creative pipelines</p></li>\n<li><p>Maintain consistency and quality across all AI-generated assets</p></li>\n<li><p>Collaborate with marketing to align creative output with performance goals and brand direction</p></li>\n<li><p>Organize and deliver production-ready files in clean, reusable formats</p></li>\n</ul><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
+      "is_remote": true
+    }
+  ]
 }
